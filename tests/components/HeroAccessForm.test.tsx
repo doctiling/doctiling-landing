@@ -120,4 +120,15 @@ describe('HeroAccessForm', () => {
     expect(submitDemoRequest).toHaveBeenCalledTimes(1);
     release({ ok: true });
   });
+
+  it('states reCAPTCHA in text, with both links, where the host runs it (the badge is hidden)', () => {
+    renderWithHostBase(<HeroAccessForm detailsHref="#demo" />, { recaptchaSiteKey: 'site-key' });
+    expect(screen.getByRole('link', { name: 'landing.captcha.privacy' })).toHaveAttribute('href', 'https://policies.google.com/privacy');
+    expect(screen.getByRole('link', { name: 'landing.captcha.terms' })).toHaveAttribute('href', 'https://policies.google.com/terms');
+  });
+
+  it('says nothing about reCAPTCHA where the host does not run it', () => {
+    renderWithHost(<HeroAccessForm detailsHref="#demo" />);
+    expect(screen.queryByText('landing.captcha.privacy')).not.toBeInTheDocument();
+  });
 });

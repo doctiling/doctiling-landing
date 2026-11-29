@@ -27,14 +27,21 @@ beforeEach(() => {
 });
 
 async function fillValid(user: ReturnType<typeof userEvent.setup>) {
-  await user.type(screen.getByLabelText('landing.demo.fields.name'), 'Ada Lovelace');
-  await user.type(screen.getByLabelText('landing.demo.fields.company'), 'Engines Inc');
   await user.type(screen.getByLabelText('landing.demo.fields.email'), 'ada@engines.example');
   await user.type(screen.getByLabelText('landing.demo.fields.message'), 'We want a demo.');
   await user.click(screen.getByRole('checkbox'));
 }
 
 describe('DemoRequestForm', () => {
+  it('asks for two fields only: the email and what it is for', () => {
+    renderWithHost(<DemoRequestForm />);
+    expect(screen.getByLabelText('landing.demo.fields.email')).toBeInTheDocument();
+    expect(screen.getByLabelText('landing.demo.fields.message')).toBeInTheDocument();
+    for (const field of ['name', 'company', 'teamSize']) {
+      expect(screen.queryByLabelText(`landing.demo.fields.${field}`)).not.toBeInTheDocument();
+    }
+  });
+
   it('blocks submit and warns when the email is empty', async () => {
     const user = userEvent.setup();
     renderWithHost(<DemoRequestForm />);
@@ -68,8 +75,6 @@ describe('DemoRequestForm', () => {
     await waitFor(() => expect(submitDemoRequest).toHaveBeenCalledTimes(1));
     expect(submitDemoRequest).toHaveBeenCalledWith(
       expect.objectContaining({
-        name: 'Ada Lovelace',
-        company: 'Engines Inc',
         email: 'ada@engines.example',
         message: 'We want a demo.',
         website: '',
@@ -132,7 +137,7 @@ describe('DemoRequestForm', () => {
     await user.click(screen.getByRole('button', { name: /landing\.demo\.submit/ }));
     await waitFor(() => expect(toast).toHaveBeenCalledWith({ title: 'landing.demo.success' }));
     await waitFor(() =>
-      expect(screen.getByLabelText('landing.demo.fields.name')).toHaveValue(''),
+      expect(screen.getByLabelText('landing.demo.fields.email')).toHaveValue(''),
     );
   });
 

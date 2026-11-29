@@ -2,16 +2,17 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { useLandingHost, useLandingText } from '../host';
 import { Button } from '@doctiling/ui/atoms/button';
 import { H2, MiniTitle } from '@doctiling/ui/atoms/typography';
 import { Reveal } from './Reveal';
 import { SelfHostSection } from './SelfHostSection';
 
-// Who pays: a person (their own account in the shared studio) or a company (a private
-// studio plus each member's plan). The two never share a price, so each gets its own tab.
-const AUDIENCE_KEYS = ['personal', 'gold'] as const;
+// Who pays: a company (a private studio plus each member's plan) or a person (their own
+// account in the shared studio). The two never share a price, so each gets its own tab;
+// the company opens first, since teams are who the page sells to.
+const AUDIENCE_KEYS = ['gold', 'personal'] as const;
 // A third tab: no plan grid, Doctiling inside the client's own infrastructure under a paid license.
 const TAB_KEYS = [...AUDIENCE_KEYS, 'sovereign'] as const;
 type Tab = (typeof TAB_KEYS)[number];
@@ -25,10 +26,9 @@ const PLAN_KEYS = ['basic', 'advanced', 'max'] as const;
 const BILLING_PLAN = { basic: 'basico', advanced: 'avanzado', max: 'maximo' } as const;
 const BENEFIT_KEYS = ['b1', 'b2', 'b3', 'b4', 'b5'] as const;
 const USE_KEYS = ['s1', 's2', 's3'] as const;
-const PART_KEYS = ['compute', 'studio', 'info', 'ai'] as const;
-const BILLING_KEYS = ['fixed', 'monthly', 'annual', 'ownAi', 'overdue', 'cancel'] as const;
-// d9 (external chat) reads before d8, which closes the list: what is still being switched on.
-const DISCLAIMER_KEYS = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd9', 'd8'] as const;
+// Paying the year up front buys 12 months for the price of 10.
+const CYCLES = ['monthly', 'annual'] as const;
+type Cycle = (typeof CYCLES)[number];
 // A company may bring its own AI provider and its own database: it then pays only the studio.
 const BYO_KEYS = ['ai', 'db'] as const;
 
@@ -37,8 +37,9 @@ export function TiersSection({ requestAccessHref }: { requestAccessHref: string 
   const { plansHref, submitQuoteRequest } = useLandingHost();
   // A company asks for a quote where the host takes one; otherwise, the demo request (as before).
   const companyHref = submitQuoteRequest ? '#cotizar' : '#demo';
-  // A person opens first: most visitors come to buy their own plan; a company switches tabs to ask for a quote.
-  const [audience, setAudience] = useState<Tab>('personal');
+  const [audience, setAudience] = useState<Tab>('gold');
+  const [cycle, setCycle] = useState<Cycle>('monthly');
+  const annual = cycle === 'annual';
 
   useEffect(() => {
     const openFromHash = () => {
@@ -87,6 +88,36 @@ export function TiersSection({ requestAccessHref }: { requestAccessHref: string 
             );
           })}
         </div>
+
+        {audience !== 'sovereign' && (
+          <div className="mt-6 flex flex-col items-center gap-4">
+            <div role="radiogroup" aria-label={t('landing.tiers.cycle.label')} className="inline-flex items-center gap-1 rounded-full border border-border bg-background p-1 text-sm">
+              {CYCLES.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  role="radio"
+                  aria-checked={cycle === c}
+                  data-cycle={c}
+                  onClick={() => setCycle(c)}
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-medium transition-colors ${
+                    cycle === c ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {t(`landing.tiers.cycle.${c}`)}
+                  {c === 'annual' && (
+                    <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">
+                      {t('landing.tiers.cycle.save')}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+            <p data-edge className="max-w-2xl text-center text-sm leading-relaxed text-foreground/80">
+              {t('landing.tiers.edge')}
+            </p>
+          </div>
+        )}
 
         {/* Both panels stay in the document (the inactive one hidden) so each audience's prices are crawlable. */}
         {AUDIENCE_KEYS.map((key) => (
@@ -161,7 +192,7 @@ export function TiersSection({ requestAccessHref }: { requestAccessHref: string 
                 const recommended = plan === 'advanced';
                 // The charge in pesos, where the price above is a reference in another currency;
                 // empty in the locale that already prices in pesos.
-                const billed = t(`landing.tiers.items.${key}.billed.${plan}`);
+                const billed = t(`landing.tiers.items.${key}.${annual ? 'billedYear' : 'billed'}.${plan}`);
                 return (
                   <article
                     key={plan}
@@ -194,9 +225,11 @@ export function TiersSection({ requestAccessHref }: { requestAccessHref: string 
                       ))}
                     </ul>
                     <div className="mt-auto border-t border-border px-7 py-5">
-                      <p className="text-xs text-muted-foreground">{t(`landing.tiers.items.${key}.priceLabel`)}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {t(`landing.tiers.items.${key}.${annual ? 'priceLabelYear' : 'priceLabel'}`)}
+                      </p>
                       <p data-price className="mt-1 font-display text-3xl tracking-tight">
-                        {t(`landing.tiers.items.${key}.prices.${plan}`)}
+                        {t(`landing.tiers.items.${key}.${annual ? 'pricesYear' : 'prices'}.${plan}`)}
                       </p>
                       {billed && (
                         <p data-billed className="mt-1 text-xs text-muted-foreground">
@@ -273,45 +306,6 @@ export function TiersSection({ requestAccessHref }: { requestAccessHref: string 
           </p>
         </Reveal>
 
-        <Reveal className="mt-24">
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 text-center">
-            <h3 className="font-display text-3xl leading-tight sm:text-4xl">{t('landing.tiers.parts.title')}</h3>
-            <p className="text-base leading-relaxed text-muted-foreground">{t('landing.tiers.parts.body')}</p>
-          </div>
-          <dl className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {PART_KEYS.map((part) => (
-              <div key={part} className="landing-card p-6">
-                <dt className="font-display text-xl leading-snug">{t(`landing.tiers.parts.items.${part}.title`)}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {t(`landing.tiers.parts.items.${part}.body`)}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-
-        <Reveal className="mt-24">
-          <h3 className="text-center font-display text-3xl leading-tight sm:text-4xl">
-            {t('landing.tiers.billing.title')}
-          </h3>
-          <dl className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {BILLING_KEYS.map((key) => (
-              // Own AI is a company's option: a person never sees it, like the [data-byo] card.
-              <div
-                key={key}
-                data-billing={key}
-                hidden={key === 'ownAi' && audience !== 'gold'}
-                className="border-t border-border pt-5"
-              >
-                <dt className="font-display text-xl leading-snug">{t(`landing.tiers.billing.items.${key}.title`)}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {t(`landing.tiers.billing.items.${key}.body`)}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-
         <Reveal className="mt-20">
           <h3 className="text-center font-display text-2xl leading-tight sm:text-3xl">{t('landing.tiers.other')}</h3>
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
@@ -339,21 +333,14 @@ export function TiersSection({ requestAccessHref }: { requestAccessHref: string 
           </div>
         </Reveal>
 
-        <Reveal className="mx-auto mt-20 max-w-4xl">
-          {/* Fine print folds away: it is there for whoever wants it, not in everyone's way. */}
-          <details className="group border-t border-border pt-4">
-            <summary className="flex cursor-pointer list-none items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
-              <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
-              {t('landing.tiers.disclaimers.title')}
-            </summary>
-            <ul className="mt-4 space-y-2 text-xs leading-relaxed text-muted-foreground">
-              {DISCLAIMER_KEYS.map((d) => (
-                <li key={d} data-disclaimer={d}>
-                  {t(`landing.tiers.disclaimers.items.${d}`)}
-                </li>
-              ))}
-            </ul>
-          </details>
+        {/* What the price is made of, how billing works and the fine print live on /pricing. */}
+        <Reveal className="mx-auto mt-16 max-w-4xl text-center">
+          <Link
+            href={`/${locale}/pricing#fine-print`}
+            className="inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline"
+          >
+            {t('landing.tiers.finePrintTitle')} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </Link>
         </Reveal>
       </div>
     </section>

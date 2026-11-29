@@ -14,7 +14,7 @@ import ConnectPageClient from '../../src/components/ConnectPageClient';
 describe('ConnectPageClient', () => {
   it('gathers the connection story: diagram, sharing, security and self-hosting', () => {
     const { container } = renderWithHost(<ConnectPageClient />);
-    for (const id of ['connect', 'sharing', 'security', 'self-host']) {
+    for (const id of ['connect', 'anywhere', 'sharing', 'security', 'self-host']) {
       expect(container.querySelector(`section#${id}`)).not.toBeNull();
     }
   });

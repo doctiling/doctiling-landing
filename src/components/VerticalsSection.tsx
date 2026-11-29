@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowUpRight, Briefcase, Calculator, GraduationCap, Landmark, Scale, Stethoscope } from 'lucide-react';
+import { SimpleTooltip } from '@doctiling/ui/molecules/tooltip';
 import { useLandingText } from '../host';
 import { useCasePath } from '../routes';
 import { useCaseForVertical } from '../use-cases';
@@ -17,8 +18,9 @@ const VERTICALS = [
 ] as const;
 
 // The home page keeps one line about sectors: a chip per field, straight to its
-// use case (or its section of /verticals), and the way to the full page. The
-// cards with each field's edge live on /verticals.
+// use case (or its section of /verticals), and the way to the full page. Hovering
+// or focusing a chip shows a one-line case for that field; the cards with each
+// field's edge live on /verticals.
 export function VerticalsSection() {
   const { t, locale } = useLandingText();
 
@@ -33,13 +35,15 @@ export function VerticalsSection() {
             const useCase = useCaseForVertical(key);
             return (
               <li key={key}>
-                <Link
-                  href={useCase ? `/${locale}/${useCasePath(useCase)}` : `/${locale}/verticals#${key}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm text-foreground/85 transition-colors hover:border-primary hover:bg-primary/10 hover:text-foreground"
-                >
-                  <Icon className="size-3.5 text-accent/70" aria-hidden="true" />
-                  {t(`landing.verticals.items.${key}.title`)}
-                </Link>
+                <SimpleTooltip label={t(`landing.verticals.items.${key}.case`)}>
+                  <Link
+                    href={useCase ? `/${locale}/${useCasePath(useCase)}` : `/${locale}/verticals#${key}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm text-foreground/85 transition-colors hover:border-primary hover:bg-primary/10 hover:text-foreground"
+                  >
+                    <Icon className="size-3.5 text-accent/70" aria-hidden="true" />
+                    {t(`landing.verticals.items.${key}.title`)}
+                  </Link>
+                </SimpleTooltip>
               </li>
             );
           })}

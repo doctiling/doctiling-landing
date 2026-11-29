@@ -17,13 +17,11 @@ export function LandingFooter({
   isAuthed,
   appHref,
   signinHref,
-  deckHref,
 }: {
   locale: string;
   isAuthed: boolean;
   appHref: string;
   signinHref: string;
-  deckHref: string;
 }) {
   const { t, href } = useLandingHost();
   const supportEmail = t('landing.footer.support.email');
@@ -56,9 +54,6 @@ export function LandingFooter({
           </Link>
           <a href="#workflow" className={LINK}>
             {t('landing.footer.links.workflow')}
-          </a>
-          <a href={deckHref} download className={LINK}>
-            {t('landing.footer.links.deck')}
           </a>
         </nav>
         {/* Crawlable links to every catalogue page: without them search engines see orphans */}

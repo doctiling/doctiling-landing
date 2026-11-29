@@ -76,6 +76,10 @@ URL: https://www.doctiling.app/en/landing
 
 AI knowledge base for teams, free to start with no credit card. Experts curate your sources; AI agents answer from them and cite every claim.
 
+**How is it different from ChatGPT or another AI chat?**
+
+Generic chats answer from memory and sometimes invent. Doctiling indexes every block of your documents and retrieves the relevant passages before answering, so every claim ships with a citation back to your own content. If it's not in your sources, the agent says so instead of guessing.
+
 **What exactly is Doctiling?**
 
 A knowledge management system. Your information lives in knowledge bases you govern — one per client, team or case — with documents, tables and graphs, its own system prompt, its own tools and its own permissions. Your experts curate that content and AI agents analyse it, compare it and turn it into tables, charts, diagrams and code, always citing where each claim came from. The base is shared with your team, published or connected over MCP to the tools you already use.
@@ -83,10 +87,6 @@ A knowledge management system. Your information lives in knowledge bases you gov
 **Is it a document manager or a vector search engine?**
 
 Neither, although it does what both do. It stores your sources with permissions and indexes them by meaning, but that is where its work starts: structuring them into documents, tables and graphs, letting your experts curate them — edit, validate, retire what is stale — and having AI agents analyse them with citations. What you get is not a file found, but verified knowledge you can reuse, share and query from other tools.
-
-**How is this different from a generic AI chat?**
-
-Generic chats answer from memory and sometimes invent. Doctiling indexes every block of your documents and retrieves the relevant passages before answering, so every claim ships with a citation back to your own content. If it's not in your sources, the agent says so instead of guessing.
 
 **Does this replace the RAG project we were going to build in-house?**
 
@@ -539,6 +539,10 @@ URL: https://www.doctiling.app/es/landing
 
 Base de conocimiento con IA para equipos, gratis para empezar y sin tarjeta. Expertos curan tus fuentes; agentes de IA responden desde ellas y citan todo.
 
+**¿En qué se diferencia de ChatGPT u otro chat de IA?**
+
+Los chats genéricos responden de memoria y a veces inventan. Doctiling indexa cada bloque de tus documentos y recupera los pasajes relevantes antes de responder, así cada afirmación llega con una cita a tu propio contenido. Si no está en tus fuentes, el agente lo dice en vez de adivinar.
+
 **¿Qué es exactamente Doctiling?**
 
 Un sistema de gestión del conocimiento. Tu información vive en bases de conocimiento que tú gobiernas — una por cliente, área o caso — con documentos, tablas y grafos, su propio system prompt, sus herramientas y sus permisos. Tus expertos curan ese contenido y agentes de IA lo analizan, comparan y convierten en tablas, gráficas, diagramas y código, citando siempre de dónde salió cada afirmación. La base se comparte con tu equipo, se publica o se conecta por MCP a las herramientas que ya usas.
@@ -546,10 +550,6 @@ Un sistema de gestión del conocimiento. Tu información vive en bases de conoci
 **¿Es un gestor documental o un buscador vectorial?**
 
 Ninguno de los dos, aunque hace lo que ambos hacen. Guarda tus fuentes con permisos y las indexa por significado, pero su trabajo empieza ahí: estructurarlas en documentos, tablas y grafos, que tus expertos las curen — editar, validar, retirar lo obsoleto — y que agentes de IA las analicen con citas. Lo que obtienes no es un archivo encontrado, sino conocimiento verificado que se puede reutilizar, compartir y consultar desde otras herramientas.
-
-**¿En qué se diferencia de un chat de IA genérico?**
-
-Los chats genéricos responden de memoria y a veces inventan. Doctiling indexa cada bloque de tus documentos y recupera los pasajes relevantes antes de responder, así cada afirmación llega con una cita a tu propio contenido. Si no está en tus fuentes, el agente lo dice en vez de adivinar.
 
 **¿Reemplaza el proyecto de RAG que iba a montar internamente?**
 

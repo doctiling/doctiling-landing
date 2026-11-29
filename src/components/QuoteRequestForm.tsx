@@ -13,6 +13,7 @@ import { useAsyncAction } from '@doctiling/ui/hooks/use-async-action';
 import { useRecaptchaV3 } from '@doctiling/ui/hooks/use-recaptcha-v3';
 import { useLandingHost } from '../host';
 import { LANDING_EVENTS } from '../analytics';
+import { CaptchaNotice } from './CaptchaNotice';
 
 const labelClass = 'text-[10px] font-medium uppercase tracking-widest text-muted-foreground';
 const PLANS = ['basico', 'avanzado', 'maximo'] as const;
@@ -219,13 +220,21 @@ export function QuoteRequestForm() {
             {consentLabelAfter}
           </span>
         </label>
-        {consentCopy.notice}
+        {consentCopy.notice && (
+          <details className="text-xs text-muted-foreground">
+            <summary className="cursor-pointer underline-offset-2 hover:text-foreground hover:underline">
+              {t('landing.demo.consentMore')}
+            </summary>
+            <div className="mt-2">{consentCopy.notice}</div>
+          </details>
+        )}
       </div>
       <div>
         <Button type="submit" variant="tile-filled" size="tile" disabled={submitting || !consent}>
           {submitting ? t('landing.quote.submitting') : t('landing.quote.submit')}
           <ArrowUpRight className="ml-1 size-4" />
         </Button>
+        <CaptchaNotice className="mt-3" />
       </div>
     </form>
   );

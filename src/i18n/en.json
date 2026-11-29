@@ -204,6 +204,24 @@
         "iso27001": "Control-by-control mapping to Annex A; no certification audit yet.",
         "privacy": "Personal-data processing under Law 1581 and the GDPR, with exercisable rights.",
         "dpa": "Data processing agreement available to every tenant, sub-processors listed."
+      },
+      "summary": {
+        "access": {
+          "title": "Your permissions, your directory",
+          "body": "Sign in with your company account; everyone sees only what they should."
+        },
+        "privacy": {
+          "title": "Confidential stays in",
+          "body": "Restricted content is never published, exported or sent to an external AI."
+        },
+        "audit": {
+          "title": "An audit trail nobody edits",
+          "body": "Every query and every agent action is logged and cannot be changed."
+        },
+        "law": {
+          "title": "Colombian Law 1581 and GDPR",
+          "body": "Personal data handled with enforceable rights and a data processing agreement."
+        }
       }
     },
     "nav": {
@@ -224,17 +242,17 @@
         "agentOutput": "Agent output",
         "knowledge": "What it is",
         "evidence": "In action",
-        "benchmarks": "Benchmarks",
-        "control": "Your data",
-        "pricing": "Pricing and top-ups"
+        "pricing": "Pricing and top-ups",
+        "how": "How it works",
+        "security": "Security"
       },
       "signin": "Sign in",
       "openApp": "Open studio",
       "resources": "Resources"
     },
     "sticky": {
-      "pitch": "Sponsored free access, by invitation. Leave your email and we'll send the invitation.",
-      "pitchShort": "Free access by invitation.",
+      "pitch": "Free, no credit card. Leave your email and we reply within 24 h.",
+      "pitchShort": "Free · reply within 24 h.",
       "hint": "Jump to the access form — your email is all it takes.",
       "dismiss": "Close this bar"
     },
@@ -242,28 +260,25 @@
       "videoTitle": "Doctiling demo video",
       "videoPlay": "Watch the demo",
       "eyebrow": "AI knowledge base for teams",
-      "titleLine1": "You don't need a system for",
-      "titleAccent": "You need organised knowledge and an agent that sets it in motion.",
-      "lede": "Today, automating a process usually means building screens, data models, permissions and integrations, and maintaining one more system. Or relying on email and spreadsheets.",
-      "freeBadge": "Sponsored free access · by invitation · no credit card",
-      "ctaPrimary": "Request free access",
-      "ctaSecondary": "See real captures",
-      "ctaDeck": "Download pitch deck",
+      "titleLine1": "Ask your",
+      "titleAccent": "Knowledge curated by experts, worked by agents.",
+      "freeBadge": "Free, no credit card · we reply within 24 h",
+      "ctaPrimary": "Start free",
       "access": {
         "emailLabel": "Your email",
         "emailPlaceholder": "you@email.com",
-        "submit": "Get an invitation",
-        "submitHint": "We email the invitation to that address — one field, no credit card.",
-        "success": "Done — check your inbox. Your invitation is on its way.",
+        "submit": "Start free",
+        "submitHint": "Just your email. We reply within 24 h with your invitation.",
+        "success": "Done — check your inbox. We reply within 24 h with your invitation.",
         "details": "Tell us more about your case"
       },
-      "ctaSelfHost": "Run it on your infrastructure",
-      "ctaParadigm": "What is a knowledge base?",
-      "lede2": "Doctiling proposes another way: organise the information in knowledge bases with their own access rules and connect an AI agent that can query it, relate data and run authorised actions in plain language.",
-      "ledeStrong": "Fewer systems to build. More processes solved.",
-      "titleMark": "every process.",
-      "todayLabel": "today",
-      "withLabel": "with doctiling"
+      "titleMark": "documents.",
+      "bullets": {
+        "b1": "Every answer cites the exact paragraph",
+        "b2": "The agent does the task, not just answers",
+        "b3": "Everyone sees only what they should"
+      },
+      "ctaDemo": "See how it works"
     },
     "showcase": {
       "eyebrow": "the studio, live",
@@ -314,22 +329,28 @@
       "stripMore": "See by field",
       "items": {
         "legal": {
-          "title": "Legal teams"
+          "title": "Legal teams",
+          "case": "Reviews contracts and cites the exact clause."
         },
         "health": {
-          "title": "Healthcare"
+          "title": "Healthcare",
+          "case": "Summarises records and cites the clinical guideline."
         },
         "finance": {
-          "title": "Finance"
+          "title": "Finance",
+          "case": "Every figure points to its source statement."
         },
         "accounting": {
-          "title": "Accounting"
+          "title": "Accounting",
+          "case": "Reconciles and links each answer to the original entry."
         },
         "research": {
-          "title": "Research & grad school"
+          "title": "Research & grad school",
+          "case": "Synthesises papers without inventing references."
         },
         "consulting": {
-          "title": "Consulting"
+          "title": "Consulting",
+          "case": "Turns a data room into sourced deliverables."
         }
       }
     },
@@ -345,26 +366,26 @@
       },
       "items": {
         "free": {
-          "eyebrow": "by invitation",
+          "eyebrow": "free",
           "name": "Free · Sponsored seat",
           "price": "$0",
-          "body": "Sponsored free access, by invitation. Request a demo and we activate your seat in the shared studio with a sponsored AI budget — no credit card. Your data stays logically scoped per user.",
+          "body": "Free, no credit card. Leave your email and we reply within 24 h with your invitation to the shared studio, with a sponsored AI balance.",
           "bullets": {
-            "p1": "By invitation — request a demo to activate your seat.",
+            "p1": "We reply within 24 h with your invitation.",
             "p2": "Sponsored AI budget · 50 AI calls/day · 200/week.",
             "p3": "All Free-tier limits enforced server-side."
           },
-          "cta": "Request access"
+          "cta": "Start free"
         },
         "platinum": {
           "eyebrow": "custom",
           "name": "Platinum · Sovereign studio",
           "price": "Custom",
-          "body": "Dedicated database AND dedicated infrastructure. Plus a development team that works alongside your stakeholders — humans and AI agents — to modify the Doctiling core: prompts, tools, integrations, UI surfaces. Built for organizations that need the engine, not just the wrapper.",
+          "body": "Dedicated database and infrastructure, white label, and a team that adapts Doctiling to the way you work: agent instructions, tools, integrations and screens.",
           "bullets": {
-            "p1": "Dedicated database + dedicated runtime hosts.",
-            "p2": "Full white-label, customizable core (prompts, tools, UI).",
-            "p3": "Dedicated dev + AI-agent squad attached to your tenant."
+            "p1": "Dedicated database and infrastructure.",
+            "p2": "Full white label, a product adapted to your workflow.",
+            "p3": "A team dedicated to your company."
           },
           "cta": "Talk to us"
         },
@@ -373,9 +394,9 @@
           "name": "Your account in the shared studio",
           "price": "From ≈ USD 28",
           "priceNote": "a month, all included; billed as COP 91,000",
-          "body": "You get in without waiting for an invitation and you pay with your own payment method. You need no server of your own: you use the studio Doctiling already runs, and your data stays isolated per user.",
+          "body": "Pay with your own payment method and get in right away. No server of your own: you use the shared studio and your data stays isolated per user.",
           "priceLabel": "A month, all included",
-          "note": "Each price already adds your account base (≈ USD 4, COP 13,100) and the plan. No extra charges.",
+          "note": "No extra charges and no lock-in: cancel whenever you like.",
           "benefitsTitle": "What you get",
           "benefits": {
             "b1": "Knowledge bases with text documents, tables and graphs.",
@@ -409,6 +430,17 @@
             "basic": "billed as COP 91,000",
             "advanced": "billed as COP 268,000",
             "max": "billed as COP 763,000"
+          },
+          "priceLabelYear": "A year, all included",
+          "pricesYear": {
+            "basic": "≈ USD 278",
+            "advanced": "≈ USD 820",
+            "max": "≈ USD 2,333"
+          },
+          "billedYear": {
+            "basic": "billed as COP 910,000",
+            "advanced": "billed as COP 2,680,000",
+            "max": "billed as COP 7,630,000"
           }
         },
         "gold": {
@@ -453,6 +485,17 @@
             "basic": "billed as COP 77,900",
             "advanced": "billed as COP 254,900",
             "max": "billed as COP 749,900"
+          },
+          "priceLabelYear": "Per person, a year",
+          "pricesYear": {
+            "basic": "≈ USD 238",
+            "advanced": "≈ USD 780",
+            "max": "≈ USD 2,293"
+          },
+          "billedYear": {
+            "basic": "billed as COP 779,000",
+            "advanced": "billed as COP 2,549,000",
+            "max": "billed as COP 7,499,000"
           }
         }
       },
@@ -461,24 +504,24 @@
         "items": {
           "basic": {
             "name": "Basic",
-            "queries": "≈ USD 21 of AI balance a month (COP 68,100)",
-            "daily": "Goes for about 150 queries",
+            "queries": "About 150 queries a month",
+            "daily": "AI included, no extra charges",
             "info": "100 MB of information",
             "ext": "Visitor chat, from the same balance",
             "fit": "For occasional questions."
           },
           "advanced": {
             "name": "Advanced",
-            "queries": "≈ USD 69 of AI balance a month (COP 225,500)",
-            "daily": "Goes for about 500 queries",
+            "queries": "About 500 queries a month",
+            "daily": "AI included, no extra charges",
             "info": "5 GB of information",
             "ext": "Visitor chat, from the same balance",
             "fit": "For working with AI every day."
           },
           "max": {
             "name": "Max",
-            "queries": "≈ USD 207 of AI balance a month (COP 678,000)",
-            "daily": "Goes for about 1,500 queries",
+            "queries": "About 1,500 queries a month",
+            "daily": "AI included, no extra charges",
             "info": "15 GB of information",
             "ext": "Visitor chat, from the same balance",
             "fit": "For heavy use and automations."
@@ -619,9 +662,19 @@
           "d6": "With annual payment there is no refund on cancelling; the service runs until the paid year ends.",
           "d7": "The price list is reviewed every six months.",
           "d9": "External chat is the questions visitors ask through the public chat and the widget. It uses the same AI balance and is answered by a lighter model, so each question takes little. You can set a monthly cap to protect your balance.",
-          "d8": "Automatic charging and top-ups are being switched on in stages. Today you sign up with our team: request a demo and we walk you through it."
+          "d8": "Automatic charging and top-ups are being switched on in stages. Today you sign up with our team: request a demo and we walk you through it.",
+          "d10": "On a personal plan, each price already adds the account base (≈ USD 4, COP 13,100) and the plan.",
+          "d11": "Plans come with an AI balance in pesos: COP 68,100, 225,500 or 678,000 a month (≈ USD 21, 69 or 207). “About 150, 500 or 1,500 queries” is what that balance goes for with normal queries."
         }
-      }
+      },
+      "edge": "What a general AI chat does not do: exact citations, role-based permissions, teamwork and scheduled tasks.",
+      "cycle": {
+        "label": "Billing",
+        "monthly": "Monthly",
+        "annual": "Annual",
+        "save": "2 months free"
+      },
+      "finePrintTitle": "How billing works, in detail"
     },
     "selfHost": {
       "eyebrow": "sovereign use · license",
@@ -683,9 +736,9 @@
       }
     },
     "demo": {
-      "eyebrow": "request access",
-      "title": "Request your free access.",
-      "body": "Tell us who you are and what you want to ground in cited documents. We'll review your request and email you an invitation — your sponsored free seat, no credit card. Teams can ask about Gold and Platinum here too.",
+      "eyebrow": "start free",
+      "title": "Start free.",
+      "body": "Your email and what you would use it for: that is all. We reply within 24 h with your invitation, no credit card.",
       "fields": {
         "name": "Name (optional)",
         "namePlaceholder": "Your full name",
@@ -695,12 +748,12 @@
         "emailPlaceholder": "you@email.com",
         "teamSize": "Team size (optional)",
         "teamSizePlaceholder": "e.g. 10–50",
-        "message": "What do you want to do with Doctiling? (optional)",
-        "messagePlaceholder": "Documents, use case, timeline…"
+        "message": "What would you use it for? (optional)",
+        "messagePlaceholder": "E.g. review contracts and cite the exact clause"
       },
-      "submit": "Request access",
+      "submit": "Start free",
       "submitting": "Sending…",
-      "success": "Thanks — check your inbox, we've sent you a confirmation. We'll review your request and send your invitation shortly.",
+      "success": "Thanks — check your inbox. We reply within 24 h with your invitation.",
       "errors": {
         "missingFields": "Please fill in name, company, email and message.",
         "invalid_name": "Please enter a valid name.",
@@ -713,7 +766,8 @@
         "rate_limited": "Too many requests from this address. Please try again in an hour.",
         "captcha_failed": "We couldn't verify you're human. Please reload the page and try again.",
         "consent_required": "You must authorize the processing of your data to request a demo."
-      }
+      },
+      "consentMore": "Read the full notice"
     },
     "faq": {
       "eyebrow": "questions",
@@ -728,7 +782,7 @@
           "a": "Neither, although it does what both do. It stores your sources with permissions and indexes them by meaning, but that is where its work starts: structuring them into documents, tables and graphs, letting your experts curate them — edit, validate, retire what is stale — and having AI agents analyse them with citations. What you get is not a file found, but verified knowledge you can reuse, share and query from other tools."
         },
         "grounded": {
-          "q": "How is this different from a generic AI chat?",
+          "q": "How is it different from ChatGPT or another AI chat?",
           "a": "Generic chats answer from memory and sometimes invent. Doctiling indexes every block of your documents and retrieves the relevant passages before answering, so every claim ships with a citation back to your own content. If it's not in your sources, the agent says so instead of guessing."
         },
         "rag": {
@@ -768,8 +822,8 @@
     "cta": {
       "eyebrow": "ready when you are",
       "title": "Your team already knows. Put that knowledge to work.",
-      "lede": "Request your free access with your email — we review it and send the invitation shortly. No credit card. Already invited? Sign in and your first knowledge base is one click away.",
-      "primary": "Request free access",
+      "lede": "Leave your email and we reply within 24 h with your invitation. No credit card.",
+      "primary": "Start free",
       "secondary": "I already have an account"
     },
     "footer": {
@@ -782,7 +836,6 @@
         "privacy": "Privacy",
         "terms": "Terms",
         "support": "Support",
-        "deck": "Pitch deck",
         "dataProcessing": "Data processing",
         "cookies": "Cookies",
         "security": "Security"
@@ -939,20 +992,20 @@
     },
     "proof": {
       "eyebrow": "proof",
-      "title": "We measure it before we say it.",
+      "title": "What you get, measured.",
       "link": "See how we measured it",
       "items": {
         "cites": {
           "label": "Answers that link the exact block",
-          "text": "of answers **link the exact block** each fact comes from. Before, none did."
+          "text": "of answers take you **to the exact paragraph** the fact came from: **zero made-up data**."
         },
         "small": {
           "label": "Tasks completed on a small model",
-          "text": "of **tasks completed** by the agent on a **small model on your own machine**."
+          "text": "of tasks solved by a **small model on your own machine**: confidential data **never has to leave**."
         },
         "edit": {
           "label": "Cost per successful edit",
-          "text": "**cheaper per successful edit** and 3× faster when the agent **edits the document** instead of answering in chat."
+          "text": "**lower cost** and 3× faster when the agent **edits the document for you** instead of just answering."
         }
       },
       "guarantees": {
@@ -961,9 +1014,9 @@
           "g1": "A citation in every answer",
           "g2": "Role-based permissions",
           "g3": "Audit trail",
-          "g4": "Dedicated database",
+          "g4": "Your data, isolated",
           "g5": "Your own AI or local models",
-          "g6": "Self-host"
+          "g6": "On your own infrastructure"
         }
       }
     },
@@ -1685,6 +1738,13 @@
         "demo": "For me or my team",
         "quote": "For my company"
       }
+    },
+    "captcha": {
+      "before": "Protected by reCAPTCHA: the Google ",
+      "privacy": "Privacy Policy",
+      "mid": " and ",
+      "terms": "Terms of Service",
+      "after": " apply."
     }
   },
   "verticalsPage": {

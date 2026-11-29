@@ -7,6 +7,7 @@ import { SharingSection } from './SharingSection';
 import { SecuritySection } from './SecuritySection';
 import { SelfHostSection } from './SelfHostSection';
 import { ControlSection } from './ControlSection';
+import { InterfacesSection } from './InterfacesSection';
 
 export default function ConnectPageClient() {
   const { t, locale } = useLandingText();
@@ -22,6 +23,7 @@ export default function ConnectPageClient() {
       ]}
     >
       <ConnectSection hideHeader />
+      <InterfacesSection />
       <SharingSection />
       <SecuritySection />
       <ControlSection />

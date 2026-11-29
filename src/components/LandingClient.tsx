@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Mail } from 'lucide-react';
 import { useLandingHost } from '../host';
 import { Button } from '@doctiling/ui/atoms/button';
-import { Display, H2, Lede, MiniTitle } from '@doctiling/ui/atoms/typography';
+import { Display, H2, MiniTitle } from '@doctiling/ui/atoms/typography';
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -17,8 +17,6 @@ import { StickyCta } from './StickyCta';
 import { FaqSection } from './FaqSection';
 import { ProofSection } from './ProofSection';
 import { SecuritySection } from './SecuritySection';
-import { PlatformSection } from './PlatformSection';
-import { InterfacesSection } from './InterfacesSection';
 import { VerticalsSection } from './VerticalsSection';
 import { SELF_HOST_HASH, TiersSection } from './TiersSection';
 import { LandingFooter } from './LandingFooter';
@@ -27,6 +25,7 @@ import { HeroChatDemo } from './HeroChatDemo';
 import { DifferentiatorSection } from './DifferentiatorSection';
 
 const INTEGRATION_KEYS = ['corp', 'enterprise', 'agents'] as const;
+const HERO_BULLETS = ['b1', 'b2', 'b3'] as const;
 
 const SECTION = 'mx-auto max-w-7xl px-5 sm:px-6 lg:px-10';
 const NAV_LINK =
@@ -37,7 +36,6 @@ export default function LandingClient() {
   const INTEGRATIONS_ENABLED = features.integrations;
   const signinHref = href('signin');
   const appHref = href('app');
-  const deckHref = `/Doctiling-Pitch-Deck-${locale === 'en' ? 'en' : 'es'}.pdf`;
   // The self-host license is the third pricing tab on this page (TiersSection opens it from the hash).
   const selfHostHref = SELF_HOST_HASH;
   const supportEmail = t('landing.footer.support.email');
@@ -86,12 +84,12 @@ export default function LandingClient() {
                 )}
               </DropdownMenuContent>
             </DropdownMenu>
-            <a href="#benchmarks" className={NAV_LINK}>
-              {t('landing.nav.links.benchmarks')}
+            <a href="#differentiator" className={NAV_LINK}>
+              {t('landing.nav.links.how')}
             </a>
-            <Link href={`/${locale}/connect#control`} className={NAV_LINK}>
-              {t('landing.nav.links.control')}
-            </Link>
+            <a href="#security" className={NAV_LINK}>
+              {t('landing.nav.links.security')}
+            </a>
             <a href="#stack" className={NAV_LINK}>
               {t('landing.nav.links.stack')}
             </a>
@@ -106,11 +104,6 @@ export default function LandingClient() {
                 <DropdownMenuItem asChild>
                   {/* A native anchor: the hash change must fire `hashchange` to open the tab. */}
                   <a href={selfHostHref}>{t('landing.nav.links.selfHost')}</a>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <a href={deckHref} download>
-                    {t('landing.hero.ctaDeck')}
-                  </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link href={`/${locale}/pricing`}>{t('landing.nav.links.pricing')}</Link>
@@ -209,23 +202,16 @@ export default function LandingClient() {
             >
               {t('landing.hero.titleAccent')}
             </p>
-            <div className="landing-enter mt-9 grid max-w-2xl grid-cols-1 gap-6 sm:grid-cols-2" style={{ animationDelay: '360ms' }}>
-              <div className="border-t border-border pt-4">
-                <MiniTitle className="mb-2 text-muted-foreground">{t('landing.hero.todayLabel')}</MiniTitle>
-                <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">{t('landing.hero.lede')}</p>
-              </div>
-              <div className="border-t-2 border-primary pt-4">
-                <MiniTitle className="mb-2 text-primary">{t('landing.hero.withLabel')}</MiniTitle>
-                <p className="text-sm leading-relaxed text-foreground/85 sm:text-base">{t('landing.hero.lede2')}</p>
-              </div>
-            </div>
-            <p
-              className="landing-enter mt-8 max-w-xl border-l-[3px] border-primary pl-4 font-display text-xl leading-snug text-foreground sm:text-2xl"
-              style={{ animationDelay: '420ms' }}
-            >
-              {t('landing.hero.ledeStrong')}
-            </p>
-            <div className="landing-enter mt-10" style={{ animationDelay: '480ms' }}>
+            {/* Three short benefits instead of paragraphs: the demo beside carries the rest */}
+            <ul className="landing-enter mt-8 flex max-w-xl flex-col gap-2.5" style={{ animationDelay: '360ms' }}>
+              {HERO_BULLETS.map((b) => (
+                <li key={b} className="flex items-start gap-2.5 text-base leading-snug text-foreground/85 sm:text-lg">
+                  <Check className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
+                  {t(`landing.hero.bullets.${b}`)}
+                </li>
+              ))}
+            </ul>
+            <div className="landing-enter mt-9" style={{ animationDelay: '420ms' }}>
               {isAuthed ? (
                 <Button asChild variant="pill" size="pill">
                   <Link href={appHref}>
@@ -239,26 +225,12 @@ export default function LandingClient() {
                 <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden="true" />
                 {t('landing.hero.freeBadge')}
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-                <a
-                  href="#differentiator"
-                  className="text-sm font-medium text-accent underline-offset-4 hover:underline"
-                >
-                  {t('landing.hero.ctaParadigm')}
-                </a>
-                <Link
-                  href={`/${locale}/documents#evidence`}
-                  className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-                >
-                  {t('landing.hero.ctaSecondary')}
-                </Link>
-                <a
-                  href={selfHostHref}
-                  className="inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-                >
-                  {t('landing.hero.ctaSelfHost')} <ArrowRight className="size-3.5" />
-                </a>
-              </div>
+              <a
+                href="#differentiator"
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline"
+              >
+                {t('landing.hero.ctaDemo')} <ArrowRight className="size-3.5" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
@@ -268,17 +240,15 @@ export default function LandingClient() {
         </div>
       </section>
 
+      {/* One story: the 12-weeks-vs-seconds race and how it works, the proof, the fields,
+          security in brief, prices. Platform and interfaces live on /documents and /connect. */}
       <DifferentiatorSection />
 
       <ProofSection />
 
-      <SecuritySection />
-
-      <PlatformSection />
-
-      <InterfacesSection />
-
       <VerticalsSection />
+
+      <SecuritySection summary />
 
       <TiersSection requestAccessHref={requestAccessHref} />
 
@@ -341,12 +311,12 @@ export default function LandingClient() {
                   <ArrowUpRight className="size-4" />
                 </Link>
               </Button>
-              {!isAuthed && (
-                <Button asChild variant="pill-outline" size="pill">
-                  <Link href={signinHref}>{t('landing.cta.secondary')}</Link>
-                </Button>
-              )}
             </div>
+            {!isAuthed && (
+              <Link href={signinHref} className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+                {t('landing.cta.secondary')}
+              </Link>
+            )}
             <a
               href={supportHref}
               className="inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
@@ -363,7 +333,6 @@ export default function LandingClient() {
         isAuthed={isAuthed}
         appHref={appHref}
         signinHref={signinHref}
-        deckHref={deckHref}
       />
 
       {!isAuthed && <StickyCta href="#demo" />}

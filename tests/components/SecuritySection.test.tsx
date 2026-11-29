@@ -24,3 +24,16 @@ describe('SecuritySection — governance row (doctiling-web spec 064)', () => {
     }
   });
 });
+
+describe('SecuritySection — summary on the home page', () => {
+  it('shows four plain benefits and the trust center link, no framework states', () => {
+    renderWithHost(<SecuritySection summary />);
+    expect(screen.getAllByTestId('security-benefit')).toHaveLength(4);
+    for (const key of ['access', 'privacy', 'audit', 'law']) {
+      expect(screen.getByText(`landing.security.summary.${key}.title`)).toBeInTheDocument();
+    }
+    expect(screen.queryByTestId('framework')).not.toBeInTheDocument();
+    expect(screen.queryByText('landing.security.statuses.notCertified')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /landing.security.trustCenter/ })).toHaveAttribute('href', '/es/security');
+  });
+});

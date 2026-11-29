@@ -5,7 +5,7 @@ import { renderWithHost } from '../helpers/host';
 import { LandingFooter } from '../../src/components/LandingFooter';
 import { SOCIAL_PROFILES } from '../../src/social';
 
-const props = { locale: 'es', isAuthed: false, appHref: '/app', signinHref: '/signin', deckHref: '/deck.pdf' };
+const props = { locale: 'es', isAuthed: false, appHref: '/app', signinHref: '/signin' };
 
 describe('LandingFooter', () => {
   it('links every brand profile, opening off-site in a new tab', () => {

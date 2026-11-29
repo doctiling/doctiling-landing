@@ -12,15 +12,15 @@ import { useAsyncAction } from '@doctiling/ui/hooks/use-async-action';
 import { useRecaptchaV3 } from '@doctiling/ui/hooks/use-recaptcha-v3';
 import { useLandingHost } from '../host';
 import { LANDING_EVENTS } from '../analytics';
+import { CaptchaNotice } from './CaptchaNotice';
 
 const labelClass = 'text-[10px] font-medium uppercase tracking-widest text-muted-foreground';
 
 export function DemoRequestForm() {
   const { t, locale, notify, submitDemoRequest, recaptchaSiteKey, consent: consentCopy, href, track } = useLandingHost();
-  const [name, setName] = useState('');
-  const [company, setCompany] = useState('');
+  // Email and what it is for are enough to get in; name, company and team size are
+  // asked later, once the visitor is inside.
   const [email, setEmail] = useState('');
-  const [teamSize, setTeamSize] = useState('');
   const [message, setMessage] = useState('');
   const [website, setWebsite] = useState('');
   const [consent, setConsent] = useState(false);
@@ -28,10 +28,7 @@ export function DemoRequestForm() {
   const [consentLabelBefore, consentLabelAfter] = consentCopy.label.split('{policy}');
 
   const reset = () => {
-    setName('');
-    setCompany('');
     setEmail('');
-    setTeamSize('');
     setMessage('');
     setWebsite('');
     setConsent(false);
@@ -53,10 +50,7 @@ export function DemoRequestForm() {
     try {
       const captchaToken = (await executeCaptcha('demo_request')) ?? undefined;
       const res = await submitDemoRequest({
-        name,
-        company,
         email,
-        teamSize,
         message,
         website,
         captchaToken,
@@ -64,7 +58,7 @@ export function DemoRequestForm() {
         locale: locale,
       });
       if (res.ok) {
-        track(LANDING_EVENTS.lead, { form: 'demo', team_size: teamSize || undefined });
+        track(LANDING_EVENTS.lead, { form: 'demo' });
         notify({ title: t('landing.demo.success') });
         reset();
       } else {
@@ -97,59 +91,19 @@ export function DemoRequestForm() {
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-1">
-          <Label htmlFor="demo-name" className={labelClass}>
-            {t('landing.demo.fields.name')}
-          </Label>
-          <Input
-            id="demo-name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder={t('landing.demo.fields.namePlaceholder')}
-            className="rounded-none"
-            autoComplete="name"
-          />
-        </div>
-        <div className="space-y-1">
-          <Label htmlFor="demo-company" className={labelClass}>
-            {t('landing.demo.fields.company')}
-          </Label>
-          <Input
-            id="demo-company"
-            value={company}
-            onChange={(e) => setCompany(e.target.value)}
-            placeholder={t('landing.demo.fields.companyPlaceholder')}
-            className="rounded-none"
-            autoComplete="organization"
-          />
-        </div>
-        <div className="space-y-1">
-          <Label htmlFor="demo-email" className={labelClass}>
-            {t('landing.demo.fields.email')}
-          </Label>
-          <Input
-            id="demo-email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder={t('landing.demo.fields.emailPlaceholder')}
-            className="rounded-none"
-            autoComplete="email"
-          />
-        </div>
-        <div className="space-y-1">
-          <Label htmlFor="demo-team" className={labelClass}>
-            {t('landing.demo.fields.teamSize')}
-          </Label>
-          <Input
-            id="demo-team"
-            value={teamSize}
-            onChange={(e) => setTeamSize(e.target.value)}
-            placeholder={t('landing.demo.fields.teamSizePlaceholder')}
-            className="rounded-none"
-          />
-        </div>
+      <div className="space-y-1">
+        <Label htmlFor="demo-email" className={labelClass}>
+          {t('landing.demo.fields.email')}
+        </Label>
+        <Input
+          id="demo-email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder={t('landing.demo.fields.emailPlaceholder')}
+          className="rounded-none"
+          autoComplete="email"
+        />
       </div>
 
       <div className="space-y-1">
@@ -161,7 +115,7 @@ export function DemoRequestForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder={t('landing.demo.fields.messagePlaceholder')}
-          rows={4}
+          rows={3}
           className="rounded-none"
         />
       </div>
@@ -186,7 +140,15 @@ export function DemoRequestForm() {
             {consentLabelAfter}
           </span>
         </label>
-        {consentCopy.notice}
+        {/* The full legal notice stays one click away instead of a wall of text under the box. */}
+        {consentCopy.notice && (
+          <details className="text-xs text-muted-foreground">
+            <summary className="cursor-pointer underline-offset-2 hover:text-foreground hover:underline">
+              {t('landing.demo.consentMore')}
+            </summary>
+            <div className="mt-2">{consentCopy.notice}</div>
+          </details>
+        )}
       </div>
 
       <div>
@@ -194,6 +156,7 @@ export function DemoRequestForm() {
           {submitting ? t('landing.demo.submitting') : t('landing.demo.submit')}
           <ArrowUpRight className="ml-1 size-4" />
         </Button>
+        <CaptchaNotice className="mt-3" />
       </div>
     </form>
   );

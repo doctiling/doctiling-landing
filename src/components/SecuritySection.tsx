@@ -1,6 +1,6 @@
 'use client';
 
-import { EyeOff, FileCheck2, FileSignature, KeyRound, Server, ShieldCheck, UserRoundCheck } from 'lucide-react';
+import { EyeOff, FileCheck2, FileSignature, KeyRound, Scale, ScrollText, Server, ShieldCheck, UserRoundCheck } from 'lucide-react';
 import { useLandingHost } from '../host';
 import { H2, MiniTitle } from '@doctiling/ui/atoms/typography';
 import { Reveal } from './Reveal';
@@ -22,8 +22,47 @@ const SECURITY_ITEMS = [
   { key: 'deploy', Icon: Server },
 ] as const;
 
-export function SecuritySection() {
+// The home page's version: four plain benefits and the way to the trust center. The
+// framework states (self-assessed, not certified) live on /connect and the trust center,
+// where whoever reviews security reads them in full.
+const SUMMARY_ITEMS = [
+  { key: 'access', Icon: KeyRound },
+  { key: 'privacy', Icon: EyeOff },
+  { key: 'audit', Icon: ScrollText },
+  { key: 'law', Icon: Scale },
+] as const;
+
+export function SecuritySection({ summary = false }: { summary?: boolean }) {
   const { t, href } = useLandingHost();
+
+  if (summary) {
+    return (
+      <section id="security" className="border-t border-border bg-card/60">
+        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:px-10">
+          <Reveal className="flex max-w-3xl flex-col gap-4">
+            <MiniTitle>{t('landing.security.eyebrow')}</MiniTitle>
+            <H2 className="text-balance text-4xl not-italic leading-tight sm:text-5xl">{t('landing.security.title')}</H2>
+          </Reveal>
+          <Reveal delay={120}>
+            <ul className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {SUMMARY_ITEMS.map(({ key, Icon }) => (
+                <li key={key} data-testid="security-benefit" className="flex flex-col gap-3">
+                  <span className="grid size-10 place-items-center rounded-full bg-accent text-accent-foreground">
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-xl leading-snug">{t(`landing.security.summary.${key}.title`)}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{t(`landing.security.summary.${key}.body`)}</p>
+                </li>
+              ))}
+            </ul>
+            <a href={href('security')} className="mt-10 inline-block text-sm font-medium text-accent underline-offset-4 hover:underline">
+              {t('landing.security.trustCenter')} →
+            </a>
+          </Reveal>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="security" className="border-t border-border bg-card/60">

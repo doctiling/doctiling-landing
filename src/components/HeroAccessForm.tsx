@@ -10,6 +10,7 @@ import { useAsyncAction } from '@doctiling/ui/hooks/use-async-action';
 import { useRecaptchaV3 } from '@doctiling/ui/hooks/use-recaptcha-v3';
 import { useLandingHost } from '../host';
 import { LANDING_EVENTS } from '../analytics';
+import { CaptchaNotice } from './CaptchaNotice';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -72,36 +73,39 @@ export function HeroAccessForm({
   }
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        submit();
-      }}
-      className="flex w-full max-w-xl flex-col gap-2 sm:flex-row sm:items-end"
-    >
-      <div className="flex-1 space-y-1">
-        <Label
-          htmlFor="hero-email"
-          className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground"
-        >
-          {t('landing.hero.access.emailLabel')}
-        </Label>
-        <Input
-          id="hero-email"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder={t('landing.hero.access.emailPlaceholder')}
-          className="h-12 rounded-full bg-card px-5 shadow-sm"
-          autoComplete="email"
-        />
-      </div>
-      <SimpleTooltip label={t('landing.hero.access.submitHint')}>
-        <Button type="submit" variant="pill" size="pill" disabled={pending} data-analytics={analytics}>
-          {pending ? t('landing.demo.submitting') : t('landing.hero.access.submit')}
-          <ArrowUpRight className="size-4" />
-        </Button>
-      </SimpleTooltip>
-    </form>
+    <>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit();
+        }}
+        className="flex w-full max-w-xl flex-col gap-2 sm:flex-row sm:items-end"
+      >
+        <div className="flex-1 space-y-1">
+          <Label
+            htmlFor="hero-email"
+            className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground"
+          >
+            {t('landing.hero.access.emailLabel')}
+          </Label>
+          <Input
+            id="hero-email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder={t('landing.hero.access.emailPlaceholder')}
+            className="h-12 rounded-full bg-card px-5 shadow-sm"
+            autoComplete="email"
+          />
+        </div>
+        <SimpleTooltip label={t('landing.hero.access.submitHint')}>
+          <Button type="submit" variant="pill" size="pill" disabled={pending} data-analytics={analytics}>
+            {pending ? t('landing.demo.submitting') : t('landing.hero.access.submit')}
+            <ArrowUpRight className="size-4" />
+          </Button>
+        </SimpleTooltip>
+      </form>
+      <CaptchaNotice className="mt-2 max-w-xl" />
+    </>
   );
 }

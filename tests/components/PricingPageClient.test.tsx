@@ -60,4 +60,28 @@ describe('PricingPage', () => {
     expect(screen.getByText('pricingPage.hero.title')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /pricingPage\.plansLink/ })).toHaveAttribute('href', '/es/landing#stack');
   });
+
+  it('carries the fine print moved off the home page: parts, billing facts and every notice', () => {
+    const { container } = renderWithHost(<PricingPage />);
+    expect(container.querySelector('section#fine-print')).not.toBeNull();
+    for (const part of ['compute', 'studio', 'info', 'ai']) {
+      expect(screen.getByText(`landing.tiers.parts.items.${part}.title`)).toBeInTheDocument();
+    }
+    expect(Array.from(container.querySelectorAll('[data-billing]')).map((d) => d.getAttribute('data-billing'))).toEqual([
+      'fixed',
+      'monthly',
+      'annual',
+      'ownAi',
+      'overdue',
+      'cancel',
+    ]);
+    // The staged-rollout notice closes the list; the account base and the AI balance in pesos are here now.
+    const order = Array.from(container.querySelectorAll('[data-disclaimer]')).map((li) => li.getAttribute('data-disclaimer'));
+    expect(order).toEqual(['d1', 'd10', 'd11', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd9', 'd8']);
+  });
+
+  it('states the reference exchange rate once, in English', () => {
+    const { container } = renderWithHost(<PricingPage />, { locale: 'en', t: undefined });
+    expect(container.querySelector('[data-disclaimer="d1"]')).toHaveTextContent(/USD.*COP 3,270/);
+  });
 });

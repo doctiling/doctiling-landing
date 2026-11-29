@@ -204,6 +204,24 @@
         "iso27001": "Correspondencia control por control con el Anexo A; sin auditoría de certificación todavía.",
         "privacy": "Tratamiento de datos personales conforme a la Ley 1581 y el RGPD, con derechos ejercibles.",
         "dpa": "Acuerdo de tratamiento de datos disponible para cada tenant, con subencargados listados."
+      },
+      "summary": {
+        "access": {
+          "title": "Tus permisos, tu directorio",
+          "body": "Entras con la cuenta de tu empresa y cada persona ve solo lo que le toca."
+        },
+        "privacy": {
+          "title": "Lo confidencial no sale",
+          "body": "Lo restringido no se publica, no se exporta ni llega a una IA externa."
+        },
+        "audit": {
+          "title": "Auditoría que nadie edita",
+          "body": "Cada consulta y cada acción del agente queda registrada, sin poder modificarse."
+        },
+        "law": {
+          "title": "Ley 1581 y RGPD",
+          "body": "Tratamiento de datos personales con derechos ejercibles y acuerdo de tratamiento."
+        }
       }
     },
     "nav": {
@@ -224,17 +242,17 @@
         "agentOutput": "Salidas del agente",
         "knowledge": "Qué es",
         "evidence": "En acción",
-        "benchmarks": "Benchmarks",
-        "control": "Tus datos",
-        "pricing": "Precios y recargas"
+        "pricing": "Precios y recargas",
+        "how": "Cómo funciona",
+        "security": "Seguridad"
       },
       "signin": "Iniciar sesión",
       "openApp": "Abrir estudio",
       "resources": "Recursos"
     },
     "sticky": {
-      "pitch": "Acceso gratis patrocinado, por invitación. Deja tu correo y te mandamos la invitación.",
-      "pitchShort": "Acceso gratis por invitación.",
+      "pitch": "Gratis y sin tarjeta. Deja tu correo y te respondemos en menos de 24 h.",
+      "pitchShort": "Gratis · respuesta en menos de 24 h.",
       "hint": "Salta al formulario de acceso — solo necesitas tu correo.",
       "dismiss": "Cerrar esta barra"
     },
@@ -242,28 +260,25 @@
       "videoTitle": "Video demo de Doctiling",
       "videoPlay": "Ver el demo",
       "eyebrow": "base de conocimiento con IA para equipos",
-      "titleLine1": "No necesitas un sistema para",
-      "titleAccent": "Necesitas conocimiento organizado y un agente que lo ponga en marcha.",
-      "lede": "Hoy, automatizar un proceso suele significar construir pantallas, modelos de datos, permisos, integraciones y mantener otro sistema. O depender de correos y hojas de cálculo.",
-      "freeBadge": "Acceso gratis patrocinado · por invitación · sin tarjeta",
-      "ctaPrimary": "Solicitar acceso gratis",
-      "ctaSecondary": "Ver capturas reales",
-      "ctaDeck": "Descargar pitch deck",
+      "titleLine1": "Pregúntale a tus",
+      "titleAccent": "Conocimiento curado por expertos, trabajado por agentes.",
+      "freeBadge": "Gratis y sin tarjeta · te respondemos en menos de 24 h",
+      "ctaPrimary": "Empieza gratis",
       "access": {
         "emailLabel": "Tu correo",
         "emailPlaceholder": "tu@correo.com",
-        "submit": "Pedir invitación",
-        "submitHint": "Te enviamos la invitación a ese correo — un solo campo, sin tarjeta.",
-        "success": "Listo — revisa tu correo. Te enviamos la invitación en breve.",
+        "submit": "Empieza gratis",
+        "submitHint": "Solo tu correo. Te respondemos en menos de 24 h con tu invitación.",
+        "success": "Listo — revisa tu correo. Te respondemos en menos de 24 h con tu invitación.",
         "details": "Cuéntanos más sobre tu caso"
       },
-      "ctaSelfHost": "Instálalo en tu infraestructura",
-      "ctaParadigm": "¿Qué es una base de conocimiento?",
-      "lede2": "Doctiling propone otra forma: organiza la información en bases de conocimiento con sus propias reglas de acceso y conecta un agente de IA que puede consultarla, relacionar datos y ejecutar acciones autorizadas en lenguaje natural.",
-      "ledeStrong": "Menos sistemas que construir. Más procesos que resolver.",
-      "titleMark": "cada proceso.",
-      "todayLabel": "hoy",
-      "withLabel": "con doctiling"
+      "titleMark": "documentos.",
+      "bullets": {
+        "b1": "Cada respuesta cita el párrafo exacto",
+        "b2": "El agente hace el trámite, no solo responde",
+        "b3": "Cada persona ve solo lo que le toca"
+      },
+      "ctaDemo": "Ver cómo funciona"
     },
     "showcase": {
       "eyebrow": "el estudio en vivo",
@@ -314,22 +329,28 @@
       "stripMore": "Ver por sector",
       "items": {
         "legal": {
-          "title": "Equipos legales"
+          "title": "Equipos legales",
+          "case": "Revisa contratos y cita la cláusula exacta."
         },
         "health": {
-          "title": "Salud"
+          "title": "Salud",
+          "case": "Resume historias y cita la guía clínica."
         },
         "finance": {
-          "title": "Finanzas"
+          "title": "Finanzas",
+          "case": "Cada cifra apunta al estado financiero de origen."
         },
         "accounting": {
-          "title": "Contabilidad"
+          "title": "Contabilidad",
+          "case": "Concilia y enlaza cada respuesta al asiento original."
         },
         "research": {
-          "title": "Investigación y posgrado"
+          "title": "Investigación y posgrado",
+          "case": "Sintetiza papers sin inventar referencias."
         },
         "consulting": {
-          "title": "Consultoría"
+          "title": "Consultoría",
+          "case": "Convierte un data room en entregables con fuente."
         }
       }
     },
@@ -345,26 +366,26 @@
       },
       "items": {
         "free": {
-          "eyebrow": "por invitación",
+          "eyebrow": "gratis",
           "name": "Gratis · Cupo patrocinado",
           "price": "$0",
-          "body": "Acceso gratis patrocinado, por invitación. Solicita una demo y activamos tu cupo en el estudio compartido con un presupuesto de IA patrocinado — sin tarjeta. Tus datos quedan aislados lógicamente por usuario.",
+          "body": "Gratis y sin tarjeta. Deja tu correo y te respondemos en menos de 24 h con tu invitación al estudio compartido, con un saldo de IA patrocinado.",
           "bullets": {
-            "p1": "Por invitación — solicita una demo para activar tu cupo.",
+            "p1": "Te respondemos en menos de 24 h con tu invitación.",
             "p2": "Presupuesto de IA patrocinado · 50 llamadas IA/día · 200/semana.",
             "p3": "Todos los topes Free se aplican del lado del servidor."
           },
-          "cta": "Solicitar acceso"
+          "cta": "Empieza gratis"
         },
         "platinum": {
           "eyebrow": "a medida",
           "name": "Platinum · Estudio soberano",
           "price": "A medida",
-          "body": "Base de datos dedicada Y infraestructura dedicada. Más un equipo de desarrollo que trabaja con tus stakeholders — humanos y agentes IA — para modificar el core de Doctiling: prompts, herramientas, integraciones, superficies de UI. Para organizaciones que necesitan el motor, no solo el wrapper.",
+          "body": "Base de datos e infraestructura dedicadas, marca blanca y un equipo que adapta Doctiling a tu forma de trabajar: instrucciones del agente, herramientas, integraciones y pantallas.",
           "bullets": {
-            "p1": "Base de datos dedicada + hosts de runtime dedicados.",
-            "p2": "Marca blanca completa, core personalizable (prompts, tools, UI).",
-            "p3": "Squad dev + agentes IA dedicado a tu tenant."
+            "p1": "Base de datos e infraestructura dedicadas.",
+            "p2": "Marca blanca completa, producto adaptable a tu flujo.",
+            "p3": "Un equipo dedicado a tu empresa."
           },
           "cta": "Hablemos"
         },
@@ -373,9 +394,9 @@
           "name": "Tu cuenta en el estudio compartido",
           "price": "Desde $91.000",
           "priceNote": "al mes, todo incluido",
-          "body": "Entras sin esperar invitación y pagas tú, con tu medio de pago. No necesitas servidor propio: usas el estudio que Doctiling ya tiene encendido, y tus datos quedan aislados por usuario.",
+          "body": "Pagas con tu medio de pago y entras de inmediato. No necesitas servidor propio: usas el estudio compartido y tus datos quedan aislados por usuario.",
           "priceLabel": "Al mes, todo incluido",
-          "note": "Cada precio ya suma la base de tu cuenta ($13.100) y el plan. No hay cobros aparte.",
+          "note": "Sin cobros aparte y sin permanencia: cancelas cuando quieras.",
           "benefitsTitle": "Qué recibes",
           "benefits": {
             "b1": "Bases de conocimiento con documentos de texto, tablas y grafos.",
@@ -406,6 +427,17 @@
             "max": "$763.000"
           },
           "billed": {
+            "basic": "",
+            "advanced": "",
+            "max": ""
+          },
+          "priceLabelYear": "Al año, todo incluido",
+          "pricesYear": {
+            "basic": "$910.000",
+            "advanced": "$2.680.000",
+            "max": "$7.630.000"
+          },
+          "billedYear": {
             "basic": "",
             "advanced": "",
             "max": ""
@@ -453,6 +485,17 @@
             "basic": "",
             "advanced": "",
             "max": ""
+          },
+          "priceLabelYear": "Por persona, al año",
+          "pricesYear": {
+            "basic": "$779.000",
+            "advanced": "$2.549.000",
+            "max": "$7.499.000"
+          },
+          "billedYear": {
+            "basic": "",
+            "advanced": "",
+            "max": ""
           }
         }
       },
@@ -461,24 +504,24 @@
         "items": {
           "basic": {
             "name": "Básico",
-            "queries": "$68.100 de saldo de IA al mes",
-            "daily": "Rinde cerca de 150 consultas",
+            "queries": "Cerca de 150 consultas al mes",
+            "daily": "IA incluida, sin cobros aparte",
             "info": "100 MB de información",
             "ext": "Chat para visitantes, del mismo saldo",
             "fit": "Para quien consulta de vez en cuando."
           },
           "advanced": {
             "name": "Avanzado",
-            "queries": "$225.500 de saldo de IA al mes",
-            "daily": "Rinde cerca de 500 consultas",
+            "queries": "Cerca de 500 consultas al mes",
+            "daily": "IA incluida, sin cobros aparte",
             "info": "5 GB de información",
             "ext": "Chat para visitantes, del mismo saldo",
             "fit": "Para quien trabaja con la IA todos los días."
           },
           "max": {
             "name": "Máximo",
-            "queries": "$678.000 de saldo de IA al mes",
-            "daily": "Rinde cerca de 1.500 consultas",
+            "queries": "Cerca de 1.500 consultas al mes",
+            "daily": "IA incluida, sin cobros aparte",
             "info": "15 GB de información",
             "ext": "Chat para visitantes, del mismo saldo",
             "fit": "Para uso intensivo y automatizaciones."
@@ -619,9 +662,19 @@
           "d6": "En pago anual no hay devolución al cancelar; el servicio sigue hasta terminar el año pagado.",
           "d7": "La lista de precios se revisa cada seis meses.",
           "d9": "El chat externo son las preguntas de visitantes por el chat público y el widget. Gasta del mismo saldo de IA y lo responde un modelo más liviano, así que cada pregunta gasta poco. Puedes ponerle un tope al mes para cuidar tu saldo.",
-          "d8": "El cobro automático y las recargas se están activando por etapas. Hoy la contratación se hace con nuestro equipo: solicita una demo y te acompañamos."
+          "d8": "El cobro automático y las recargas se están activando por etapas. Hoy la contratación se hace con nuestro equipo: solicita una demo y te acompañamos.",
+          "d10": "En el plan de una persona, cada precio ya suma la base de la cuenta ($13.100) y el plan.",
+          "d11": "Los planes traen un saldo de IA en pesos: $68.100, $225.500 o $678.000 al mes. «Cerca de 150, 500 o 1.500 consultas» es lo que rinde ese saldo con consultas normales."
         }
-      }
+      },
+      "edge": "Lo que un chat de IA general no hace: cita exacta, permisos por rol, trabajo en equipo y tareas programadas.",
+      "cycle": {
+        "label": "Forma de pago",
+        "monthly": "Mensual",
+        "annual": "Anual",
+        "save": "2 meses gratis"
+      },
+      "finePrintTitle": "Cómo se cobra, en detalle"
     },
     "selfHost": {
       "eyebrow": "uso soberano · licencia",
@@ -683,9 +736,9 @@
       }
     },
     "demo": {
-      "eyebrow": "solicita acceso",
-      "title": "Solicita tu acceso gratis.",
-      "body": "Cuéntanos quién eres y qué quieres fundamentar en documentos con cita. Revisaremos tu solicitud y te enviaremos una invitación por correo — tu cupo gratis patrocinado, sin tarjeta. Los equipos también pueden preguntar aquí por Gold y Platinum.",
+      "eyebrow": "empieza gratis",
+      "title": "Empieza gratis.",
+      "body": "Tu correo y para qué lo usarías: con eso basta. Te respondemos en menos de 24 h con tu invitación, sin tarjeta.",
       "fields": {
         "name": "Nombre (opcional)",
         "namePlaceholder": "Tu nombre completo",
@@ -695,12 +748,12 @@
         "emailPlaceholder": "tu@correo.com",
         "teamSize": "Tamaño del equipo (opcional)",
         "teamSizePlaceholder": "ej. 10–50",
-        "message": "¿Qué quieres hacer con Doctiling? (opcional)",
-        "messagePlaceholder": "Documentos, caso de uso, plazos…"
+        "message": "¿Para qué lo usarías? (opcional)",
+        "messagePlaceholder": "Ej.: revisar contratos y citar la cláusula exacta"
       },
-      "submit": "Solicitar acceso",
+      "submit": "Empieza gratis",
       "submitting": "Enviando…",
-      "success": "Gracias — revisa tu correo, te enviamos una confirmación. Revisaremos tu solicitud y te enviaremos tu invitación muy pronto.",
+      "success": "Gracias — revisa tu correo. Te respondemos en menos de 24 h con tu invitación.",
       "errors": {
         "missingFields": "Completa nombre, empresa, correo y mensaje.",
         "invalid_name": "Ingresa un nombre válido.",
@@ -713,7 +766,8 @@
         "rate_limited": "Demasiadas solicitudes desde esta dirección. Inténtalo de nuevo en una hora.",
         "captcha_failed": "No pudimos verificar que eres humano. Recarga la página e inténtalo de nuevo.",
         "consent_required": "Debes autorizar el tratamiento de tus datos para solicitar la demo."
-      }
+      },
+      "consentMore": "Leer el aviso completo"
     },
     "faq": {
       "eyebrow": "preguntas",
@@ -728,7 +782,7 @@
           "a": "Ninguno de los dos, aunque hace lo que ambos hacen. Guarda tus fuentes con permisos y las indexa por significado, pero su trabajo empieza ahí: estructurarlas en documentos, tablas y grafos, que tus expertos las curen — editar, validar, retirar lo obsoleto — y que agentes de IA las analicen con citas. Lo que obtienes no es un archivo encontrado, sino conocimiento verificado que se puede reutilizar, compartir y consultar desde otras herramientas."
         },
         "grounded": {
-          "q": "¿En qué se diferencia de un chat de IA genérico?",
+          "q": "¿En qué se diferencia de ChatGPT u otro chat de IA?",
           "a": "Los chats genéricos responden de memoria y a veces inventan. Doctiling indexa cada bloque de tus documentos y recupera los pasajes relevantes antes de responder, así cada afirmación llega con una cita a tu propio contenido. Si no está en tus fuentes, el agente lo dice en vez de adivinar."
         },
         "rag": {
@@ -768,9 +822,9 @@
     "cta": {
       "eyebrow": "cuando quieras",
       "title": "Tu equipo ya sabe. Haz que ese conocimiento trabaje.",
-      "lede": "Solicita tu acceso gratis con tu correo — lo revisamos y te enviamos la invitación enseguida. Sin tarjeta. ¿Ya tienes invitación? Inicia sesión y tu primera base de conocimiento está a un clic.",
-      "primary": "Solicitar acceso gratis",
-      "secondary": "Ya tengo una cuenta"
+      "lede": "Deja tu correo y te respondemos en menos de 24 h con tu invitación. Sin tarjeta.",
+      "primary": "Empieza gratis",
+      "secondary": "Ya tengo cuenta"
     },
     "footer": {
       "tagline": "conocimiento curado por expertos, trabajado por agentes",
@@ -782,7 +836,6 @@
         "privacy": "Privacidad",
         "terms": "Términos",
         "support": "Soporte",
-        "deck": "Pitch deck",
         "dataProcessing": "Tratamiento de datos",
         "cookies": "Cookies",
         "security": "Seguridad"
@@ -939,20 +992,20 @@
     },
     "proof": {
       "eyebrow": "pruebas",
-      "title": "Lo medimos antes de decirlo.",
+      "title": "Lo que ganas, medido.",
       "link": "Ver cómo lo medimos",
       "items": {
         "cites": {
           "label": "Respuestas que enlazan el bloque exacto",
-          "text": "de las respuestas **enlazan el bloque exacto** de donde sale cada dato. Antes, ninguna."
+          "text": "de las respuestas te llevan **al párrafo exacto** de donde salió el dato: **cero datos inventados**."
         },
         "small": {
           "label": "Tareas resueltas con un modelo pequeño",
-          "text": "de **tareas resueltas** por el agente con un **modelo pequeño en tu propia máquina**."
+          "text": "de las tareas las resuelve un **modelo pequeño en tu propia máquina**: lo confidencial **no tiene que salir**."
         },
         "edit": {
           "label": "Costo por edición lograda",
-          "text": "**más barato por edición lograda** y 3× más rápido cuando el agente **edita el documento** en vez de responder en el chat."
+          "text": "**menos costo** y 3× más rápido cuando el agente **edita el documento por ti** en vez de solo responder."
         }
       },
       "guarantees": {
@@ -961,9 +1014,9 @@
           "g1": "Cita en cada respuesta",
           "g2": "Permisos por rol",
           "g3": "Rastro de auditoría",
-          "g4": "Base de datos dedicada",
+          "g4": "Tus datos, aislados",
           "g5": "Tu propia IA o modelos locales",
-          "g6": "Self-host"
+          "g6": "En tu propia infraestructura"
         }
       }
     },
@@ -1685,6 +1738,13 @@
         "demo": "Para mí o mi equipo",
         "quote": "Para mi empresa"
       }
+    },
+    "captcha": {
+      "before": "Protegido por reCAPTCHA: aplican la ",
+      "privacy": "Política de privacidad",
+      "mid": " y las ",
+      "terms": "Condiciones del servicio",
+      "after": " de Google."
     }
   },
   "verticalsPage": {

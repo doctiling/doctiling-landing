@@ -8,6 +8,7 @@ import { AgentOutputSection } from './AgentOutputSection';
 import { EvidenceSection } from './EvidenceSection';
 import { BenchmarkSection } from './BenchmarkSection';
 import { ProductShowcase } from './ProductShowcase';
+import { PlatformSection } from './PlatformSection';
 
 export default function DocumentsPageClient() {
   const { t, locale } = useLandingText();
@@ -27,6 +28,7 @@ export default function DocumentsPageClient() {
       <AgentOutputSection />
       <EvidenceSection />
       <BenchmarkSection />
+      <PlatformSection />
       <ProductShowcase />
     </SubPageShell>
   );

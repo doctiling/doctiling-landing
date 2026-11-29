@@ -482,3 +482,9 @@
     animation: landing-float 5s ease-in-out infinite;
   }
 }
+
+/* The reCAPTCHA badge sat on top of the sticky CTA. Hidden, as Google allows, because
+   every protected form states it in text instead (CaptchaNotice). */
+.grecaptcha-badge {
+  visibility: hidden;
+}

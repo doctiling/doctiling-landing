@@ -19,6 +19,8 @@ describe('DocumentsPageClient', () => {
     expect(container.querySelector('section#cycle')).not.toBeNull();
     // The method behind the home page's three claims.
     expect(container.querySelector('section#benchmarks')).not.toBeNull();
+    // The platform section (models, document kinds) moved here from the home page.
+    expect(container.querySelector('section#platform')).not.toBeNull();
   });
 
   it('states its own promise and offers a way back to the landing', () => {

@@ -5,9 +5,10 @@ import { ArrowUpRight } from 'lucide-react';
 import { useLandingHost } from '../host';
 import { SubPageShell } from './SubPageShell';
 import { TopUpsSection } from './TopUpsSection';
+import { PricingFinePrint } from './PricingFinePrint';
 
-// /pricing: how the plan's monthly AI balance works and the top-ups that extend
-// it. The plans themselves stay on the home page (#stack), which links here.
+// /pricing: how the plan's monthly AI balance works, the top-ups that extend it,
+// and the fine print (what the price is made of, billing, disclaimers). The plans themselves stay on the home page (#stack), which links here.
 export default function PricingPage() {
   const { t, locale, landingHref } = useLandingHost();
   const plansHref = `${landingHref()}#stack`;
@@ -31,6 +32,7 @@ export default function PricingPage() {
       }
     >
       <TopUpsSection />
+      <PricingFinePrint />
     </SubPageShell>
   );
 }

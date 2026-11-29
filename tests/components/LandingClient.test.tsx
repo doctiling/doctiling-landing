@@ -50,7 +50,8 @@ describe('LandingClient', () => {
   it('a company asks for a quote; a person buys a plan online in the shared studio', async () => {
     const user = userEvent.setup();
     const { container } = renderWithHost(<LandingClient />);
-    // The person tab is the default: its CTA and buy buttons show without a click.
+    // The company tab opens first; a person picks their own tab to see the buy buttons.
+    await user.click(screen.getByRole('tab', { name: 'landing.tiers.tabs.personal' }));
     expect(screen.getByRole('link', { name: /landing\.tiers\.items\.personal\.cta/ })).toHaveAttribute(
       'href',
       'https://studio.doctiling.app/es/planes',
@@ -113,12 +114,9 @@ describe('LandingClient', () => {
         expect(card!.querySelector('[data-billed]')).toHaveTextContent(/^billed as COP [\d,]+$/);
       }
     }
-    // The AI balance in each plan is money too: dollars first, pesos beside.
-    expect(container.querySelector('[data-audience="gold"] [data-plan="basic"]')).toHaveTextContent(
-      /≈ USD 21 of AI balance a month \(COP 68,100\)/,
-    );
-    // The reference rate is stated once, in the fine print.
-    expect(container.querySelector('[data-disclaimer="d1"]')).toHaveTextContent(/USD.*COP 3,270/);
+    // Plans speak in queries, not in the AI balance behind them (that lives in the fine print on /pricing).
+    expect(container.querySelector('[data-audience="gold"] [data-plan="basic"]')).toHaveTextContent('About 150 queries a month');
+    expect(container.querySelector('section#stack')).not.toHaveTextContent('68,100');
   });
 
   it('keeps Spanish in pesos alone: no dollar figure and no second price line', () => {
@@ -128,30 +126,50 @@ describe('LandingClient', () => {
     expect(section!.querySelector('[data-byo]')).toHaveTextContent('$9.800 · $29.400 · $71.900');
     expect(section!.querySelectorAll('[data-billed]')).toHaveLength(0);
     expect(section!.querySelector('[data-audience="gold"] [data-plan="basic"] [data-price]')).toHaveTextContent('$77.900');
-    expect(section!.querySelector('[data-audience="gold"] [data-plan="basic"]')).toHaveTextContent('$68.100 de saldo de IA al mes');
+    expect(section!.querySelector('[data-audience="gold"] [data-plan="basic"]')).toHaveTextContent('Cerca de 150 consultas al mes');
+    expect(section).not.toHaveTextContent('$68.100');
   });
 
-  it('opens on the person tab and keeps the other panel in the document, hidden', () => {
+  it('opens on the company tab and keeps the other panel in the document, hidden', () => {
     const { container } = renderWithHost(<LandingClient />);
     expect(screen.getByRole('tablist', { name: 'landing.tiers.tabs.label' })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'landing.tiers.tabs.personal' })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('tab', { name: 'landing.tiers.tabs.gold' })).toHaveAttribute('aria-selected', 'false');
-    expect(container.querySelector('[data-audience="personal"]')).not.toHaveAttribute('hidden');
-    // Hidden, not removed: crawlers still read a company's prices.
-    expect(container.querySelector('[data-audience="gold"]')).toHaveAttribute('hidden');
+    const tabs = screen.getAllByRole('tab').map((tab) => tab.textContent).filter((n) => n?.startsWith('landing.tiers.tabs'));
+    expect(tabs).toEqual(['landing.tiers.tabs.gold', 'landing.tiers.tabs.personal', 'landing.tiers.tabs.sovereign']);
+    expect(screen.getByRole('tab', { name: 'landing.tiers.tabs.gold' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'landing.tiers.tabs.personal' })).toHaveAttribute('aria-selected', 'false');
+    expect(container.querySelector('[data-audience="gold"]')).not.toHaveAttribute('hidden');
+    // Hidden, not removed: crawlers still read a person's prices.
+    expect(container.querySelector('[data-audience="personal"]')).toHaveAttribute('hidden');
+  });
+
+  it('switches every plan price between monthly and annual (12 months for the price of 10)', async () => {
+    const user = userEvent.setup();
+    const { container } = renderWithHost(<LandingClient />, { locale: 'es', t: undefined });
+    const price = () => container.querySelector('[data-audience="gold"] [data-plan="basic"] [data-price]');
+    expect(screen.getByRole('radio', { name: /Mensual/ })).toHaveAttribute('aria-checked', 'true');
+    expect(price()).toHaveTextContent('$77.900');
+    await user.click(screen.getByRole('radio', { name: /Anual/ }));
+    expect(price()).toHaveTextContent('$779.000');
+    expect(container.querySelector('[data-audience="personal"] [data-plan="max"] [data-price]')).toHaveTextContent('$7.630.000');
+    expect(screen.getByRole('radio', { name: /Anual/ })).toHaveTextContent('2 meses gratis');
+  });
+
+  it('states once what a general AI chat does not do', () => {
+    const { container } = renderWithHost(<LandingClient />);
+    expect(container.querySelector('[data-edge]')).toHaveTextContent('landing.tiers.edge');
   });
 
   it('switches the visible panel when the other tab is picked', async () => {
     const user = userEvent.setup();
     const { container } = renderWithHost(<LandingClient />);
-    await user.click(screen.getByRole('tab', { name: 'landing.tiers.tabs.gold' }));
-    expect(screen.getByRole('tab', { name: 'landing.tiers.tabs.gold' })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('tab', { name: 'landing.tiers.tabs.personal' })).toHaveAttribute('aria-selected', 'false');
-    expect(container.querySelector('[data-audience="gold"]')).not.toHaveAttribute('hidden');
-    expect(container.querySelector('[data-audience="personal"]')).toHaveAttribute('hidden');
     await user.click(screen.getByRole('tab', { name: 'landing.tiers.tabs.personal' }));
+    expect(screen.getByRole('tab', { name: 'landing.tiers.tabs.personal' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'landing.tiers.tabs.gold' })).toHaveAttribute('aria-selected', 'false');
     expect(container.querySelector('[data-audience="personal"]')).not.toHaveAttribute('hidden');
     expect(container.querySelector('[data-audience="gold"]')).toHaveAttribute('hidden');
+    await user.click(screen.getByRole('tab', { name: 'landing.tiers.tabs.gold' }));
+    expect(container.querySelector('[data-audience="gold"]')).not.toHaveAttribute('hidden');
+    expect(container.querySelector('[data-audience="personal"]')).toHaveAttribute('hidden');
   });
 
   it('puts self-host in a third tab, sold as a license on the client infrastructure', async () => {
@@ -161,14 +179,14 @@ describe('LandingClient', () => {
     expect(panel).toHaveAttribute('hidden');
     await user.click(screen.getByRole('tab', { name: 'landing.tiers.tabs.sovereign' }));
     expect(panel).not.toHaveAttribute('hidden');
-    expect(container.querySelector('[data-audience="personal"]')).toHaveAttribute('hidden');
+    expect(container.querySelector('[data-audience="gold"]')).toHaveAttribute('hidden');
     expect(panel).toHaveTextContent('landing.selfHost.license.title');
     expect(panel!.querySelector('[data-license-quote]')).toHaveAttribute('href', '#demo');
   });
 
-  it('the hero self-host link opens the license tab on this page', () => {
+  it('the nav self-host link opens the license tab on this page', () => {
     renderWithHost(<LandingClient />);
-    expect(screen.getByRole('link', { name: /landing\.hero\.ctaSelfHost/ })).toHaveAttribute('href', '#self-host');
+    expect(screen.getByRole('link', { name: 'landing.nav.links.selfHost' })).toHaveAttribute('href', '#self-host');
   });
 
   it('arriving with #self-host opens the license tab', () => {
@@ -191,27 +209,12 @@ describe('LandingClient', () => {
     );
   });
 
-  it('says what the price is made of and how billing works, top-ups out of the billing facts', () => {
-    renderWithHost(<LandingClient />);
-    for (const part of ['compute', 'studio', 'info', 'ai']) {
-      expect(screen.getByText(`landing.tiers.parts.items.${part}.title`)).toBeInTheDocument();
-    }
-    for (const fact of ['fixed', 'monthly', 'annual', 'ownAi', 'overdue', 'cancel']) {
-      expect(screen.getByText(`landing.tiers.billing.items.${fact}.title`)).toBeInTheDocument();
-    }
-    expect(screen.queryByText('landing.tiers.billing.items.topup.title')).not.toBeInTheDocument();
-  });
-
-  it('prints the nine plain-words notices, the staged-rollout one last', () => {
+  it('moves what the price is made of, billing and the fine print to /pricing', () => {
     const { container } = renderWithHost(<LandingClient />);
-    expect(screen.getByText('landing.tiers.disclaimers.title')).toBeInTheDocument();
-    const order = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd9', 'd8'];
-    expect(Array.from(container.querySelectorAll('[data-disclaimer]')).map((li) => li.getAttribute('data-disclaimer'))).toEqual(order);
-    for (const d of order) {
-      expect(container.querySelector(`[data-disclaimer="${d}"]`)).toHaveTextContent(
-        `landing.tiers.disclaimers.items.${d}`,
-      );
-    }
+    expect(screen.queryByText('landing.tiers.parts.title')).not.toBeInTheDocument();
+    expect(container.querySelector('[data-billing]')).toBeNull();
+    expect(container.querySelector('[data-disclaimer]')).toBeNull();
+    expect(screen.getByRole('link', { name: /landing\.tiers\.finePrintTitle/ })).toHaveAttribute('href', '/es/pricing#fine-print');
   });
 
   it('offers a company its own AI and database, in the company panel only', () => {
@@ -228,21 +231,6 @@ describe('LandingClient', () => {
         expect(card).toHaveTextContent(`landing.tiers.byo.items.${item}.${key}`);
       }
     }
-  });
-
-  it('keeps own AI out of sight for a person: the billing fact shows with the company tab only', async () => {
-    const user = userEvent.setup();
-    const { container } = renderWithHost(<LandingClient />);
-    const fact = () => container.querySelector('[data-billing="ownAi"]');
-    expect(fact()).toHaveTextContent('landing.tiers.billing.items.ownAi.title');
-    // The person tab opens first: own AI starts hidden.
-    expect(fact()).toHaveAttribute('hidden');
-    // The other five facts apply to both audiences.
-    expect(container.querySelectorAll('[data-billing]:not([hidden])')).toHaveLength(5);
-    await user.click(screen.getByRole('tab', { name: 'landing.tiers.tabs.gold' }));
-    expect(fact()).not.toHaveAttribute('hidden');
-    await user.click(screen.getByRole('tab', { name: 'landing.tiers.tabs.personal' }));
-    expect(fact()).toHaveAttribute('hidden');
   });
 
   it('says on every plan, for both audiences, that visitor chat spends the same balance', () => {
@@ -290,37 +278,44 @@ describe('LandingClient', () => {
     expect(screen.getByText('landing.faq.items.grounded.a')).toBeInTheDocument();
   });
 
-  it('keeps the header to two menus and three anchors', () => {
-    renderWithHost(<LandingClient />);
+  it('keeps the header to two menus and three plain-language anchors, no pitch deck', () => {
+    const { container } = renderWithHost(<LandingClient />);
     expect(screen.getByText('landing.nav.links.product')).toBeInTheDocument();
     expect(screen.getByText('landing.nav.resources')).toBeInTheDocument();
     expect(screen.getAllByText('landing.nav.links.verticals').length).toBeGreaterThan(0);
     expect(screen.getByText('landing.nav.links.selfHost')).toBeInTheDocument();
     expect(screen.getByText('landing.nav.links.faq')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'landing.nav.links.benchmarks' })).toHaveAttribute('href', '#benchmarks');
-    expect(screen.getByRole('link', { name: 'landing.nav.links.control' })).toHaveAttribute('href', '/es/connect#control');
+    expect(screen.getByRole('link', { name: 'landing.nav.links.how' })).toHaveAttribute('href', '#differentiator');
+    expect(screen.getByRole('link', { name: 'landing.nav.links.security' })).toHaveAttribute('href', '#security');
+    expect(screen.getByRole('link', { name: 'landing.nav.links.stack' })).toHaveAttribute('href', '#stack');
+    expect(container.querySelector('a[href*="Pitch-Deck"]')).toBeNull();
   });
 
-  it('the hero shows the live chat demo (the video short moved out of the hero) and still points at the real captures', () => {
+  it('gives the hero one action, three short benefits and one way to see it work', () => {
+    renderWithHost(<LandingClient />);
+    for (const b of ['b1', 'b2', 'b3']) expect(screen.getByText(`landing.hero.bullets.${b}`)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /landing\.hero\.ctaDemo/ })).toHaveAttribute('href', '#differentiator');
+    for (const gone of ['ctaSelfHost', 'ctaParadigm', 'ctaSecondary', 'lede', 'lede2', 'ledeStrong']) {
+      expect(screen.queryByText(`landing.hero.${gone}`)).not.toBeInTheDocument();
+    }
+  });
+
+  it('the hero shows the live chat demo (the video short moved out of the hero)', () => {
     const { container } = renderWithHost(<LandingClient />);
     expect(container.querySelector('iframe')).toBeNull();
     expect(screen.getByLabelText('landing.heroDemo.label')).toBeInTheDocument();
     expect(screen.getByText('landing.heroDemo.scripts.legal.u1')).toBeInTheDocument();
     expect(container.querySelector('section#differentiator')).not.toBeNull();
     expect(container.querySelector('section#video')).toBeNull();
-    // The MCP hub diagram moved from the hero to the interfaces section.
-    expect(container.querySelector('#anywhere svg[aria-label="landing.connect.diagramAlt"]')).not.toBeNull();
-    expect(screen.getByRole('link', { name: 'landing.hero.ctaSecondary' })).toHaveAttribute(
-      'href',
-      '/es/documents#evidence',
-    );
+    // The MCP hub diagram moved to the interfaces section — and that section moved to /connect.
+    expect(container.querySelector('#anywhere svg[aria-label="landing.connect.diagramAlt"]')).toBeNull();
   });
 
-  it('leads with the differentiator, then benchmarks; captures and data control live on their own pages', () => {
+  it('tells one story: differentiator, proof, sectors, security, prices, contact; the technical sections live on their own pages', () => {
     const { container } = renderWithHost(<LandingClient />);
     const ids = Array.from(container.querySelectorAll('section[id]')).map((s) => s.id);
-    for (const gone of ['paradigm', 'compare', 'evidence', 'control']) expect(ids).not.toContain(gone);
-    const order = ['differentiator', 'benchmarks', 'platform', 'anywhere', 'stack', 'demo'];
+    for (const gone of ['paradigm', 'compare', 'evidence', 'control', 'platform', 'anywhere']) expect(ids).not.toContain(gone);
+    const order = ['differentiator', 'benchmarks', 'verticals', 'security', 'stack', 'demo', 'faq'];
     for (const id of order) expect(ids).toContain(id);
     expect(order.map((id) => ids.indexOf(id))).toEqual([...order.map((id) => ids.indexOf(id))].sort((a, b) => a - b));
   });
@@ -413,10 +408,10 @@ describe('LandingClient', () => {
     expect(screen.queryByText('landing.verticals.edgeLabel')).not.toBeInTheDocument();
   });
 
-  it('folds the fine print under its title', () => {
+  it('opens the FAQ with the number-one objection: how it differs from a general AI chat', () => {
     renderWithHost(<LandingClient />);
-    const title = screen.getByText('landing.tiers.disclaimers.title');
-    expect(title.closest('details')).not.toHaveAttribute('open');
+    const questions = screen.getAllByRole('button', { name: /landing\.faq\.items\..*\.q/ });
+    expect(questions[0]).toHaveTextContent('landing.faq.items.grounded.q');
   });
 
   it('lists pricing in the resources menu and the footer', () => {

@@ -92,12 +92,12 @@ describe('LandingClient', () => {
     expect(assign).toHaveBeenCalledWith('/es/kb?new=Contratos%20de%20proveedores');
   });
 
-  it('hands a support question over to the studio, never answering it here', async () => {
+  it('hands a support question over to the studio to be sent there, never answering it here', async () => {
     const user = userEvent.setup();
     renderWithHost(<LandingClient />);
     await user.click(screen.getByRole('button', { name: /landing\.home\.modes\.support/ }));
     await user.type(screen.getByRole('textbox'), '¿Cómo comparto una base?{Enter}');
-    expect(assign).toHaveBeenCalledWith('/es/kb?help=%C2%BFC%C3%B3mo%20comparto%20una%20base%3F');
+    expect(assign).toHaveBeenCalledWith('/es/kb?help=%C2%BFC%C3%B3mo%20comparto%20una%20base%3F&send=1');
   });
 
   it('keeps the header to two menus and two pages, and starts free at the sign-in', () => {

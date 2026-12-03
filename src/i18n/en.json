@@ -256,7 +256,7 @@
       "videoPlay": "Watch the demo",
       "eyebrow": "AI knowledge base for teams",
       "titleLine1": "Ask your",
-      "titleAccent": "Knowledge curated by experts, worked by agents.",
+      "titleAccent": "Ask your documents.",
       "freeBadge": "Free, no credit card · we reply within 24 h",
       "ctaPrimary": "Start free",
       "access": {
@@ -822,7 +822,7 @@
       "secondary": "I already have an account"
     },
     "footer": {
-      "tagline": "knowledge curated by experts, worked by agents",
+      "tagline": "Ask your documents",
       "rights": "© {year} Doctiling. All rights reserved.",
       "links": {
         "signin": "Sign in",
@@ -2551,7 +2551,7 @@
   "productPage": {
     "hero": {
       "eyebrow": "product",
-      "title": "Knowledge curated by experts, worked by agents.",
+      "title": "Ask your documents.",
       "lede": "Your documents, tables and graphs in one base the agent reads, analyses and writes, always citing the source. How it works and what it already does for real teams."
     }
   },

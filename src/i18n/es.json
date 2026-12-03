@@ -256,7 +256,7 @@
       "videoPlay": "Ver el demo",
       "eyebrow": "base de conocimiento con IA para equipos",
       "titleLine1": "Pregúntale a tus",
-      "titleAccent": "Conocimiento curado por expertos, trabajado por agentes.",
+      "titleAccent": "Pregúntale a tus documentos.",
       "freeBadge": "Gratis y sin tarjeta · te respondemos en menos de 24 h",
       "ctaPrimary": "Empieza gratis",
       "access": {
@@ -822,7 +822,7 @@
       "secondary": "Ya tengo cuenta"
     },
     "footer": {
-      "tagline": "conocimiento curado por expertos, trabajado por agentes",
+      "tagline": "Pregúntale a tus documentos",
       "rights": "© {year} Doctiling. Todos los derechos reservados.",
       "links": {
         "signin": "Iniciar sesión",
@@ -2551,7 +2551,7 @@
   "productPage": {
     "hero": {
       "eyebrow": "producto",
-      "title": "Conocimiento curado por expertos, trabajado por agentes.",
+      "title": "Pregúntale a tus documentos.",
       "lede": "Tus documentos, tablas y grafos en una base que el agente lee, analiza y escribe, siempre con la cita a la fuente. Así funciona y esto es lo que ya hace por equipos reales."
     }
   },

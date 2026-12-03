@@ -1,17 +1,18 @@
 'use client';
 
-import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 import { useLandingHost } from '../host';
 import { SubPageShell } from './SubPageShell';
+import { TiersSection } from './TiersSection';
 import { TopUpsSection } from './TopUpsSection';
 import { PricingFinePrint } from './PricingFinePrint';
+import { ContactSection } from './ContactSection';
 
-// /pricing: how the plan's monthly AI balance works, the top-ups that extend it,
-// and the fine print (what the price is made of, billing, disclaimers). The plans themselves stay on the home page (#stack), which links here.
+// /pricing: the plans (moved off the home, doctiling-landing#43), how the plan's monthly AI
+// balance works, the top-ups that extend it, the fine print, and the form to ask for more
+// free credit or a company quote.
 export default function PricingPage() {
-  const { t, locale, landingHref } = useLandingHost();
-  const plansHref = `${landingHref()}#stack`;
+  const { t, locale, isAuthenticated, href } = useLandingHost();
+  const startHref = isAuthenticated ? href('app') : href('signin');
 
   return (
     <SubPageShell
@@ -19,20 +20,14 @@ export default function PricingPage() {
       title={t('pricingPage.hero.title')}
       lede={t('pricingPage.hero.lede')}
       siblings={[
-        { href: `/${locale}/documents`, label: t('landing.nav.links.docTypes') },
-        { href: `/${locale}/verticals`, label: t('landing.nav.links.verticals') },
+        { href: `/${locale}/enterprise`, label: t('landing.nav.links.enterprise') },
+        { href: `/${locale}/faq`, label: t('landing.nav.links.faq') },
       ]}
-      heroAction={
-        <Link
-          href={plansHref}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline"
-        >
-          {t('pricingPage.plansLink')} <ArrowUpRight className="size-3.5" aria-hidden="true" />
-        </Link>
-      }
     >
+      <TiersSection requestAccessHref={startHref} />
       <TopUpsSection />
       <PricingFinePrint />
+      <ContactSection />
     </SubPageShell>
   );
 }

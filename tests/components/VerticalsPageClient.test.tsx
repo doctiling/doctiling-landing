@@ -17,12 +17,12 @@ describe('VerticalsPageClient', () => {
     }
   });
 
-  it('points access CTAs at the demo anchor when unauthenticated', () => {
+  it('points access CTAs at the sign-in (open sign-up) when unauthenticated', () => {
     renderWithHost(<VerticalsPageClient />);
     const primary = screen.getByRole('link', { name: 'verticalsPage.hero.ctaPrimary' });
-    expect(primary).toHaveAttribute('href', '/en/landing#demo');
+    expect(primary).toHaveAttribute('href', '/en/signin');
     const nav = screen.getByRole('link', { name: 'verticalsPage.nav.requestAccess' });
-    expect(nav).toHaveAttribute('href', '/en/landing#demo');
+    expect(nav).toHaveAttribute('href', '/en/signin');
   });
 
   it('points access CTAs at the app when authenticated', () => {

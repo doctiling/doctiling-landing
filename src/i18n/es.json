@@ -244,17 +244,12 @@
         "evidence": "En acción",
         "pricing": "Precios y recargas",
         "how": "Cómo funciona",
-        "security": "Seguridad"
+        "security": "Seguridad",
+        "enterprise": "Para empresas"
       },
       "signin": "Iniciar sesión",
       "openApp": "Abrir estudio",
       "resources": "Recursos"
-    },
-    "sticky": {
-      "pitch": "Gratis y sin tarjeta. Deja tu correo y te respondemos en menos de 24 h.",
-      "pitchShort": "Gratis · respuesta en menos de 24 h.",
-      "hint": "Salta al formulario de acceso — solo necesitas tu correo.",
-      "dismiss": "Cerrar esta barra"
     },
     "hero": {
       "videoTitle": "Video demo de Doctiling",
@@ -795,7 +790,7 @@
         },
         "free": {
           "q": "¿Cómo obtengo el acceso gratis?",
-          "a": "El acceso gratis es patrocinado y por invitación. Solicita una demo con tu correo; cuando lo aprobemos podrás iniciar sesión y usar el estudio completo — bases de conocimiento, editor de documentos, agente IA con citas, vista espejo, herramientas propias — con un presupuesto de IA patrocinado y una cuota de 50 llamadas IA al día. Sin tarjeta, sin reloj de prueba. Pasa a un plan pago solo si necesitas aislamiento o más volumen."
+          "a": "Te registras con tu correo o tu cuenta de Google y recibes crédito de IA gratis para probar el estudio completo — bases de conocimiento, editor de documentos, agente IA con citas, vista espejo, herramientas propias. Sin tarjeta, sin reloj de prueba. Si necesitas más crédito, pídelo desde el estudio en «Mejorar plan» y lo revisamos; pasa a un plan pago solo si necesitas más volumen."
         },
         "mcp": {
           "q": "¿Qué es MCP y por qué debería importarme?",
@@ -822,7 +817,7 @@
     "cta": {
       "eyebrow": "cuando quieras",
       "title": "Tu equipo ya sabe. Haz que ese conocimiento trabaje.",
-      "lede": "Deja tu correo y te respondemos en menos de 24 h con tu invitación. Sin tarjeta.",
+      "lede": "Regístrate gratis con tu correo y empieza hoy. Sin tarjeta.",
       "primary": "Empieza gratis",
       "secondary": "Ya tengo cuenta"
     },
@@ -862,7 +857,7 @@
       }
     },
     "subnav": {
-      "requestAccess": "Solicitar acceso",
+      "requestAccess": "Empieza gratis",
       "back": "Volver al inicio"
     },
     "evidence": {
@@ -1745,6 +1740,47 @@
       "mid": " y las ",
       "terms": "Condiciones del servicio",
       "after": " de Google."
+    },
+    "home": {
+      "notice": "Nuevo · regístrate gratis y recibe crédito de IA para probarlo",
+      "title": "Pregúntale a tus documentos",
+      "lede": "Crea una base de conocimiento, súbele tus documentos y deja que el agente te ayude a leer, analizar y escribir.",
+      "modes": {
+        "new": "Nueva base",
+        "search": "Buscar",
+        "support": "Soporte"
+      },
+      "placeholder": {
+        "new": "¿Cómo se llama tu nueva base? Ej. Contratos de proveedores",
+        "search": "Busca en guías, precios, casos de uso y preguntas…",
+        "support": "Escribe tu pregunta para el agente de soporte…"
+      },
+      "hint": {
+        "new": "Te llevamos al estudio. Si no tienes cuenta, te registras gratis.",
+        "search": "Búsqueda por título y contenido · ⌘K desde cualquier lugar",
+        "support": "Te llevamos al estudio con tu pregunta escrita; responde el agente de soporte."
+      },
+      "run": {
+        "new": "Crear en el estudio",
+        "search": "Abrir",
+        "support": "Preguntar en el estudio"
+      },
+      "inputLabel": "Qué quieres hacer",
+      "modesLabel": "Modo",
+      "empty": "Nada con «{q}». Prueba en Soporte: el agente puede saberlo.",
+      "kinds": {
+        "page": "Página",
+        "guide": "Guía",
+        "useCase": "Caso de uso",
+        "compare": "Comparativa",
+        "faq": "Pregunta"
+      },
+      "pills": {
+        "enterprise": "Para empresas",
+        "pricing": "Precios",
+        "selfHost": "Self-host",
+        "guides": "Guías y casos"
+      }
     }
   },
   "verticalsPage": {
@@ -2499,7 +2535,27 @@
       "eyebrow": "precios",
       "title": "Saldo de IA y recargas.",
       "lede": "Cada plan trae un saldo de IA mensual en pesos. Aquí ves cómo se gasta, qué pasa si se acaba y cuánto rinde una recarga."
-    },
-    "plansLink": "Ver los planes"
+    }
+  },
+  "productPage": {
+    "hero": {
+      "eyebrow": "producto",
+      "title": "Conocimiento curado por expertos, trabajado por agentes.",
+      "lede": "Tus documentos, tablas y grafos en una base que el agente lee, analiza y escribe, siempre con la cita a la fuente. Así funciona y esto es lo que ya hace por equipos reales."
+    }
+  },
+  "enterprisePage": {
+    "hero": {
+      "eyebrow": "para empresas",
+      "title": "IA que tu equipo de seguridad puede aprobar.",
+      "lede": "Tú decides quién entra, qué sale y qué puede hacer el agente, y cada acción deja evidencia. Un espacio propio para tu empresa, con tus sectores y tu forma de trabajar."
+    }
+  },
+  "faqPage": {
+    "hero": {
+      "eyebrow": "preguntas",
+      "title": "Todo lo que preguntarías antes de entrar.",
+      "lede": "Qué es Doctiling, en qué se diferencia de un chat de IA, quién ve tus documentos, cuánto cuesta y cómo empezar gratis."
+    }
   }
 }

@@ -36,7 +36,7 @@ export default function VerticalsPageClient() {
   const homeHref = landingHref();
   const signinHref = href('signin');
   const appHref = href('app');
-  const requestAccessHref = isAuthed ? appHref : `${homeHref}#demo`;
+  const requestAccessHref = isAuthed ? appHref : href('signin');
 
   return (
     <main className="relative isolate overflow-hidden">

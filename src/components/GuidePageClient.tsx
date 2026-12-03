@@ -45,7 +45,7 @@ export default function GuidePageClient({ slug }: { slug: GuideSlug }) {
       heroAction={
         isAuthenticated ? null : (
           <div id="access" className="mt-2">
-            <HeroAccessForm detailsHref={`${landingHref()}#demo`} form="guide" page={page} analytics={GUIDE_CTA} />
+            <HeroAccessForm detailsHref={`${landingHref('pricing')}#demo`} form="guide" page={page} analytics={GUIDE_CTA} />
           </div>
         )
       }

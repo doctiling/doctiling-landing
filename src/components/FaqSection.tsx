@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useLandingText } from '../host';
 import { H2, MiniTitle } from '@doctiling/ui/atoms/typography';
 import {
@@ -13,6 +14,12 @@ import { FAQ_KEYS } from './faq-keys';
 
 export function FaqSection() {
   const { t } = useLandingText();
+  // A search hit links `/faq#<key>`: that answer opens on arrival (doctiling-landing#43).
+  const [open, setOpen] = useState('');
+  useEffect(() => {
+    const key = window.location.hash.slice(1);
+    if ((FAQ_KEYS as readonly string[]).includes(key)) setOpen(key);
+  }, []);
   return (
     <section id="faq" className="border-t border-border">
       <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
@@ -24,9 +31,9 @@ export function FaqSection() {
             </H2>
           </Reveal>
           <Reveal className="lg:col-span-8" delay={120}>
-            <Accordion type="single" collapsible className="landing-card w-full divide-y divide-border px-6 sm:px-8">
+            <Accordion type="single" collapsible value={open} onValueChange={setOpen} className="landing-card w-full divide-y divide-border px-6 sm:px-8">
               {FAQ_KEYS.map((key) => (
-                <AccordionItem key={key} value={key} className="border-0">
+                <AccordionItem key={key} id={key} value={key} className="scroll-mt-24 border-0">
                   <AccordionTrigger className="gap-4 py-5 text-left font-display text-lg font-normal leading-snug hover:no-underline hover:text-accent">
                     {t(`landing.faq.items.${key}.q`)}
                   </AccordionTrigger>

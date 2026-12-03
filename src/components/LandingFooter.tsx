@@ -52,9 +52,9 @@ export function LandingFooter({
           <Link href={`/${locale}/pricing`} className={LINK}>
             {t('landing.nav.links.pricing')}
           </Link>
-          <a href="#workflow" className={LINK}>
+          <Link href={`/${locale}/product`} className={LINK}>
             {t('landing.footer.links.workflow')}
-          </a>
+          </Link>
         </nav>
         {/* Crawlable links to every catalogue page: without them search engines see orphans */}
         <nav aria-label={t('landing.footer.columns.useCases')} className="flex flex-col gap-2.5 text-sm">
@@ -105,7 +105,7 @@ export function LandingFooter({
             <Mail className="size-3.5" />
             {supportEmail}
           </a>
-          <a href="#demo" className={LINK}>
+          <a href={`/${locale}/pricing#demo`} className={LINK}>
             {t('landing.nav.links.demo')}
           </a>
           {SOCIAL_PROFILES.map(({ label, url }) => (

@@ -16,10 +16,11 @@ import { QuoteRequestForm } from './QuoteRequestForm';
 export const QUOTE_HASH = '#cotizar';
 type Tab = 'demo' | 'quote';
 
-export function ContactSection() {
+/** `initialTab`: the tab a page opens on (the enterprise page opens the quote). */
+export function ContactSection({ initialTab = 'demo' }: { initialTab?: Tab } = {}) {
   const { t, submitQuoteRequest } = useLandingHost();
   const canQuote = Boolean(submitQuoteRequest);
-  const [tab, setTab] = useState<Tab>('demo');
+  const [tab, setTab] = useState<Tab>(canQuote ? initialTab : 'demo');
 
   useEffect(() => {
     if (!canQuote) return;

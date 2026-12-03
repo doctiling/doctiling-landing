@@ -26,6 +26,9 @@ export { default as DocumentsPage } from './components/DocumentsPageClient';
 export { default as ConnectPage } from './components/ConnectPageClient';
 export { default as VerticalsPage } from './components/VerticalsPageClient';
 export { default as PricingPage } from './components/PricingPageClient';
+export { default as ProductPage } from './components/ProductPageClient';
+export { default as EnterprisePage } from './components/EnterprisePageClient';
+export { default as FaqPage } from './components/FaqPageClient';
 export { default as UseCasePage, USE_CASE_CTA } from './components/UseCasePageClient';
 export { default as ComparePage, COMPARE_CTA } from './components/ComparePageClient';
 export { default as GuidePage, GUIDE_CTA } from './components/GuidePageClient';
@@ -55,6 +58,8 @@ export {
 export { USE_CASE_SLUGS, USE_CASES, isUseCaseSlug, type UseCaseSlug } from './use-cases';
 export { COMPARE_SLUGS, COMPARE, isCompareSlug, type CompareSlug } from './compare';
 export { GUIDE_SLUGS, GUIDES, isGuideSlug, type GuideSlug } from './guides';
+
+export { buildSearchIndex, searchEntries, type SearchEntry, type SearchHit, type SearchKind } from './search';
 
 export { llmsTxt, llmsFullTxt, LLMS_SITE_URL } from './llms';
 

@@ -187,6 +187,54 @@ const STATIC_SEO_COPY: Record<LandingSlug, LocalizedCopy> = {
       ],
     },
   },
+  product: {
+    en: {
+      title: 'How Doctiling works — expert-curated knowledge worked by AI agents',
+      description:
+        'A process lives in a knowledge base, not in a new system: documents, tables and graphs the agent reads, analyses and writes, always citing the source. How it works and the proof from real teams.',
+      ogAlt: 'How Doctiling works — expert-curated knowledge worked by AI agents',
+      keywords: ['AI knowledge base', 'AI agent with citations', 'knowledge management', 'RAG as a product', 'AI workspace'],
+    },
+    es: {
+      title: 'Cómo funciona Doctiling — conocimiento curado trabajado por agentes',
+      description:
+        'Un proceso vive en una base de conocimiento, no en un sistema nuevo: documentos, tablas y grafos que el agente lee, analiza y escribe, siempre con la cita a la fuente. Cómo funciona y la prueba con equipos reales.',
+      ogAlt: 'Cómo funciona Doctiling — conocimiento curado trabajado por agentes de IA',
+      keywords: ['base de conocimiento IA', 'agente IA con citas', 'gestión del conocimiento', 'RAG como producto', 'AI workspace'],
+    },
+  },
+  enterprise: {
+    en: {
+      title: 'Doctiling for companies — governed AI knowledge base',
+      description:
+        'Your directory, roles, SSO, audit trail and a root who governs security: AI your security team can approve. Fields we serve and a quote for a space of your own.',
+      ogAlt: 'Doctiling for companies — governed AI knowledge base',
+      keywords: ['enterprise AI knowledge base', 'AI governance', 'SSO knowledge base', 'ISO 27001 AI', 'audit trail AI'],
+    },
+    es: {
+      title: 'Doctiling para empresas — base de conocimiento con IA gobernada',
+      description:
+        'Tu directorio, roles, SSO, trazabilidad y un root que gobierna la seguridad: IA que tu equipo de seguridad puede aprobar. Los sectores que atendemos y una cotización para tu propio espacio.',
+      ogAlt: 'Doctiling para empresas — base de conocimiento con IA gobernada',
+      keywords: ['base de conocimiento IA empresarial', 'gobierno de IA', 'SSO base de conocimiento', 'ISO 27001 IA', 'trazabilidad IA'],
+    },
+  },
+  faq: {
+    en: {
+      title: 'Doctiling FAQ — what it is, privacy, pricing and free access',
+      description:
+        'What Doctiling is, how it differs from an AI chat, who sees your documents, what it costs and how to start free with AI credit.',
+      ogAlt: 'Doctiling frequently asked questions',
+      keywords: ['Doctiling FAQ', 'AI knowledge base questions', 'free AI knowledge base', 'Doctiling pricing'],
+    },
+    es: {
+      title: 'Preguntas frecuentes de Doctiling — qué es, privacidad, precios y acceso gratis',
+      description:
+        'Qué es Doctiling, en qué se diferencia de un chat de IA, quién ve tus documentos, cuánto cuesta y cómo empezar gratis con crédito de IA.',
+      ogAlt: 'Preguntas frecuentes de Doctiling',
+      keywords: ['preguntas frecuentes Doctiling', 'qué es Doctiling', 'base de conocimiento IA gratis', 'precios Doctiling'],
+    },
+  },
   pricing: {
     en: {
       title: 'Doctiling pricing — AI balance and top-ups',

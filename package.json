@@ -1,6 +1,6 @@
 {
   "name": "@doctiling/landing",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "description": "Doctiling marketing surface (landing + documents, connect, verticals, pricing, use-case, comparison and guide pages) as a host-agnostic Next.js package",
   "main": "src/index.ts",
   "types": "src/index.ts",
@@ -69,17 +69,23 @@
     "$comment": "Mirror of src/routes.ts, src/use-cases.ts, src/compare.ts and src/guides.ts for hosts that read the package without a TS loader (plain-Node build scripts). `slugs` = one static route each; `segments` = every top-level path segment the package owns (the studio-edition leak check must scan these); `useCases` / `compare` / `guides` = the pages under /{locale}/use-cases/, /{locale}/compare/ and /{locale}/guides/. tests/routes-seo.test.ts fails if they drift.",
     "slugs": [
       "landing",
-      "documents",
-      "connect",
-      "verticals",
-      "pricing"
-    ],
-    "segments": [
-      "landing",
+      "product",
+      "enterprise",
       "documents",
       "connect",
       "verticals",
       "pricing",
+      "faq"
+    ],
+    "segments": [
+      "landing",
+      "product",
+      "enterprise",
+      "documents",
+      "connect",
+      "verticals",
+      "pricing",
+      "faq",
       "use-cases",
       "compare",
       "guides"

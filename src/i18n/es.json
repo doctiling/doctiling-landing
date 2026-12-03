@@ -1791,7 +1791,8 @@
         "newChat": "Nueva conversación",
         "source": "la guía",
         "followups": "Sigue con"
-      }
+      },
+      "suggested": "Casos de uso"
     }
   },
   "verticalsPage": {

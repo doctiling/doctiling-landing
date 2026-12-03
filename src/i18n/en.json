@@ -1791,7 +1791,8 @@
         "newChat": "New conversation",
         "source": "the guide",
         "followups": "Keep going with"
-      }
+      },
+      "suggested": "Use cases"
     }
   },
   "verticalsPage": {

@@ -50,6 +50,8 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
   const query = text.trim();
   const hits = useMemo(() => (mode === 'search' ? searchEntries(index, query) : []), [index, mode, query]);
   const pageHref = (path: string) => `/${locale}/${path}`;
+  // Before anything is typed, search offers the use cases: the questions most visitors come with.
+  const suggested = useMemo(() => index.filter((e) => e.kind === 'useCase'), [index]);
 
   // ⌘K / Ctrl+K: back to search from anywhere on the page.
   useEffect(() => {
@@ -152,7 +154,7 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
           setActive(0);
         }}
         onKeyDown={onKeyDown}
-        rows={2}
+        rows={chatting ? 1 : 2}
         maxLength={mode === 'new' ? NAME_MAX : QUESTION_MAX}
         aria-label={t('landing.home.inputLabel')}
         placeholder={t(`landing.home.placeholder.${mode}`)}
@@ -286,9 +288,10 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
             );
           })}
         </ol>
-        <div ref={endRef} className="h-48 sm:h-44" aria-hidden="true" />
+        <div ref={endRef} className="h-[calc(12rem+env(safe-area-inset-bottom,0px))] sm:h-44" aria-hidden="true" />
         {/* The bar stays at the bottom of the window while the conversation scrolls behind it. */}
-        <div className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-background via-background/95 to-transparent px-4 pb-4 pt-8 sm:px-6">
+        {/* The phone's home bar and rounded corners stay clear: the safe area pads the bottom. */}
+        <div className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-background via-background/95 to-transparent px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-8 sm:px-6">
           <div className="mx-auto max-w-4xl">{composer}</div>
         </div>
       </div>
@@ -324,6 +327,26 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
             </li>
           ))}
         </ul>
+      ) : mode === 'search' && !query ? (
+        <div className="landing-card mt-2 p-1.5" data-testid="home-search-suggested">
+          <p className="px-3 pb-1 pt-2 text-xs font-medium text-muted-foreground">{t('landing.home.suggested')}</p>
+          <ul className="grid grid-cols-1 gap-0.5 sm:grid-cols-2">
+            {suggested.map((entry) => (
+              <li key={entry.path} className="min-w-0">
+                <Link
+                  href={pageHref(entry.path)}
+                  className="flex items-start gap-2.5 rounded-xl px-3 py-2.5 transition-colors hover:bg-primary/5"
+                >
+                  <BookOpen className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium text-foreground">{entry.title}</span>
+                    <span className="block truncate text-xs text-muted-foreground">{entry.body}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : (
         <p className="mt-3 text-center text-sm text-muted-foreground">{t(`landing.home.hint.${mode}`)}</p>
       )}

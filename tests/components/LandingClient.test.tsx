@@ -76,6 +76,18 @@ describe('LandingClient', () => {
     expect(assign).toHaveBeenCalledWith(hrefs[0]);
   });
 
+  it('offers the use cases before anything is typed, and steps aside for results', async () => {
+    const user = userEvent.setup();
+    renderWithHost(<LandingClient />, { locale: 'es', t: undefined });
+    const suggested = screen.getByTestId('home-search-suggested');
+    const hrefs = Array.from(suggested.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(USE_CASE_SLUGS.map((s) => `/es/use-cases/${s}`));
+    expect(suggested).toHaveTextContent('Casos de uso');
+    await user.type(screen.getByRole('textbox'), 'mcp');
+    expect(screen.queryByTestId('home-search-suggested')).toBeNull();
+    expect(screen.getByTestId('home-search-results')).toBeInTheDocument();
+  });
+
   it('offers support when the search finds nothing', async () => {
     const user = userEvent.setup();
     renderWithHost(<LandingClient />, { locale: 'es', t: undefined });

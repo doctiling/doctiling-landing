@@ -160,18 +160,20 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
         placeholder={t(`landing.home.placeholder.${mode}`)}
         className="w-full resize-none bg-transparent px-2 py-1.5 text-base leading-relaxed text-foreground outline-none placeholder:text-muted-foreground sm:text-lg"
       />
-      <div className="mt-2 flex flex-wrap items-center gap-2">
+      {/* One row at every width: "Nueva base" is the + alone (its name stays for screen readers and the tooltip). */}
+      <div className="mt-2 flex items-center gap-1.5 sm:gap-2">
         <button
           type="button"
           onClick={() => pick('new')}
           aria-pressed={mode === 'new'}
+          aria-label={t('landing.home.modes.new')}
+          title={t('landing.home.modes.new')}
           className={cn(
-            'inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors',
+            'inline-flex size-10 shrink-0 items-center justify-center rounded-full border transition-colors',
             mode === 'new' ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card hover:border-foreground/30',
           )}
         >
-          <Plus className="size-4" aria-hidden="true" />
-          {t('landing.home.modes.new')}
+          <Plus className="size-5" aria-hidden="true" />
         </button>
         <div role="group" aria-label={t('landing.home.modesLabel')} className="inline-flex gap-0.5 rounded-full border border-border p-0.5">
           {MODES.map(({ key, Icon }) => (
@@ -181,11 +183,11 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
               onClick={() => pick(key)}
               aria-pressed={mode === key}
               className={cn(
-                'inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors',
+                'inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-sm font-medium transition-colors min-[400px]:px-3 sm:gap-2 sm:px-3.5',
                 mode === key ? 'bg-primary text-primary-foreground' : 'text-foreground/75 hover:text-foreground',
               )}
             >
-              <Icon className="size-4" aria-hidden="true" />
+              <Icon className="hidden size-4 min-[400px]:block" aria-hidden="true" />
               {t(`landing.home.modes.${key}`)}
             </button>
           ))}
@@ -195,7 +197,7 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
           disabled={!canSubmit}
           aria-label={t(`landing.home.run.${mode}`)}
           title={t(`landing.home.run.${mode}`)}
-          className="ml-auto inline-flex size-11 items-center justify-center rounded-full bg-accent text-accent-foreground transition-opacity disabled:opacity-40"
+          className="ml-auto inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground transition-opacity disabled:opacity-40 sm:size-11"
         >
           <RunIcon className="size-5" aria-hidden="true" />
         </button>

@@ -6,17 +6,20 @@ What Doctiling is: A knowledge management system. Your information lives in know
 
 Who it is for: AI for legal teams that cites the exact clause; An AI knowledge base for consulting firms; Healthcare AI that answers from your own sources; AI for finance teams where every figure is cited; AI for literature reviews with citations you can verify; A shared knowledge base for engineering teams and their coding agents.
 
-Access: Free access is sponsored and invitation-only. Request a demo with your email; once we approve it you can sign in and use the full studio — knowledge bases, document editor, AI agent with citations, mirror view, custom tools — with a sponsored AI budget and a quota of 50 AI calls per day. No credit card, no trial clock. Upgrade only if you need isolation or higher volume. Self-hosting: With a usage license, one command installs the full studio on your infrastructure. Point it at a local model and work without third parties.
+Access: Sign up with your email or Google account and get free AI credit to try the full studio — knowledge bases, document editor, AI agent with citations, mirror view, custom tools. No credit card, no trial clock. If you need more credit, ask from the studio under “Upgrade plan” and we review it; move to a paid plan only if you need more volume. Self-hosting: With a usage license, one command installs the full studio on your infrastructure. Point it at a local model and work without third parties.
 
 Every page exists in English (/en/) and Spanish (/es/).
 
 ## Pages (English)
 
 - [AI knowledge base for teams | Doctiling](https://www.doctiling.app/en/landing): AI knowledge base for teams, free to start with no credit card. Experts curate your sources; AI agents answer from them and cite every claim.
+- [How Doctiling works — expert-curated knowledge worked by AI agents](https://www.doctiling.app/en/product): A process lives in a knowledge base, not in a new system: documents, tables and graphs the agent reads, analyses and writes, always citing the source. How it works and the proof from real teams.
+- [Doctiling for companies — governed AI knowledge base](https://www.doctiling.app/en/enterprise): Your directory, roles, SSO, audit trail and a root who governs security: AI your security team can approve. Fields we serve and a quote for a space of your own.
 - [Document types in Doctiling — text, tables and graphs](https://www.doctiling.app/en/documents): Text, table and graph documents in one knowledge base: blocks cut at headings, PDF tables rebuilt by geometry, graphs queried by neighbourhood — and charts, diagrams and mind maps the agent draws from them.
 - [Connect Doctiling over MCP — apps, chats and coding agents](https://www.doctiling.app/en/connect): Expose a knowledge base as an MCP endpoint with a scoped, revocable token: the mobile app, a team chat, a terminal agent or an internal system query it and get cited answers. Roles, security and self-hosting included.
 - [Doctiling for your field — solutions by sector with cited answers](https://www.doctiling.app/en/verticals): How Doctiling grounds AI in your own documents for legal, healthcare, finance, accounting, research and consulting teams. Every answer cites the source — never guesses.
 - [Doctiling pricing — AI balance and top-ups](https://www.doctiling.app/en/pricing): Every Doctiling plan comes with a monthly AI balance in pesos. How it is spent, what happens when it runs out (AI pauses, everything else keeps working) and how far each top-up goes — never a charge you did not decide.
+- [Doctiling FAQ — what it is, privacy, pricing and free access](https://www.doctiling.app/en/faq): What Doctiling is, how it differs from an AI chat, who sees your documents, what it costs and how to start free with AI credit.
 
 ## Use cases (English)
 
@@ -42,10 +45,13 @@ Every page exists in English (/en/) and Spanish (/es/).
 ## Páginas (Español)
 
 - [Base de conocimiento con IA para equipos | Doctiling](https://www.doctiling.app/es/landing): Base de conocimiento con IA para equipos, gratis para empezar y sin tarjeta. Expertos curan tus fuentes; agentes de IA responden desde ellas y citan todo.
+- [Cómo funciona Doctiling — conocimiento curado trabajado por agentes](https://www.doctiling.app/es/product): Un proceso vive en una base de conocimiento, no en un sistema nuevo: documentos, tablas y grafos que el agente lee, analiza y escribe, siempre con la cita a la fuente. Cómo funciona y la prueba con equipos reales.
+- [Doctiling para empresas — base de conocimiento con IA gobernada](https://www.doctiling.app/es/enterprise): Tu directorio, roles, SSO, trazabilidad y un root que gobierna la seguridad: IA que tu equipo de seguridad puede aprobar. Los sectores que atendemos y una cotización para tu propio espacio.
 - [Tipos de documento en Doctiling — texto, tablas y grafos](https://www.doctiling.app/es/documents): Documentos de texto, tabla y grafo en una sola base de conocimiento: bloques por encabezado, tablas de PDF reconstruidas por geometría, grafos consultados por vecindad — y los gráficos, diagramas y mapas mentales que el agente dibuja con ellos.
 - [Conecta Doctiling por MCP — apps, chats y agentes de código](https://www.doctiling.app/es/connect): Expón una base de conocimiento como endpoint MCP con token acotado y revocable: la app móvil, un chat de equipo, un agente de terminal o un sistema interno la consultan y reciben respuestas citadas. Roles, seguridad y self-hosting incluidos.
 - [Doctiling para tu sector — soluciones con respuestas citadas](https://www.doctiling.app/es/verticals): Cómo Doctiling fundamenta la IA en tus propios documentos para equipos legales, de salud, finanzas, contabilidad, investigación y consultoría. Cada respuesta cita la fuente — nunca conjetura.
 - [Precios de Doctiling — saldo de IA y recargas](https://www.doctiling.app/es/pricing): Cada plan de Doctiling trae un saldo de IA mensual en pesos. Cómo se gasta, qué pasa si se acaba (la IA se pausa y todo lo demás sigue) y cuánto rinde cada recarga — nunca un cobro que no hayas decidido.
+- [Preguntas frecuentes de Doctiling — qué es, privacidad, precios y acceso gratis](https://www.doctiling.app/es/faq): Qué es Doctiling, en qué se diferencia de un chat de IA, quién ve tus documentos, cuánto cuesta y cómo empezar gratis con crédito de IA.
 
 ## Casos de uso (Español)
 
@@ -98,7 +104,7 @@ Only you and the people you explicitly invite, under roles (owner, admin, collab
 
 **How do I get free access?**
 
-Free access is sponsored and invitation-only. Request a demo with your email; once we approve it you can sign in and use the full studio — knowledge bases, document editor, AI agent with citations, mirror view, custom tools — with a sponsored AI budget and a quota of 50 AI calls per day. No credit card, no trial clock. Upgrade only if you need isolation or higher volume.
+Sign up with your email or Google account and get free AI credit to try the full studio — knowledge bases, document editor, AI agent with citations, mirror view, custom tools. No credit card, no trial clock. If you need more credit, ask from the studio under “Upgrade plan” and we review it; move to a paid plan only if you need more volume.
 
 **How much does Doctiling cost?**
 
@@ -561,7 +567,7 @@ Solo tú y las personas que invites explícitamente, con roles (propietario, adm
 
 **¿Cómo obtengo el acceso gratis?**
 
-El acceso gratis es patrocinado y por invitación. Solicita una demo con tu correo; cuando lo aprobemos podrás iniciar sesión y usar el estudio completo — bases de conocimiento, editor de documentos, agente IA con citas, vista espejo, herramientas propias — con un presupuesto de IA patrocinado y una cuota de 50 llamadas IA al día. Sin tarjeta, sin reloj de prueba. Pasa a un plan pago solo si necesitas aislamiento o más volumen.
+Te registras con tu correo o tu cuenta de Google y recibes crédito de IA gratis para probar el estudio completo — bases de conocimiento, editor de documentos, agente IA con citas, vista espejo, herramientas propias. Sin tarjeta, sin reloj de prueba. Si necesitas más crédito, pídelo desde el estudio en «Mejorar plan» y lo revisamos; pasa a un plan pago solo si necesitas más volumen.
 
 **¿Cuánto cuesta Doctiling?**
 

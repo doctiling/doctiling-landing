@@ -35,7 +35,8 @@ export function SubPageShell({
   const homeHref = landingHref();
   const signinHref = href('signin');
   const appHref = href('app');
-  const requestAccessHref = isAuthed ? appHref : `${homeHref}#demo`;
+  // Open sign-up (doctiling-web#538): "Empieza gratis" is the sign-in, which creates the account.
+  const requestAccessHref = isAuthed ? appHref : signinHref;
 
   return (
     <main className="relative isolate overflow-hidden">
@@ -122,7 +123,7 @@ export function SubPageShell({
               {sibling.label}
             </Link>
           ))}
-          <Link href={`${homeHref}#faq`} className="hover:text-foreground">
+          <Link href={landingHref('faq')} className="hover:text-foreground">
             {t('landing.nav.links.faq')}
           </Link>
         </div>

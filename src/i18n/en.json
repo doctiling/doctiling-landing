@@ -244,17 +244,12 @@
         "evidence": "In action",
         "pricing": "Pricing and top-ups",
         "how": "How it works",
-        "security": "Security"
+        "security": "Security",
+        "enterprise": "For companies"
       },
       "signin": "Sign in",
       "openApp": "Open studio",
       "resources": "Resources"
-    },
-    "sticky": {
-      "pitch": "Free, no credit card. Leave your email and we reply within 24 h.",
-      "pitchShort": "Free · reply within 24 h.",
-      "hint": "Jump to the access form — your email is all it takes.",
-      "dismiss": "Close this bar"
     },
     "hero": {
       "videoTitle": "Doctiling demo video",
@@ -795,7 +790,7 @@
         },
         "free": {
           "q": "How do I get free access?",
-          "a": "Free access is sponsored and invitation-only. Request a demo with your email; once we approve it you can sign in and use the full studio — knowledge bases, document editor, AI agent with citations, mirror view, custom tools — with a sponsored AI budget and a quota of 50 AI calls per day. No credit card, no trial clock. Upgrade only if you need isolation or higher volume."
+          "a": "Sign up with your email or Google account and get free AI credit to try the full studio — knowledge bases, document editor, AI agent with citations, mirror view, custom tools. No credit card, no trial clock. If you need more credit, ask from the studio under “Upgrade plan” and we review it; move to a paid plan only if you need more volume."
         },
         "mcp": {
           "q": "What is MCP and why should I care?",
@@ -822,7 +817,7 @@
     "cta": {
       "eyebrow": "ready when you are",
       "title": "Your team already knows. Put that knowledge to work.",
-      "lede": "Leave your email and we reply within 24 h with your invitation. No credit card.",
+      "lede": "Sign up free with your email and start today. No credit card.",
       "primary": "Start free",
       "secondary": "I already have an account"
     },
@@ -862,7 +857,7 @@
       }
     },
     "subnav": {
-      "requestAccess": "Request access",
+      "requestAccess": "Start free",
       "back": "Back to home"
     },
     "evidence": {
@@ -1745,6 +1740,47 @@
       "mid": " and ",
       "terms": "Terms of Service",
       "after": " apply."
+    },
+    "home": {
+      "notice": "New · sign up free and get AI credit to try it",
+      "title": "Ask your documents",
+      "lede": "Create a knowledge base, upload your documents and let the agent help you read, analyse and write.",
+      "modes": {
+        "new": "New base",
+        "search": "Search",
+        "support": "Support"
+      },
+      "placeholder": {
+        "new": "What is your new base called? E.g. Supplier contracts",
+        "search": "Search guides, pricing, use cases and questions…",
+        "support": "Type your question for the support agent…"
+      },
+      "hint": {
+        "new": "We take you to the studio. No account? Sign up free.",
+        "search": "Search by title and content · ⌘K from anywhere",
+        "support": "We take you to the studio with your question typed in; the support agent answers."
+      },
+      "run": {
+        "new": "Create in the studio",
+        "search": "Open",
+        "support": "Ask in the studio"
+      },
+      "inputLabel": "What do you want to do",
+      "modesLabel": "Mode",
+      "empty": "Nothing for “{q}”. Try Support: the agent may know.",
+      "kinds": {
+        "page": "Page",
+        "guide": "Guide",
+        "useCase": "Use case",
+        "compare": "Comparison",
+        "faq": "Question"
+      },
+      "pills": {
+        "enterprise": "For companies",
+        "pricing": "Pricing",
+        "selfHost": "Self-host",
+        "guides": "Guides and cases"
+      }
     }
   },
   "verticalsPage": {
@@ -2499,7 +2535,27 @@
       "eyebrow": "pricing",
       "title": "AI balance and top-ups.",
       "lede": "Every plan comes with a monthly AI balance in pesos. Here is how it is spent, what happens if it runs out and how far a top-up goes."
-    },
-    "plansLink": "See the plans"
+    }
+  },
+  "productPage": {
+    "hero": {
+      "eyebrow": "product",
+      "title": "Knowledge curated by experts, worked by agents.",
+      "lede": "Your documents, tables and graphs in one base the agent reads, analyses and writes, always citing the source. How it works and what it already does for real teams."
+    }
+  },
+  "enterprisePage": {
+    "hero": {
+      "eyebrow": "for companies",
+      "title": "AI your security team can approve.",
+      "lede": "You decide who gets in, what goes out and what the agent may do, and every action leaves evidence. A space of your own for your company, with your fields and your way of working."
+    }
+  },
+  "faqPage": {
+    "hero": {
+      "eyebrow": "questions",
+      "title": "Everything you would ask before getting in.",
+      "lede": "What Doctiling is, how it differs from an AI chat, who sees your documents, what it costs and how to start free."
+    }
   }
 }

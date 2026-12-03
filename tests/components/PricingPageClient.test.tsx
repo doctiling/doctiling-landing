@@ -54,11 +54,12 @@ describe('PricingPage', () => {
     expect(section!.querySelector('[data-pack="p50"]')).toHaveTextContent('$20.000');
   });
 
-  it('states its own promise, one h1, and links back to the plans', () => {
-    renderWithHost(<PricingPage />);
+  it('states its own promise, one h1, and carries the plans and the contact form (doctiling-landing#43)', () => {
+    const { container } = renderWithHost(<PricingPage />);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByText('pricingPage.hero.title')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /pricingPage\.plansLink/ })).toHaveAttribute('href', '/es/landing#stack');
+    expect(container.querySelector('section#stack')).not.toBeNull();
+    expect(container.querySelector('section#demo')).not.toBeNull();
   });
 
   it('carries the fine print moved off the home page: parts, billing facts and every notice', () => {

@@ -56,7 +56,7 @@ export default function UseCasePageClient({ slug }: { slug: UseCaseSlug }) {
         isAuthenticated ? null : (
           <div id="access" className="mt-2">
             <HeroAccessForm
-              detailsHref={`${landingHref()}#demo`}
+              detailsHref={`${landingHref('pricing')}#demo`}
               form="use_case"
               page={page}
               analytics={USE_CASE_CTA}

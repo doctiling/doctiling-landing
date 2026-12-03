@@ -59,7 +59,7 @@ export default function ComparePageClient({ slug }: { slug: CompareSlug }) {
       heroAction={
         isAuthenticated ? null : (
           <div id="access" className="mt-2">
-            <HeroAccessForm detailsHref={`${landingHref()}#demo`} form="compare" page={page} analytics={COMPARE_CTA} />
+            <HeroAccessForm detailsHref={`${landingHref('pricing')}#demo`} form="compare" page={page} analytics={COMPARE_CTA} />
           </div>
         )
       }

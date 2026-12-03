@@ -7,6 +7,26 @@ import type { ReactNode } from 'react';
 // to the guide in the support wiki — or the bare title when there is no wiki — and the raw id
 // never shows. Built from React elements, never from HTML strings.
 
+/**
+ * The agent closes an answer with suggested next questions: `<followups> → ¿…? → ¿…? </followups>`
+ * (or one per line). They come out of the text as a list; while the block is still streaming
+ * (no closing tag yet) it is hidden, never shown raw.
+ */
+export function splitFollowups(text: string): { text: string; followups: string[] } {
+  const open = text.search(/<followups>/i);
+  if (open < 0) return { text, followups: [] };
+  const rest = text.slice(open + '<followups>'.length);
+  const close = rest.search(/<\/followups>/i);
+  const body = close < 0 ? '' : rest.slice(0, close);
+  const after = close < 0 ? '' : rest.slice(close + '</followups>'.length);
+  const followups = body
+    .split(/→|\n/)
+    .map((q) => q.replace(/^\s*(?:[-*•]|\d{1,2}[.)])\s+/, '').trim())
+    .filter((q) => q.length > 2)
+    .slice(0, 4);
+  return { text: `${text.slice(0, open)}${after}`.trim(), followups };
+}
+
 const CITATION = /(?:\[\d{1,3}\]\s*)?\[{0,2}doc:([A-Za-z0-9_-]+)\]{0,2}(?:#[^\s"\]]+)?(?:\s+"([^"\n]+)")?/g;
 
 export type CitationHref = (docId: string) => string | null;

@@ -174,7 +174,8 @@ export default function LandingClient() {
         </div>
       </section>
 
-      <LandingFooter locale={locale} isAuthed={isAuthed} appHref={appHref} signinHref={signinHref} />
+      {/* A conversation reads like a chat: nothing under it but the bar. */}
+      {!chatting && <LandingFooter locale={locale} isAuthed={isAuthed} appHref={appHref} signinHref={signinHref} />}
     </main>
   );
 }

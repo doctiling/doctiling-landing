@@ -80,8 +80,8 @@ describe('LandingClient', () => {
     const user = userEvent.setup();
     renderWithHost(<LandingClient />, { locale: 'es', t: undefined });
     await user.type(screen.getByRole('textbox'), 'zzqxw');
-    await user.click(screen.getByRole('button', { name: /Prueba en Soporte/ }));
-    expect(screen.getByRole('button', { name: /^Soporte$/ })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('button', { name: /Prueba en Pregúntame/ }));
+    expect(screen.getByRole('button', { name: /^Pregúntame$/ })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('hands a new base over to the studio with its name', async () => {
@@ -119,6 +119,7 @@ describe('LandingClient', () => {
           { status: 'Thinking', role: 'model' },
           { status: 'Streaming', role: 'model', analysisChunk: 'Abre la base y ve a ' },
           { status: 'Streaming', role: 'model', analysisChunk: 'Compartir [1] doc:mwxt2ku5tsdl1b-mwxt8pao3tpkdd "10. Compartir una base".' },
+          { status: 'Streaming', role: 'model', analysisChunk: '\n\n<followups> → ¿Quién ve mis documentos? → ¿Cuánto cuesta? </followups>' },
           { status: 'Done', role: 'model' },
         ]),
       );
@@ -134,6 +135,13 @@ describe('LandingClient', () => {
         'https://studio.example/es/p/wiki?doc=mwxt2ku5tsdl1b-mwxt8pao3tpkdd',
       );
       expect(thread).not.toHaveTextContent('doc:');
+      expect(thread).not.toHaveTextContent('<followups>');
+      // The suggested next questions are buttons that ask them.
+      const followups = screen.getByTestId('home-support-followups');
+      expect(followups).toHaveTextContent('¿Quién ve mis documentos?');
+      await user.click(screen.getByRole('button', { name: '¿Cuánto cuesta?' }));
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(JSON.parse(String((fetchMock.mock.calls[1] as unknown as [string, RequestInit])[1].body))).toMatchObject({ query: '¿Cuánto cuesta?' });
       // The conversation takes the stage: no hero title, no doors.
       expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
       expect(screen.queryByRole('link', { name: 'landing.home.pills.pricing' })).toBeNull();
@@ -145,10 +153,12 @@ describe('LandingClient', () => {
       expect(body).toMatchObject({ query: '¿Cómo comparto una base?', history: [], locale: 'es' });
       expect(body.visitorId).toMatch(/^[A-Za-z0-9_-]{8,64}$/);
       expect(screen.getByRole('textbox')).toHaveValue('');
-      // The studio stays one click away, with the question.
-      expect(screen.getByRole('link', { name: /landing\.home\.support\.continue/ })).toHaveAttribute(
-        'href',
-        '/es/kb?help=%C2%BFC%C3%B3mo%20comparto%20una%20base%3F&send=1',
+      // The studio stays one click away, with the last question.
+      await vi.waitFor(() =>
+        expect(screen.getByRole('link', { name: /landing\.home\.support\.continue/ })).toHaveAttribute(
+          'href',
+          `/es/kb?help=${encodeURIComponent('¿Cuánto cuesta?')}&send=1`,
+        ),
       );
       // A new conversation brings the hero back.
       await user.click(screen.getByRole('button', { name: /landing\.home\.support\.newChat/ }));

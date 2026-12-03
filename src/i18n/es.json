@@ -1758,12 +1758,12 @@
       "hint": {
         "new": "Te llevamos al estudio. Si no tienes cuenta, te registras gratis.",
         "search": "Búsqueda por título y contenido · ⌘K desde cualquier lugar",
-        "support": "Te llevamos al estudio con tu pregunta escrita; responde el agente de soporte."
+        "support": "Responde el agente de soporte de Doctiling con sus guías."
       },
       "run": {
         "new": "Crear en el estudio",
         "search": "Abrir",
-        "support": "Preguntar en el estudio"
+        "support": "Preguntar"
       },
       "inputLabel": "Qué quieres hacer",
       "modesLabel": "Modo",
@@ -1780,6 +1780,13 @@
         "pricing": "Precios",
         "selfHost": "Self-host",
         "guides": "Guías y casos"
+      },
+      "support": {
+        "waiting": "Buscando en las guías de soporte…",
+        "failed": "No pudimos responder ahora. Intenta de nuevo o sigue en el estudio.",
+        "rateLimited": "Hiciste varias preguntas seguidas. Espera un momento y vuelve a intentar.",
+        "humanCheck": "No pudimos verificar que eres una persona. Recarga la página e intenta de nuevo.",
+        "continue": "Seguir en el estudio"
       }
     }
   },

@@ -1758,12 +1758,12 @@
       "hint": {
         "new": "We take you to the studio. No account? Sign up free.",
         "search": "Search by title and content · ⌘K from anywhere",
-        "support": "We take you to the studio with your question typed in; the support agent answers."
+        "support": "The Doctiling support agent answers from its guides."
       },
       "run": {
         "new": "Create in the studio",
         "search": "Open",
-        "support": "Ask in the studio"
+        "support": "Ask"
       },
       "inputLabel": "What do you want to do",
       "modesLabel": "Mode",
@@ -1780,6 +1780,13 @@
         "pricing": "Pricing",
         "selfHost": "Self-host",
         "guides": "Guides and cases"
+      },
+      "support": {
+        "waiting": "Searching the support guides…",
+        "failed": "We could not answer right now. Try again or continue in the studio.",
+        "rateLimited": "You asked several questions in a row. Wait a moment and try again.",
+        "humanCheck": "We could not check that you are a person. Reload the page and try again.",
+        "continue": "Continue in the studio"
       }
     }
   },

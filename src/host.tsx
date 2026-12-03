@@ -95,6 +95,11 @@ export interface LandingHost {
   isAuthenticated: boolean;
   features?: { integrations?: boolean };
   recaptchaSiteKey?: string;
+  /**
+   * Optional (doctiling-web#544): the support base's public chat the home's Soporte talks to,
+   * answering in place. Without it Soporte hands the question to the studio (`?help=…&send=1`).
+   */
+  supportChat?: { endpoint: string };
   submitDemoRequest: (input: DemoRequestInput) => Promise<DemoRequestOutcome>;
   /** Optional: where a company's quote request goes. Without it the company buttons keep pointing at the demo form. */
   submitQuoteRequest?: (input: QuoteRequestInput) => Promise<QuoteRequestOutcome>;

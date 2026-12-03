@@ -45,3 +45,16 @@ describe('landing search', () => {
     expect(hit.path).toBe('faq#pricing');
   });
 });
+
+import { applyEvent } from '../src/components/use-support-chat';
+
+describe('support chat stream (doctiling-web#544)', () => {
+  it('appends streamed text, takes back a rewind and ignores the rest', () => {
+    let text = '';
+    text = applyEvent(text, { status: 'Streaming', analysisChunk: 'Hola mundo' });
+    text = applyEvent(text, { status: 'Rewind', rewindBy: 5 });
+    text = applyEvent(text, { status: 'Thinking' });
+    text = applyEvent(text, { status: 'Streaming', analysisChunk: 'equipo' });
+    expect(text).toBe('Hola equipo');
+  });
+});

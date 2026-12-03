@@ -100,6 +100,60 @@ describe('LandingClient', () => {
     expect(assign).toHaveBeenCalledWith('/es/kb?help=%C2%BFC%C3%B3mo%20comparto%20una%20base%3F&send=1');
   });
 
+  describe('Soporte through the support public chat (doctiling-web#544)', () => {
+    const endpoint = 'https://studio.example/api/public/chat/slug/agent';
+    const ndjson = (events: object[]) =>
+      new Response(
+        new ReadableStream({
+          start(controller) {
+            for (const e of events) controller.enqueue(new TextEncoder().encode(`${JSON.stringify(e)}\n`));
+            controller.close();
+          },
+        }),
+        { status: 200 },
+      );
+
+    it('answers in place, streaming, and never leaves the page', async () => {
+      const fetchMock = vi.fn(async () =>
+        ndjson([
+          { status: 'Thinking', role: 'model' },
+          { status: 'Streaming', role: 'model', analysisChunk: 'Abre la base y ve a ' },
+          { status: 'Streaming', role: 'model', analysisChunk: 'Compartir. [1]' },
+          { status: 'Done', role: 'model' },
+        ]),
+      );
+      vi.stubGlobal('fetch', fetchMock);
+      const user = userEvent.setup();
+      renderWithHost(<LandingClient />, { supportChat: { endpoint } });
+      await user.click(screen.getByRole('button', { name: /landing\.home\.modes\.support/ }));
+      await user.type(screen.getByRole('textbox'), '¿Cómo comparto una base?{Enter}');
+      const thread = await screen.findByTestId('home-support-thread');
+      await vi.waitFor(() => expect(thread).toHaveTextContent('Abre la base y ve a Compartir. [1]'));
+      expect(thread).toHaveTextContent('¿Cómo comparto una base?');
+      expect(assign).not.toHaveBeenCalled();
+      const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+      expect(url).toBe(endpoint);
+      const body = JSON.parse(String(init.body));
+      expect(body).toMatchObject({ query: '¿Cómo comparto una base?', history: [], locale: 'es' });
+      expect(body.visitorId).toMatch(/^[A-Za-z0-9_-]{8,64}$/);
+      expect(screen.getByRole('textbox')).toHaveValue('');
+      // The studio stays one click away, with the question.
+      expect(screen.getByRole('link', { name: /landing\.home\.support\.continue/ })).toHaveAttribute(
+        'href',
+        '/es/kb?help=%C2%BFC%C3%B3mo%20comparto%20una%20base%3F&send=1',
+      );
+    });
+
+    it('says so when the visitor asked too often', async () => {
+      vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: 'rate_limited' }, { status: 429 })));
+      const user = userEvent.setup();
+      renderWithHost(<LandingClient />, { supportChat: { endpoint } });
+      await user.click(screen.getByRole('button', { name: /landing\.home\.modes\.support/ }));
+      await user.type(screen.getByRole('textbox'), 'hola{Enter}');
+      expect(await screen.findByText('landing.home.support.rateLimited')).toBeInTheDocument();
+    });
+  });
+
   it('keeps the header to two menus and two pages, and starts free at the sign-in', () => {
     const { container } = renderWithHost(<LandingClient />);
     expect(screen.getByText('landing.nav.links.product')).toBeInTheDocument();

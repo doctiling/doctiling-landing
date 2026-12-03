@@ -7,11 +7,13 @@ import { cn } from '@doctiling/ui/cn';
 import { useLandingHost } from '../host';
 import { buildSearchIndex, searchEntries, tokens } from '../search';
 import { SELF_HOST_HASH } from './TiersSection';
+import { useSupportChat } from './use-support-chat';
 
 // The home is one prompt bar (doctiling-landing#43). "Nueva base" and "Soporte" hand the
 // text over to the studio (`?new=` / `?help=`, through sign-in or sign-up when needed); the
 // studio does the work and pays for it. "Buscar" never leaves the page: a lexical search
-// over the landing's own copy.
+// over the landing's own copy. With a host `supportChat` (doctiling-web#544), Soporte answers
+// in place through the support base's public chat.
 
 export type ComposerMode = 'new' | 'search' | 'support';
 
@@ -29,7 +31,14 @@ export function withQuery(base: string, key: string, value: string): string {
 }
 
 export function HomeComposer() {
-  const { t, locale, href } = useLandingHost();
+  const { t, locale, href, supportChat, recaptchaSiteKey } = useLandingHost();
+  // The captcha script loads only where Soporte can answer in place.
+  const chat = useSupportChat({
+    endpoint: supportChat?.endpoint ?? '',
+    siteKey: supportChat ? recaptchaSiteKey : undefined,
+    locale,
+    t,
+  });
   const [mode, setMode] = useState<ComposerMode>('search');
   const [text, setText] = useState('');
   const [active, setActive] = useState(0);
@@ -66,9 +75,18 @@ export function HomeComposer() {
     // `send=1`: the person already asked here, so the studio sends it on arrival (doctiling-web#542).
     return `${withQuery(href('app'), 'help', query.slice(0, QUESTION_MAX))}&send=1`;
   };
-  const destination = target();
+  const inPlace = mode === 'support' && Boolean(supportChat);
+  const destination = inPlace ? null : target();
+  const canSubmit = inPlace ? query.length > 0 && !chat.waiting : Boolean(destination);
+  const lastQuestion = [...chat.thread].reverse().find((turn) => turn.role === 'user')?.text ?? '';
 
   const submit = () => {
+    if (inPlace) {
+      if (!canSubmit) return;
+      setText('');
+      void chat.ask(query.slice(0, QUESTION_MAX));
+      return;
+    }
     if (destination) window.location.assign(destination);
   };
 
@@ -141,7 +159,7 @@ export function HomeComposer() {
           </div>
           <button
             type="submit"
-            disabled={!destination}
+            disabled={!canSubmit}
             aria-label={t(`landing.home.run.${mode}`)}
             title={t(`landing.home.run.${mode}`)}
             className="ml-auto inline-flex size-11 items-center justify-center rounded-full bg-accent text-accent-foreground transition-opacity disabled:opacity-40"
@@ -152,6 +170,32 @@ export function HomeComposer() {
       </form>
 
       <p className="mt-3 text-center text-sm text-muted-foreground">{t(`landing.home.hint.${mode}`)}</p>
+
+      {mode === 'support' && chat.thread.length > 0 && (
+        <div className="mt-5 flex flex-col gap-3" data-testid="home-support-thread" aria-live="polite">
+          {chat.thread.map((turn, i) => (
+            <div
+              key={i}
+              className={cn(
+                'max-w-[92%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed',
+                turn.role === 'user'
+                  ? 'self-end bg-primary/10 text-foreground'
+                  : cn('self-start border border-border bg-card text-foreground', turn.failed && 'text-muted-foreground'),
+              )}
+            >
+              {turn.text || (chat.waiting && i === chat.thread.length - 1 ? t('landing.home.support.waiting') : '')}
+            </div>
+          ))}
+          {!chat.waiting && lastQuestion && (
+            <a
+              href={`${withQuery(href('app'), 'help', lastQuestion.slice(0, QUESTION_MAX))}&send=1`}
+              className="self-start text-sm font-medium text-accent underline-offset-4 hover:underline"
+            >
+              {t('landing.home.support.continue')} →
+            </a>
+          )}
+        </div>
+      )}
 
       {hits.length > 0 && (
         <ul className="mt-4 flex flex-col gap-1" data-testid="home-search-results">

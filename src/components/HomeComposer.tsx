@@ -63,7 +63,8 @@ export function HomeComposer() {
     if (mode === 'search') return hits[active] ? pageHref(hits[active].path) : null;
     if (!query) return null;
     if (mode === 'new') return withQuery(href('app'), 'new', query.slice(0, NAME_MAX));
-    return withQuery(href('app'), 'help', query.slice(0, QUESTION_MAX));
+    // `send=1`: the person already asked here, so the studio sends it on arrival (doctiling-web#542).
+    return `${withQuery(href('app'), 'help', query.slice(0, QUESTION_MAX))}&send=1`;
   };
   const destination = target();
 

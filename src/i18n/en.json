@@ -1748,7 +1748,7 @@
       "modes": {
         "new": "New base",
         "search": "Search",
-        "support": "Support"
+        "support": "Ask me"
       },
       "placeholder": {
         "new": "What is your new base called? E.g. Supplier contracts",
@@ -1767,7 +1767,7 @@
       },
       "inputLabel": "What do you want to do",
       "modesLabel": "Mode",
-      "empty": "Nothing for “{q}”. Try Support: the agent may know.",
+      "empty": "Nothing for “{q}”. Try Ask me: the agent may know.",
       "kinds": {
         "page": "Page",
         "guide": "Guide",
@@ -1789,7 +1789,8 @@
         "continue": "Continue in the studio",
         "title": "Doctiling support",
         "newChat": "New conversation",
-        "source": "the guide"
+        "source": "the guide",
+        "followups": "Keep going with"
       }
     }
   },

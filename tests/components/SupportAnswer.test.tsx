@@ -30,3 +30,18 @@ describe('SupportAnswer', () => {
     expect(screen.queryByText(/doc:/)).toBeNull();
   });
 });
+
+import { splitFollowups } from '../../src/components/SupportAnswer';
+
+describe('splitFollowups (owner review 2026-12-03)', () => {
+  it('takes the suggested questions out of the answer', () => {
+    const out = splitFollowups('Respuesta.\n\n<followups> → ¿Qué incluye cada plan? → ¿Qué pasa si un pago falla? </followups>');
+    expect(out).toEqual({ text: 'Respuesta.', followups: ['¿Qué incluye cada plan?', '¿Qué pasa si un pago falla?'] });
+  });
+
+  it('reads one per line too, and hides a block still streaming', () => {
+    expect(splitFollowups('A\n<followups>\n- ¿Uno?\n- ¿Dos?\n</followups>').followups).toEqual(['¿Uno?', '¿Dos?']);
+    expect(splitFollowups('A <followups> → ¿Me')).toEqual({ text: 'A', followups: [] });
+    expect(splitFollowups('Sin sugerencias')).toEqual({ text: 'Sin sugerencias', followups: [] });
+  });
+});

@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { useRecaptchaV3 } from '@doctiling/ui/hooks/use-recaptcha-v3';
 import type { TranslateFn } from '../i18n';
+import { splitFollowups } from './SupportAnswer';
 
 // The home's Soporte in place (doctiling-web#544): one question at a time to the support base's
 // public chat (doctiling-web spec 074). The browser keeps the history and a visitor id; the
@@ -70,7 +71,9 @@ export function useSupportChat({
   const ask = useCallback(
     async (question: string) => {
       const before = threadRef.current.filter((turn) => !turn.failed);
-      const history = before.slice(-HISTORY_TURNS).map((turn) => ({ role: turn.role, content: turn.text }));
+      const history = before
+        .slice(-HISTORY_TURNS)
+        .map((turn) => ({ role: turn.role, content: turn.role === 'agent' ? splitFollowups(turn.text).text : turn.text }));
       const asked: SupportTurn[] = [...threadRef.current, { role: 'user', text: question }];
       update([...asked, { role: 'agent', text: '' }]);
       setWaiting(true);

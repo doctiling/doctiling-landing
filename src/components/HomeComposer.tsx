@@ -2,13 +2,13 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUp, BookOpen, Building2, CornerDownLeft, LifeBuoy, Plus, RotateCcw, Search, Server, Tag } from 'lucide-react';
+import { ArrowUp, BookOpen, Building2, CornerDownLeft, LifeBuoy, MessageCircleQuestion, Plus, RotateCcw, Search, Server, Tag } from 'lucide-react';
 import { cn } from '@doctiling/ui/cn';
 import { useLandingHost } from '../host';
 import { buildSearchIndex, searchEntries, tokens } from '../search';
 import { SELF_HOST_HASH } from './TiersSection';
 import { useSupportChat } from './use-support-chat';
-import { SupportAnswer } from './SupportAnswer';
+import { SupportAnswer, splitFollowups } from './SupportAnswer';
 
 // The home is one prompt bar (doctiling-landing#43). "Nueva base" and "Soporte" hand the
 // text over to the studio (`?new=` / `?help=`, through sign-in or sign-up when needed); the
@@ -20,7 +20,7 @@ export type ComposerMode = 'new' | 'search' | 'support';
 
 const MODES: { key: ComposerMode; Icon: typeof Search }[] = [
   { key: 'search', Icon: Search },
-  { key: 'support', Icon: LifeBuoy },
+  { key: 'support', Icon: MessageCircleQuestion },
 ];
 
 const NAME_MAX = 120;
@@ -111,9 +111,34 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
   const docHref = (id: string) => (supportChat?.docsUrl ? withQuery(supportChat.docsUrl, 'doc', id) : null);
   const studioHelp = (q: string) => `${withQuery(href('app'), 'help', q.slice(0, QUESTION_MAX))}&send=1`;
 
+  // The conversation follows the newest answer, unless the visitor scrolled up to read.
+  const endRef = useRef<HTMLDivElement>(null);
+  const followRef = useRef(true);
+  const turns = chat.thread.length;
+  const lastText = chat.thread[turns - 1]?.text.length ?? 0;
+  // Scrolling up to read stops the follow; reaching the bottom again resumes it.
+  useEffect(() => {
+    if (!chatting) return;
+    const onScroll = () => {
+      const end = endRef.current?.getBoundingClientRect().bottom ?? 0;
+      followRef.current = end - window.innerHeight < 240;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [chatting]);
+  // A new question always brings the bottom into view; streamed text keeps it there while following.
+  useEffect(() => {
+    followRef.current = true;
+  }, [turns]);
+  useEffect(() => {
+    if (!chatting || !followRef.current) return;
+    const end = endRef.current?.getBoundingClientRect().bottom;
+    if (end !== undefined) window.scrollTo({ top: Math.max(0, window.scrollY + end - window.innerHeight) });
+  }, [chatting, turns, lastText, chat.waiting]);
+
   const composer = (
     <form
-      className={cn('landing-card p-3 sm:p-4', chatting && 'sticky bottom-4 z-10')}
+      className="landing-card p-3 sm:p-4"
       onSubmit={(e) => {
         e.preventDefault();
         submit();
@@ -216,7 +241,11 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
                     turn.failed ? (
                       <p className="text-muted-foreground">{turn.text}</p>
                     ) : (
-                      <SupportAnswer text={turn.text} hrefFor={docHref} fallback={t('landing.home.support.source')} />
+                      <SupportAnswer
+                        text={splitFollowups(turn.text).text.replace(/<\/?[a-z]*$/i, '')}
+                        hrefFor={docHref}
+                        fallback={t('landing.home.support.source')}
+                      />
                     )
                   ) : (
                     <p className="inline-flex items-center gap-2 text-muted-foreground">
@@ -227,6 +256,22 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
                       </span>
                       {t('landing.home.support.waiting')}
                     </p>
+                  )}
+                  {last && !chat.waiting && !turn.failed && splitFollowups(turn.text).followups.length > 0 && (
+                    <div className="mt-4 flex flex-col items-start gap-2" data-testid="home-support-followups">
+                      <span className="text-xs font-medium text-muted-foreground">{t('landing.home.support.followups')}</span>
+                      {splitFollowups(turn.text).followups.map((q) => (
+                        <button
+                          key={q}
+                          type="button"
+                          onClick={() => void chat.ask(q)}
+                          className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-left text-sm text-foreground transition-colors hover:border-primary hover:bg-primary/5"
+                        >
+                          <CornerDownLeft className="size-3.5 shrink-0 rotate-180 text-primary" aria-hidden="true" />
+                          <span className="min-w-0">{q}</span>
+                        </button>
+                      ))}
+                    </div>
                   )}
                   {last && !chat.waiting && lastQuestion && (
                     <a
@@ -241,7 +286,11 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
             );
           })}
         </ol>
-        {composer}
+        <div ref={endRef} className="h-48 sm:h-44" aria-hidden="true" />
+        {/* The bar stays at the bottom of the window while the conversation scrolls behind it. */}
+        <div className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-background via-background/95 to-transparent px-4 pb-4 pt-8 sm:px-6">
+          <div className="mx-auto max-w-4xl">{composer}</div>
+        </div>
       </div>
     );
   }

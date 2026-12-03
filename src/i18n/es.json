@@ -1748,7 +1748,7 @@
       "modes": {
         "new": "Nueva base",
         "search": "Buscar",
-        "support": "Soporte"
+        "support": "Pregúntame"
       },
       "placeholder": {
         "new": "¿Cómo se llama tu nueva base? Ej. Contratos de proveedores",
@@ -1767,7 +1767,7 @@
       },
       "inputLabel": "Qué quieres hacer",
       "modesLabel": "Modo",
-      "empty": "Nada con «{q}». Prueba en Soporte: el agente puede saberlo.",
+      "empty": "Nada con «{q}». Prueba en Pregúntame: el agente puede saberlo.",
       "kinds": {
         "page": "Página",
         "guide": "Guía",
@@ -1789,7 +1789,8 @@
         "continue": "Seguir en el estudio",
         "title": "Soporte de Doctiling",
         "newChat": "Nueva conversación",
-        "source": "la guía"
+        "source": "la guía",
+        "followups": "Sigue con"
       }
     }
   },

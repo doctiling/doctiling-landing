@@ -1786,7 +1786,10 @@
         "failed": "We could not answer right now. Try again or continue in the studio.",
         "rateLimited": "You asked several questions in a row. Wait a moment and try again.",
         "humanCheck": "We could not check that you are a person. Reload the page and try again.",
-        "continue": "Continue in the studio"
+        "continue": "Continue in the studio",
+        "title": "Doctiling support",
+        "newChat": "New conversation",
+        "source": "the guide"
       }
     }
   },

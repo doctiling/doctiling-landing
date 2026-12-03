@@ -1786,7 +1786,10 @@
         "failed": "No pudimos responder ahora. Intenta de nuevo o sigue en el estudio.",
         "rateLimited": "Hiciste varias preguntas seguidas. Espera un momento y vuelve a intentar.",
         "humanCheck": "No pudimos verificar que eres una persona. Recarga la página e intenta de nuevo.",
-        "continue": "Seguir en el estudio"
+        "continue": "Seguir en el estudio",
+        "title": "Soporte de Doctiling",
+        "newChat": "Nueva conversación",
+        "source": "la guía"
       }
     }
   },

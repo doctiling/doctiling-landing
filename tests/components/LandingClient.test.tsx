@@ -118,17 +118,25 @@ describe('LandingClient', () => {
         ndjson([
           { status: 'Thinking', role: 'model' },
           { status: 'Streaming', role: 'model', analysisChunk: 'Abre la base y ve a ' },
-          { status: 'Streaming', role: 'model', analysisChunk: 'Compartir. [1]' },
+          { status: 'Streaming', role: 'model', analysisChunk: 'Compartir [1] doc:mwxt2ku5tsdl1b-mwxt8pao3tpkdd "10. Compartir una base".' },
           { status: 'Done', role: 'model' },
         ]),
       );
       vi.stubGlobal('fetch', fetchMock);
       const user = userEvent.setup();
-      renderWithHost(<LandingClient />, { supportChat: { endpoint } });
+      renderWithHost(<LandingClient />, { supportChat: { endpoint, docsUrl: 'https://studio.example/es/p/wiki' } });
       await user.click(screen.getByRole('button', { name: /landing\.home\.modes\.support/ }));
       await user.type(screen.getByRole('textbox'), '¿Cómo comparto una base?{Enter}');
       const thread = await screen.findByTestId('home-support-thread');
-      await vi.waitFor(() => expect(thread).toHaveTextContent('Abre la base y ve a Compartir. [1]'));
+      await vi.waitFor(() => expect(thread).toHaveTextContent('Abre la base y ve a Compartir 10. Compartir una base.'));
+      expect(screen.getByRole('link', { name: '10. Compartir una base' })).toHaveAttribute(
+        'href',
+        'https://studio.example/es/p/wiki?doc=mwxt2ku5tsdl1b-mwxt8pao3tpkdd',
+      );
+      expect(thread).not.toHaveTextContent('doc:');
+      // The conversation takes the stage: no hero title, no doors.
+      expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
+      expect(screen.queryByRole('link', { name: 'landing.home.pills.pricing' })).toBeNull();
       expect(thread).toHaveTextContent('¿Cómo comparto una base?');
       expect(assign).not.toHaveBeenCalled();
       const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
@@ -142,6 +150,9 @@ describe('LandingClient', () => {
         'href',
         '/es/kb?help=%C2%BFC%C3%B3mo%20comparto%20una%20base%3F&send=1',
       );
+      // A new conversation brings the hero back.
+      await user.click(screen.getByRole('button', { name: /landing\.home\.support\.newChat/ }));
+      expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
     });
 
     it('says so when the visitor asked too often', async () => {

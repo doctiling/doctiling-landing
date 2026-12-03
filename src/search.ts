@@ -71,10 +71,17 @@ export function normalize(text: string): string {
   return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
+// Words that carry no meaning of their own: "que precio" is about the price, not about "que".
+const STOPWORDS = new Set([
+  'que', 'de', 'del', 'la', 'las', 'el', 'los', 'lo', 'en', 'un', 'una', 'unos', 'unas', 'para', 'por', 'con', 'sin',
+  'es', 'son', 'se', 'su', 'sus', 'al', 'como', 'cual', 'cuál', 'mi', 'me', 'tu', 'yo', 'hay', 'ya', 'o', 'y', 'a',
+  'the', 'of', 'to', 'and', 'or', 'in', 'on', 'for', 'with', 'is', 'are', 'it', 'an', 'my', 'how', 'what', 'do', 'does',
+].map(normalize));
+
 export function tokens(text: string): string[] {
   return normalize(text)
     .split(/[^a-z0-9]+/)
-    .filter((w) => w.length > 1);
+    .filter((w) => w.length > 1 && !STOPWORDS.has(w));
 }
 
 function matchWeight(word: string, candidates: string[], exact: number, prefix: number): number {

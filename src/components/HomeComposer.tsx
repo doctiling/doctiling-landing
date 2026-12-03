@@ -2,12 +2,13 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUp, BookOpen, Building2, CornerDownLeft, LifeBuoy, Plus, Search, Server, Tag } from 'lucide-react';
+import { ArrowUp, BookOpen, Building2, CornerDownLeft, LifeBuoy, Plus, RotateCcw, Search, Server, Tag } from 'lucide-react';
 import { cn } from '@doctiling/ui/cn';
 import { useLandingHost } from '../host';
 import { buildSearchIndex, searchEntries, tokens } from '../search';
 import { SELF_HOST_HASH } from './TiersSection';
 import { useSupportChat } from './use-support-chat';
+import { SupportAnswer } from './SupportAnswer';
 
 // The home is one prompt bar (doctiling-landing#43). "Nueva base" and "Soporte" hand the
 // text over to the studio (`?new=` / `?help=`, through sign-in or sign-up when needed); the
@@ -30,7 +31,8 @@ export function withQuery(base: string, key: string, value: string): string {
   return `${base}${base.includes('?') ? '&' : '?'}${key}=${encodeURIComponent(value)}`;
 }
 
-export function HomeComposer() {
+/** `onChattingChange`: the page hides its hero while a support conversation is open. */
+export function HomeComposer({ onChattingChange }: { onChattingChange?: (chatting: boolean) => void } = {}) {
   const { t, locale, href, supportChat, recaptchaSiteKey } = useLandingHost();
   // The captcha script loads only where Soporte can answer in place.
   const chat = useSupportChat({
@@ -104,121 +106,180 @@ export function HomeComposer() {
   const showEmpty = mode === 'search' && tokens(query).length > 0 && hits.length === 0;
   const RunIcon = mode === 'search' ? CornerDownLeft : ArrowUp;
 
-  return (
-    <div className="w-full">
-      <form
-        className="landing-card p-3 sm:p-4"
-        onSubmit={(e) => {
-          e.preventDefault();
-          submit();
+  const chatting = mode === 'support' && chat.thread.length > 0;
+  useEffect(() => onChattingChange?.(chatting), [chatting, onChattingChange]);
+  const docHref = (id: string) => (supportChat?.docsUrl ? withQuery(supportChat.docsUrl, 'doc', id) : null);
+  const studioHelp = (q: string) => `${withQuery(href('app'), 'help', q.slice(0, QUESTION_MAX))}&send=1`;
+
+  const composer = (
+    <form
+      className={cn('landing-card p-3 sm:p-4', chatting && 'sticky bottom-4 z-10')}
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit();
+      }}
+    >
+      <textarea
+        ref={inputRef}
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          setActive(0);
         }}
-      >
-        <textarea
-          ref={inputRef}
-          value={text}
-          onChange={(e) => {
-            setText(e.target.value);
-            setActive(0);
-          }}
-          onKeyDown={onKeyDown}
-          rows={2}
-          maxLength={mode === 'new' ? NAME_MAX : QUESTION_MAX}
-          aria-label={t('landing.home.inputLabel')}
-          placeholder={t(`landing.home.placeholder.${mode}`)}
-          className="w-full resize-none bg-transparent px-2 py-1.5 text-base leading-relaxed text-foreground outline-none placeholder:text-muted-foreground sm:text-lg"
-        />
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => pick('new')}
-            aria-pressed={mode === 'new'}
-            className={cn(
-              'inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors',
-              mode === 'new' ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card hover:border-foreground/30',
-            )}
-          >
-            <Plus className="size-4" aria-hidden="true" />
-            {t('landing.home.modes.new')}
-          </button>
-          <div role="group" aria-label={t('landing.home.modesLabel')} className="inline-flex gap-0.5 rounded-full border border-border p-0.5">
-            {MODES.map(({ key, Icon }) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => pick(key)}
-                aria-pressed={mode === key}
-                className={cn(
-                  'inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors',
-                  mode === key ? 'bg-primary text-primary-foreground' : 'text-foreground/75 hover:text-foreground',
-                )}
-              >
-                <Icon className="size-4" aria-hidden="true" />
-                {t(`landing.home.modes.${key}`)}
-              </button>
-            ))}
-          </div>
-          <button
-            type="submit"
-            disabled={!canSubmit}
-            aria-label={t(`landing.home.run.${mode}`)}
-            title={t(`landing.home.run.${mode}`)}
-            className="ml-auto inline-flex size-11 items-center justify-center rounded-full bg-accent text-accent-foreground transition-opacity disabled:opacity-40"
-          >
-            <RunIcon className="size-5" aria-hidden="true" />
-          </button>
-        </div>
-      </form>
-
-      <p className="mt-3 text-center text-sm text-muted-foreground">{t(`landing.home.hint.${mode}`)}</p>
-
-      {mode === 'support' && chat.thread.length > 0 && (
-        <div className="mt-5 flex flex-col gap-3" data-testid="home-support-thread" aria-live="polite">
-          {chat.thread.map((turn, i) => (
-            <div
-              key={i}
+        onKeyDown={onKeyDown}
+        rows={2}
+        maxLength={mode === 'new' ? NAME_MAX : QUESTION_MAX}
+        aria-label={t('landing.home.inputLabel')}
+        placeholder={t(`landing.home.placeholder.${mode}`)}
+        className="w-full resize-none bg-transparent px-2 py-1.5 text-base leading-relaxed text-foreground outline-none placeholder:text-muted-foreground sm:text-lg"
+      />
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => pick('new')}
+          aria-pressed={mode === 'new'}
+          className={cn(
+            'inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors',
+            mode === 'new' ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card hover:border-foreground/30',
+          )}
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          {t('landing.home.modes.new')}
+        </button>
+        <div role="group" aria-label={t('landing.home.modesLabel')} className="inline-flex gap-0.5 rounded-full border border-border p-0.5">
+          {MODES.map(({ key, Icon }) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => pick(key)}
+              aria-pressed={mode === key}
               className={cn(
-                'max-w-[92%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed',
-                turn.role === 'user'
-                  ? 'self-end bg-primary/10 text-foreground'
-                  : cn('self-start border border-border bg-card text-foreground', turn.failed && 'text-muted-foreground'),
+                'inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors',
+                mode === key ? 'bg-primary text-primary-foreground' : 'text-foreground/75 hover:text-foreground',
               )}
             >
-              {turn.text || (chat.waiting && i === chat.thread.length - 1 ? t('landing.home.support.waiting') : '')}
-            </div>
+              <Icon className="size-4" aria-hidden="true" />
+              {t(`landing.home.modes.${key}`)}
+            </button>
           ))}
-          {!chat.waiting && lastQuestion && (
-            <a
-              href={`${withQuery(href('app'), 'help', lastQuestion.slice(0, QUESTION_MAX))}&send=1`}
-              className="self-start text-sm font-medium text-accent underline-offset-4 hover:underline"
-            >
-              {t('landing.home.support.continue')} →
-            </a>
-          )}
         </div>
-      )}
+        <button
+          type="submit"
+          disabled={!canSubmit}
+          aria-label={t(`landing.home.run.${mode}`)}
+          title={t(`landing.home.run.${mode}`)}
+          className="ml-auto inline-flex size-11 items-center justify-center rounded-full bg-accent text-accent-foreground transition-opacity disabled:opacity-40"
+        >
+          <RunIcon className="size-5" aria-hidden="true" />
+        </button>
+      </div>
+    </form>
+  );
 
-      {hits.length > 0 && (
-        <ul className="mt-4 flex flex-col gap-1" data-testid="home-search-results">
+  if (chatting) {
+    return (
+      <div className="w-full" data-testid="home-support-thread">
+        <div className="mb-6 flex items-center justify-between gap-3 border-b border-border pb-3">
+          <span className="inline-flex items-center gap-2 whitespace-nowrap font-display text-base sm:text-lg">
+            <LifeBuoy className="size-5 text-primary" aria-hidden="true" />
+            {t('landing.home.support.title')}
+          </span>
+          <button
+            type="button"
+            onClick={chat.clear}
+            aria-label={t('landing.home.support.newChat')}
+            className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
+          >
+            <RotateCcw className="size-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">{t('landing.home.support.newChat')}</span>
+          </button>
+        </div>
+        <ol className="mb-6 flex flex-col gap-6" aria-live="polite">
+          {chat.thread.map((turn, i) => {
+            const last = i === chat.thread.length - 1;
+            if (turn.role === 'user') {
+              return (
+                <li key={i} className="flex justify-end">
+                  <p className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-accent px-4 py-2.5 text-[15px] leading-relaxed text-accent-foreground">
+                    {turn.text}
+                  </p>
+                </li>
+              );
+            }
+            return (
+              <li key={i} className="flex gap-3">
+                <span className="mt-1 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+                  <LifeBuoy className="size-4" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1 text-[15px] leading-relaxed text-foreground">
+                  {turn.text ? (
+                    turn.failed ? (
+                      <p className="text-muted-foreground">{turn.text}</p>
+                    ) : (
+                      <SupportAnswer text={turn.text} hrefFor={docHref} fallback={t('landing.home.support.source')} />
+                    )
+                  ) : (
+                    <p className="inline-flex items-center gap-2 text-muted-foreground">
+                      <span className="flex gap-1" aria-hidden="true">
+                        <span className="size-1.5 animate-pulse rounded-full bg-primary" />
+                        <span className="size-1.5 animate-pulse rounded-full bg-primary [animation-delay:150ms]" />
+                        <span className="size-1.5 animate-pulse rounded-full bg-primary [animation-delay:300ms]" />
+                      </span>
+                      {t('landing.home.support.waiting')}
+                    </p>
+                  )}
+                  {last && !chat.waiting && lastQuestion && (
+                    <a
+                      href={studioHelp(lastQuestion)}
+                      className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline"
+                    >
+                      {t('landing.home.support.continue')} →
+                    </a>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        {composer}
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full">
+      {composer}
+      {hits.length > 0 ? (
+        <ul
+          className="landing-card mt-2 flex max-h-[22rem] flex-col gap-0.5 overflow-y-auto p-1.5"
+          data-testid="home-search-results"
+        >
           {hits.map((hit, i) => (
             <li key={hit.path}>
               <Link
                 href={pageHref(hit.path)}
                 onMouseEnter={() => setActive(i)}
                 className={cn(
-                  'block rounded-xl border px-4 py-3 transition-colors',
-                  i === active ? 'border-border bg-card' : 'border-transparent hover:bg-card',
+                  'flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors',
+                  i === active ? 'bg-primary/10' : 'hover:bg-primary/5',
                 )}
               >
-                <span className="text-xs font-medium text-accent">{t(`landing.home.kinds.${hit.kind}`)}</span>
-                <span className="mt-0.5 block font-medium text-foreground">{hit.title}</span>
-                <span className="mt-0.5 line-clamp-2 block text-sm text-muted-foreground">{hit.body}</span>
+                <span className="mt-0.5 shrink-0 rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-medium text-primary">
+                  {t(`landing.home.kinds.${hit.kind}`)}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-medium text-foreground">{hit.title}</span>
+                  <span className="block truncate text-xs text-muted-foreground">{hit.body}</span>
+                </span>
               </Link>
             </li>
           ))}
         </ul>
+      ) : (
+        <p className="mt-3 text-center text-sm text-muted-foreground">{t(`landing.home.hint.${mode}`)}</p>
       )}
       {showEmpty && (
-        <p className="mt-4 text-center text-sm text-muted-foreground">
+        <p className="mt-3 text-center text-sm text-muted-foreground">
           <button type="button" onClick={() => pick('support')} className="underline-offset-4 hover:text-foreground hover:underline">
             {t('landing.home.empty', { q: query })}
           </button>

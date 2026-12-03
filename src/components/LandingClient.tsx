@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useLandingHost } from '../host';
@@ -26,6 +27,8 @@ export default function LandingClient() {
   const { t, locale, isAuthenticated: isAuthed, href } = useLandingHost();
   const signinHref = href('signin');
   const appHref = href('app');
+  // A support conversation takes the stage: the hero and the doors step aside.
+  const [chatting, setChatting] = useState(false);
 
   return (
     <main className="relative isolate flex min-h-svh flex-col overflow-hidden">
@@ -139,6 +142,8 @@ export default function LandingClient() {
       <section className="landing-grid relative flex-1">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.12),transparent_60%)]" />
         <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-5 py-14 sm:px-6 sm:py-20 lg:py-24">
+          {!chatting && (
+          <>
           <Link
             href={`/${locale}/pricing`}
             className="landing-enter mb-7 rounded-full border border-border bg-card px-4 py-1.5 text-center text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -156,12 +161,16 @@ export default function LandingClient() {
           >
             {t('landing.home.lede')}
           </p>
-          <div className="landing-enter mt-10 w-full" style={{ animationDelay: '240ms' }}>
-            <HomeComposer />
+          </>
+          )}
+          <div className={chatting ? 'w-full' : 'landing-enter mt-10 w-full'} style={chatting ? undefined : { animationDelay: '240ms' }}>
+            <HomeComposer onChattingChange={setChatting} />
           </div>
-          <div className="landing-enter mt-12" style={{ animationDelay: '320ms' }}>
-            <HomeDoors />
-          </div>
+          {!chatting && (
+            <div className="landing-enter mt-12" style={{ animationDelay: '320ms' }}>
+              <HomeDoors />
+            </div>
+          )}
         </div>
       </section>
 

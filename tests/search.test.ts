@@ -58,3 +58,10 @@ describe('support chat stream (doctiling-web#544)', () => {
     expect(text).toBe('Hola equipo');
   });
 });
+
+describe('stopwords (owner review 2026-12-03)', () => {
+  it('"que precio" is about the price, not about "que"', () => {
+    const top = searchEntries(buildSearchIndex('es'), 'que precio')[0];
+    expect(top.path === 'pricing' || top.path === 'faq#pricing').toBe(true);
+  });
+});

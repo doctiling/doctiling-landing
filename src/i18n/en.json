@@ -1179,8 +1179,21 @@
           "blocks": "Answers linking the right block",
           "diagrams": "Requested diagrams that render",
           "retry": "Retries after a write error",
-          "edit": "Correct edits in the document"
+          "edit": "Correct edits in the document",
+          "recheck": "Searches again before saying \"no information\"",
+          "liveDocs": "Sees documents created during the conversation",
+          "followups": "Answers with suggestions to keep going"
         }
+      },
+      "qa": {
+        "title": "Agent: functional QA plan",
+        "set": "{scenarios} scenarios · {rounds} rounds · production model",
+        "body": "Scope, documents, text, tables and graphs, repeated over three rounds to measure stability. A functional plan of known scenarios, not a general accuracy measure.",
+        "passed": "runs passed",
+        "p95": "time per answer (p95)",
+        "cost": "model cost per query",
+        "p95Value": "{s} s",
+        "costValue": "US$ {usd}"
       }
     },
     "control": {

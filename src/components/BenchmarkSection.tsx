@@ -13,6 +13,10 @@ import { Reveal } from './Reveal';
 // web v0.24.1. More: block citations nb/86 (0/36 → 35/36), diagrams nb/88
 // (0/30 → 30/30), write-error retry nb/83 (0/5 → 5/5), in-document edits spec 086
 // A/B (5/15 → 15/15), each with the same model before and after.
+// 2026-12-07 (web notebook/114, DeepSeek, same prompt core before and after): searching again before saying
+// "no information" §11 (3/10 → 10/10), seeing documents created mid-conversation §8 (0/12 → 12/12),
+// follow-up suggestions §10 (5/15 = 33 % → 12/12). The functional QA plan of the agent: web
+// docs/evidence/agent-eval-2026-12-07 (notebook/114 §12) — 36/36 runs, p95 9.2 s, USD 0.0013 a run.
 // Change a value here only with a new measurement behind it.
 export const RETRIEVAL_METRICS = [
   { key: 'recall', before: 0.875, after: 1 },
@@ -31,7 +35,13 @@ export const MORE_METRICS = [
   { key: 'diagrams', before: 0, after: 100, max: 100, unit: '%' },
   { key: 'retry', before: 0, after: 5, max: 5, unit: '/5' },
   { key: 'edit', before: 5, after: 15, max: 15, unit: '/15' },
+  { key: 'recheck', before: 3, after: 10, max: 10, unit: '/10' },
+  { key: 'liveDocs', before: 0, after: 12, max: 12, unit: '/12' },
+  { key: 'followups', before: 33, after: 100, max: 100, unit: '%' },
 ] as const;
+
+/** The agent's functional QA plan, run with the production model (web docs/evidence/agent-eval-2026-12-07). */
+export const AGENT_QA = { passed: 36, runs: 36, scenarios: 12, rounds: 3, p95Seconds: 9.2, usdPerRun: 0.0013 } as const;
 
 function Bars({
   label,
@@ -88,7 +98,9 @@ const formatPercent = (n: number) => `${n} %`;
 const formatUnit = (unit: string) => (n: number) => (unit === '%' ? formatPercent(n) : `${n}${unit}`);
 
 export function BenchmarkSection() {
-  const { t } = useLandingText();
+  const { t, locale } = useLandingText();
+  // "9,2 s" and "US$ 0,0013" in Spanish, "9.2 s" and "US$ 0.0013" in English.
+  const decimal = (n: number) => new Intl.NumberFormat(locale === 'es' ? 'es-CO' : 'en-US', { maximumFractionDigits: 4 }).format(n);
   const { ref, inView } = useInView<HTMLDivElement>();
 
   return (
@@ -176,6 +188,28 @@ export function BenchmarkSection() {
             </div>
           </article>
         </div>
+
+        <article className="landing-card mt-5 flex flex-col gap-6 p-6 sm:p-8 lg:mt-6" data-testid="agent-qa">
+          <header className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="font-display text-2xl leading-snug">{t('landing.benchmarks.qa.title')}</h3>
+            <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+              {t('landing.benchmarks.qa.set', { scenarios: AGENT_QA.scenarios, rounds: AGENT_QA.rounds })}
+            </span>
+          </header>
+          <p className="text-sm leading-relaxed text-muted-foreground">{t('landing.benchmarks.qa.body')}</p>
+          <dl className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {[
+              { value: `${AGENT_QA.passed}/${AGENT_QA.runs}`, label: t('landing.benchmarks.qa.passed') },
+              { value: t('landing.benchmarks.qa.p95Value', { s: decimal(AGENT_QA.p95Seconds) }), label: t('landing.benchmarks.qa.p95') },
+              { value: t('landing.benchmarks.qa.costValue', { usd: decimal(AGENT_QA.usdPerRun) }), label: t('landing.benchmarks.qa.cost') },
+            ].map((stat) => (
+              <div key={stat.label} className="flex flex-col gap-1 border-t border-border pt-4">
+                <dt className="order-2 text-sm leading-relaxed text-muted-foreground">{stat.label}</dt>
+                <dd className="order-1 font-display text-4xl tracking-tight text-accent whitespace-nowrap">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
 
         <p className="mt-10 max-w-3xl border-l-2 border-primary pl-5 text-xs leading-relaxed text-muted-foreground">
           {t('landing.benchmarks.footnote')}

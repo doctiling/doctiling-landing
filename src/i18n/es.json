@@ -1179,8 +1179,21 @@
           "blocks": "Respuestas con enlace al bloque correcto",
           "diagrams": "Diagramas pedidos que se dibujan",
           "retry": "Reintenta tras un error al escribir",
-          "edit": "Ediciones correctas en el documento"
+          "edit": "Ediciones correctas en el documento",
+          "recheck": "Busca de nuevo antes de decir «no hay información»",
+          "liveDocs": "Ve los documentos creados durante la conversación",
+          "followups": "Respuestas con sugerencias para seguir"
         }
+      },
+      "qa": {
+        "title": "Agente: plan de QA funcional",
+        "set": "{scenarios} escenarios · {rounds} rondas · modelo de producción",
+        "body": "Alcance, documentos, texto, tablas y grafos, repetidos en tres rondas para medir la estabilidad. Es un plan funcional de escenarios conocidos, no una medida general de exactitud.",
+        "passed": "ejecuciones aprobadas",
+        "p95": "tiempo por respuesta (p95)",
+        "cost": "costo de modelo por consulta",
+        "p95Value": "{s} s",
+        "costValue": "US$ {usd}"
       }
     },
     "control": {

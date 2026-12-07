@@ -11,7 +11,7 @@ class IntersectionObserverMock {
 vi.stubGlobal('IntersectionObserver', IntersectionObserverMock);
 
 import { CompareSection } from '../../src/components/CompareSection';
-import { BenchmarkSection, RETRIEVAL_METRICS, AGENT_METRICS, MORE_METRICS } from '../../src/components/BenchmarkSection';
+import { BenchmarkSection, RETRIEVAL_METRICS, AGENT_METRICS, MORE_METRICS, AGENT_QA } from '../../src/components/BenchmarkSection';
 import { ControlSection } from '../../src/components/ControlSection';
 import { InterfacesSection } from '../../src/components/InterfacesSection';
 
@@ -47,7 +47,18 @@ describe('BenchmarkSection', () => {
   });
 
   it('only ever claims an improvement', () => {
-    for (const m of [...RETRIEVAL_METRICS, ...AGENT_METRICS]) expect(m.after).toBeGreaterThanOrEqual(m.before);
+    for (const m of [...RETRIEVAL_METRICS, ...AGENT_METRICS, ...MORE_METRICS]) expect(m.after).toBeGreaterThanOrEqual(m.before);
+  });
+
+  // 2026-12-07: the agent's functional QA plan, with its scope said next to the number.
+  it('shows the QA plan result with its scope', () => {
+    renderWithHost(<BenchmarkSection />);
+    const card = screen.getByTestId('agent-qa');
+    expect(card).toHaveTextContent(`${AGENT_QA.passed}/${AGENT_QA.runs}`);
+    expect(card).toHaveTextContent('landing.benchmarks.qa.body');
+    expect(card).toHaveTextContent('landing.benchmarks.qa.set');
+    expect(AGENT_QA.passed).toBeLessThanOrEqual(AGENT_QA.runs);
+    expect(AGENT_QA.runs).toBe(AGENT_QA.scenarios * AGENT_QA.rounds);
   });
 });
 

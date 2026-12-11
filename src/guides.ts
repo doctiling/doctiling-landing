@@ -9,7 +9,13 @@ import type { UseCaseSlug } from './use-cases';
 // The lede answers the question in two or three sentences, so a search engine or
 // an LLM can quote it alone; the sections go deeper.
 
-export const GUIDE_SLUGS = ['ai-knowledge-base', 'what-is-mcp', 'rag-vs-curated-knowledge-base'] as const;
+export const GUIDE_SLUGS = [
+  'ai-knowledge-base',
+  'what-is-mcp',
+  'rag-vs-curated-knowledge-base',
+  'chat-with-your-documents',
+  'private-ai-knowledge-base',
+] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 
@@ -33,9 +39,11 @@ export const GUIDES: Record<GuideSlug, GuideEntry> = {
   'what-is-mcp': { published: '2026-11-20', updated: '2026-11-20', useCases: ['engineering-teams'] },
   'rag-vs-curated-knowledge-base': {
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2026-12-10',
     useCases: ['research', 'finance'],
   },
+  'chat-with-your-documents': { published: '2026-12-10', updated: '2026-12-10', useCases: ['legal', 'research'] },
+  'private-ai-knowledge-base': { published: '2026-12-10', updated: '2026-12-10', useCases: ['healthcare', 'engineering-teams'] },
 };
 
 export function isGuideSlug(value: string): value is GuideSlug {

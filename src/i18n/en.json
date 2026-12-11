@@ -257,14 +257,13 @@
       "eyebrow": "AI knowledge base for teams",
       "titleLine1": "Ask your",
       "titleAccent": "Ask your documents.",
-      "freeBadge": "Free, no credit card · we reply within 24 h",
+      "freeBadge": "Free, no credit card · you're in right away",
       "ctaPrimary": "Start free",
       "access": {
         "emailLabel": "Your email",
         "emailPlaceholder": "you@email.com",
         "submit": "Start free",
-        "submitHint": "Just your email. We reply within 24 h with your invitation.",
-        "success": "Done — check your inbox. We reply within 24 h with your invitation.",
+        "submitHint": "Just your email: we take you to sign-up and you get in with a magic link, no invitation needed.",
         "details": "Tell us more about your case"
       },
       "titleMark": "documents.",
@@ -364,9 +363,9 @@
           "eyebrow": "free",
           "name": "Free · Sponsored seat",
           "price": "$0",
-          "body": "Free, no credit card. Leave your email and we reply within 24 h with your invitation to the shared studio, with a sponsored AI balance.",
+          "body": "Free, no credit card. Sign up with your email and you're in the shared studio right away, with free AI credit to try everything.",
           "bullets": {
-            "p1": "We reply within 24 h with your invitation.",
+            "p1": "Instant sign-up with your email, no invitation needed.",
             "p2": "Sponsored AI budget · 50 AI calls/day · 200/week.",
             "p3": "All Free-tier limits enforced server-side."
           },
@@ -731,9 +730,9 @@
       }
     },
     "demo": {
-      "eyebrow": "start free",
-      "title": "Start free.",
-      "body": "Your email and what you would use it for: that is all. We reply within 24 h with your invitation, no credit card.",
+      "eyebrow": "guided demo",
+      "title": "Prefer a guided demo?",
+      "body": "You don't have to wait to try Doctiling: sign up free with the «Start free» button and you're in right away. If you'd rather have a guided demo for your team, leave your email and what you'd use it for: we write back within 24 h.",
       "fields": {
         "name": "Name (optional)",
         "namePlaceholder": "Your full name",
@@ -746,9 +745,9 @@
         "message": "What would you use it for? (optional)",
         "messagePlaceholder": "E.g. review contracts and cite the exact clause"
       },
-      "submit": "Start free",
+      "submit": "Request a demo",
       "submitting": "Sending…",
-      "success": "Thanks — check your inbox. We reply within 24 h with your invitation.",
+      "success": "Thanks — we'll write within 24 h to schedule the demo.",
       "errors": {
         "missingFields": "Please fill in name, company, email and message.",
         "invalid_name": "Please enter a valid name.",
@@ -762,7 +761,8 @@
         "captcha_failed": "We couldn't verify you're human. Please reload the page and try again.",
         "consent_required": "You must authorize the processing of your data to request a demo."
       },
-      "consentMore": "Read the full notice"
+      "consentMore": "Read the full notice",
+      "signupCta": "Or start free now"
     },
     "faq": {
       "eyebrow": "questions",
@@ -802,7 +802,7 @@
         },
         "pricing": {
           "q": "How much does Doctiling cost?",
-          "a": "It depends on whether you are a person or a company. A person pays for their account in the shared studio: about USD 28 a month on Basic, USD 82 on Advanced or USD 233 on Max, all included (COP 91,000, COP 268,000 or COP 763,000). A company pays from about USD 15 a month (COP 49,000) for its private studio, plus each person’s plan: Basic about USD 24, Advanced USD 78 or Max USD 229 (COP 77,900, COP 254,900 or COP 749,900). Each plan comes with an AI balance in pesos (about USD 21, USD 69 or USD 207 a month, enough for about 150, 500 or 1,500 queries); if it runs out, you top up from about USD 6 (COP 20,000) and get that same amount as balance. If the company connects its own AI, the plan drops to about USD 3, USD 9 or USD 22 (COP 9,800, COP 29,400 or COP 71,900). There is also free access by invitation and a license to run it on your infrastructure. You are charged in Colombian pesos, at fixed prices, before taxes; USD figures are a reference."
+          "a": "It depends on whether you are a person or a company. A person pays for their account in the shared studio: about USD 28 a month on Basic, USD 82 on Advanced or USD 233 on Max, all included (COP 91,000, COP 268,000 or COP 763,000). A company pays from about USD 15 a month (COP 49,000) for its private studio, plus each person’s plan: Basic about USD 24, Advanced USD 78 or Max USD 229 (COP 77,900, COP 254,900 or COP 749,900). Each plan comes with an AI balance in pesos (about USD 21, USD 69 or USD 207 a month, enough for about 150, 500 or 1,500 queries); if it runs out, you top up from about USD 6 (COP 20,000) and get that same amount as balance. If the company connects its own AI, the plan drops to about USD 3, USD 9 or USD 22 (COP 9,800, COP 29,400 or COP 71,900). You can also start free, with instant sign-up and AI credit included, and there is a license to run it on your infrastructure. You are charged in Colombian pesos, at fixed prices, before taxes; USD figures are a reference."
         },
         "queries": {
           "q": "What is a query, and what happens when they run out?",
@@ -1221,7 +1221,7 @@
           "where": "managed cloud · free",
           "badge": "logical isolation per user",
           "alt": "Diagram: on the hosted plan, studio, database, index and model run in Doctiling's managed cloud, with your data isolated per user.",
-          "body": "Sponsored free access, by invitation. Your rows are isolated per user and caps are enforced on the server.",
+          "body": "Free to start, with instant sign-up. Your rows are isolated per user and caps are enforced on the server.",
           "parts": {
             "studio": "Editor, cited agent and mirror view.",
             "database": "Shared, isolated per user.",
@@ -1963,7 +1963,7 @@
     "cta": {
       "eyebrow": "your field, your studio",
       "title": "Start with a space built for your specialty.",
-      "lede": "Request your free access and, once in, pick your field: we'll set up knowledge bases, skills and starter documents tailored to you. No credit card, invitation-only.",
+      "lede": "Sign up free and, once in, pick your field: we'll set up knowledge bases, skills and starter documents tailored to you. No credit card, no waiting for an invitation.",
       "primary": "Request free access",
       "secondary": "Back to home"
     }
@@ -2146,14 +2146,14 @@
           },
           "q4": {
             "q": "How do I get access?",
-            "a": "Free access is sponsored and invitation-only: request it with your email and, once approved, you use the full studio with no credit card."
+            "a": "Free access is instant: sign up with your email and use the full studio with free AI credit, no credit card. If you need more, request it from «Upgrade plan»."
           }
         }
       },
       "research": {
         "seo": {
-          "title": "AI for literature reviews with real citations — Doctiling",
-          "description": "Synthesize across your own papers, surface contradictions and draft with citations you can verify. Bilingual studio for English and Spanish.",
+          "title": "AI for literature reviews that cites every paper — Doctiling",
+          "description": "Upload your papers and ask: the AI synthesizes, surfaces contradictions and cites page and paragraph. Free to start, no credit card, English or Spanish.",
           "ogAlt": "Doctiling for research — literature reviews with real citations",
           "keywords": "AI literature review, AI for researchers, AI with real citations, thesis AI, paper synthesis AI, academic knowledge base"
         },
@@ -2184,14 +2184,14 @@
           },
           "q4": {
             "q": "Is there a free option?",
-            "a": "Free access is sponsored and invitation-only, with a daily AI quota and no credit card."
+            "a": "You start free, with instant sign-up, AI credit included and no credit card."
           }
         }
       },
       "engineering-teams": {
         "seo": {
-          "title": "Knowledge base for engineering teams over MCP — Doctiling",
-          "description": "Specs, ADRs and runbooks in one knowledge base your team and its coding agents query over MCP, with cited answers and a revocable token.",
+          "title": "AI knowledge base for engineering teams (MCP) — Doctiling",
+          "description": "Specs, ADRs and runbooks your team and its coding agents query over MCP, with cited answers and revocable tokens. Free to start, no credit card.",
           "ogAlt": "Doctiling for engineering teams — cited knowledge for people and coding agents",
           "keywords": "engineering knowledge base, MCP knowledge base, documentation for coding agents, AI for engineering teams, internal docs AI, self-hosted knowledge base"
         },
@@ -2258,8 +2258,8 @@
       "sources": "File uploads and read-only SQL engines. No native sync with Google Drive, Slack or Confluence.",
       "mcp": "Yes: each knowledge base can be exposed with a scoped, revocable, read-only token.",
       "selfHost": "Yes: the same product on your infrastructure, under a usage license with public installers (the code is private).",
-      "freePlan": "Yes: sponsored seat by invitation with AI included (50 AI calls per day), no credit card.",
-      "pricing": "Free by invitation and self-hosted under a usage license. One person, from about USD 28 a month all included (COP 91,000); a company, from about USD 15 a month (COP 49,000) for its private studio plus each person’s plan, from about USD 24 (COP 77,900) with AI included or USD 3 (COP 9,800) with its own AI. Charged in Colombian pesos."
+      "freePlan": "Yes: instant sign-up with free AI credit, no credit card.",
+      "pricing": "Free to start with instant sign-up, and self-hosted under a usage license. One person, from about USD 28 a month all included (COP 91,000); a company, from about USD 15 a month (COP 49,000) for its private studio plus each person’s plan, from about USD 24 (COP 77,900) with AI included or USD 3 (COP 9,800) with its own AI. Charged in Colombian pesos."
     },
     "items": {
       "notion-ai": {
@@ -2304,7 +2304,7 @@
           },
           "q3": {
             "q": "Can I try Doctiling for free?",
-            "a": "Yes. The hosted seat is sponsored and invitation-only, with AI included and no credit card."
+            "a": "Yes. Sign up free on the hosted studio, with AI credit included and no credit card."
           }
         }
       },
@@ -2350,7 +2350,7 @@
           },
           "q3": {
             "q": "Is there a free way to try Doctiling?",
-            "a": "Yes. The hosted seat is sponsored and invitation-only, with AI included and no credit card."
+            "a": "Yes. Sign up free on the hosted studio, with AI credit included and no credit card."
           }
         }
       },
@@ -2396,7 +2396,7 @@
           },
           "q3": {
             "q": "Is there a free option?",
-            "a": "Yes. The hosted seat is sponsored and invitation-only, with AI included and no credit card."
+            "a": "Yes. Sign up free on the hosted studio, with AI credit included and no credit card."
           }
         }
       }
@@ -2547,10 +2547,104 @@
           }
         },
         "seo": {
-          "title": "RAG vs a curated knowledge base | Doctiling",
-          "description": "What RAG is, where it fails over uncurated documents and what a curated knowledge base adds to the quality and traceability of AI answers.",
+          "title": "RAG vs curated knowledge base: when to use each",
+          "description": "What RAG is, why it fails on uncurated documents and when a curated knowledge base is the better choice. Practical criteria to decide.",
           "ogAlt": "Guide: RAG compared with a curated knowledge base",
           "keywords": "RAG, what is RAG, retrieval augmented generation, RAG vs knowledge base, curated knowledge base, AI with citations, enterprise RAG"
+        }
+      },
+      "chat-with-your-documents": {
+        "h1": "How to chat with your documents using AI, with every answer cited",
+        "card": "Upload PDF, Word or Excel, ask in plain language and check every answer against the page it came from.",
+        "lede": "Chatting with your documents means asking an AI about your own files — contracts, reports, manuals, spreadsheets — and getting answers drawn from them, not from the model's memory. What separates a useful answer from a dangerous one is the citation: every claim should lead to the exact paragraph or row it came from, so you can check it in one click.",
+        "sections": {
+          "s1": {
+            "h": "What happens when you chat with a document",
+            "body": "The system turns each file into text and tables, splits it into blocks and indexes them by meaning. For each question it retrieves the most relevant blocks and hands them to the model, which writes the answer from that material only.\n\nIf the answer is not in your documents, a good system says so instead of filling the gap with guesses."
+          },
+          "s2": {
+            "h": "Which files work",
+            "body": "PDF, Word, Excel, PowerPoint, CSV, HTML, Markdown, and also images or scanned PDFs, which go through OCR.\n\nTables in a PDF matter: flattened into text, the AI mixes up columns and gets figures wrong. They should be rebuilt as queryable tables, where the AI can filter and add up rows."
+          },
+          "s3": {
+            "h": "Why the citation changes everything",
+            "body": "Without a citation, a convincing answer and an invented one look the same. With a citation to the exact block, checking takes seconds and a mistake shows at once: if the cited paragraph does not say what the answer claims, you discard it.\n\nFor legal, finance or healthcare teams, that is the difference between working with AI and not being able to use it."
+          },
+          "s4": {
+            "h": "A single file or a knowledge base",
+            "body": "Dropping a PDF into a chat works for a quick question.\n\nFor daily work a knowledge base is better: documents stay indexed, the team asks about the same material, access is shared by role and answers span several files at once — for example, comparing the clauses of three contracts in one table."
+          },
+          "s5": {
+            "h": "How to start in ten minutes",
+            "body": "Pick one concrete process (a case file, a committee, a manual), upload ten to twenty current documents and ask the questions your team really asks.\n\nCheck the citations of the first answers: if they point to the right document, you have a source you can trust. You can do it in Doctiling for free, no credit card."
+          }
+        },
+        "faq": {
+          "q1": {
+            "q": "Does the AI make up answers when I chat with my documents?",
+            "a": "It can if the system does not force citations. With answers cited to the exact block and an instruction to say «it is not in the sources», the risk drops and what remains shows up when you check the citation."
+          },
+          "q2": {
+            "q": "Can I chat with scanned PDFs?",
+            "a": "Yes, if the system runs OCR. In Doctiling images and scanned PDFs go through OCR in the background and become searchable and citable like any other document."
+          },
+          "q3": {
+            "q": "Are my documents used to train the AI?",
+            "a": "Not in Doctiling: content is used to answer your questions and stays isolated per user or on your company's server. If the data cannot leave your organization, it can run on your own infrastructure with a local model."
+          }
+        },
+        "seo": {
+          "title": "Chat with your documents using AI, with verifiable citations",
+          "description": "How to ask an AI about your PDF, Word and Excel files and get answers cited to the exact paragraph. Which files work and how to start free.",
+          "ogAlt": "Guide: chat with your documents using AI and citations",
+          "keywords": "chat with documents, chat with PDF, AI for documents, ask a PDF with AI, AI that reads documents, chat with company documents"
+        }
+      },
+      "private-ai-knowledge-base": {
+        "h1": "Private AI for your company's documents: on your infrastructure, with your model",
+        "card": "How to use AI on sensitive documents without them leaving your organization: self-hosted, local model and permissions.",
+        "lede": "Private AI for documents is an assistant that answers about your company's files without sending them to an outside service: the software runs on your servers, the index lives in your database and the AI model is local or uses your own keys. It is the choice when information is confidential, regulated or simply cannot leave your boundary.",
+        "sections": {
+          "s1": {
+            "h": "When you need private AI",
+            "body": "When a contract, an internal policy or the law keeps documents inside the organization: legal case files, medical records, non-public financial information, intellectual property.\n\nAlso when the company wants to choose its model and its spend instead of depending on a vendor."
+          },
+          "s2": {
+            "h": "What has to stay inside your boundary",
+            "body": "The model is not enough. AI over documents has four parts: the studio (editor and agent), the database with the content, the search index and the model that writes.\n\nIf any one of them runs outside, your documents leave with it. Truly private AI keeps all four inside."
+          },
+          "s3": {
+            "h": "Local model or your own keys",
+            "body": "With a local model (served with tools such as LM Studio or Ollama) nothing leaves your machines. With your own provider keys, content travels one question at a time, under your contract with that provider.\n\nMany companies combine both: restricted content never reaches an outside AI, and the rest uses whichever model answers best."
+          },
+          "s4": {
+            "h": "Permissions, classification and audit",
+            "body": "Private is not only about where it runs. Each base needs roles (who reads, who edits), each document a classification (restricted content is not published, exported or sent through integrations) and every query must be logged where it cannot be changed.\n\nThat is how you show who saw what, and when."
+          },
+          "s5": {
+            "h": "How to try it",
+            "body": "Doctiling installs on macOS, Windows or Linux with one command and runs against your own database, pointed at a local model or your keys.\n\nYou can first try the hosted studio for free to validate the use case, then move it to your infrastructure under a usage license once the pilot works."
+          }
+        },
+        "faq": {
+          "q1": {
+            "q": "Does a local AI answer as well as a cloud one?",
+            "a": "It depends on the model and the task. For answering over well-curated documents with citations, mid-size local models do well; for more complex analysis a larger model helps. The practical step is to measure with your own questions."
+          },
+          "q2": {
+            "q": "What do I need to install it on my servers?",
+            "a": "A machine or server with macOS, Windows or Linux, the installer and a valid usage license. The model can run on the same machine or another one on your network."
+          },
+          "q3": {
+            "q": "Can I start in the cloud and move later?",
+            "a": "Yes. It is the same product either way: validate the use case on the hosted studio, then move it to your infrastructure."
+          }
+        },
+        "seo": {
+          "title": "Private AI for documents: self-hosted, with a local model",
+          "description": "How to use AI on confidential documents without them leaving your company: your own install, a local model, permissions and audit.",
+          "ogAlt": "Guide: private AI for your company's documents",
+          "keywords": "private AI, local AI for documents, on-premise AI, self-hosted AI, self-hosted knowledge base, AI for confidential documents"
         }
       }
     }

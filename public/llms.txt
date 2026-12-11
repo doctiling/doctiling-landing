@@ -27,8 +27,8 @@ Every page exists in English (/en/) and Spanish (/es/).
 - [AI knowledge base for consulting firms — Doctiling](https://www.doctiling.app/en/use-cases/consulting): Turn data rooms, interviews and client documents into deliverables where every conclusion cites its source. Share it with your team over MCP.
 - [Healthcare AI grounded in your own sources — Doctiling](https://www.doctiling.app/en/use-cases/healthcare): Guidelines, literature and clinical notes in one knowledge base. The AI agent answers citing the source and says so when the answer is not there.
 - [AI for finance teams: every figure cited — Doctiling](https://www.doctiling.app/en/use-cases/finance): Ratio analysis, executive summaries and period comparisons over your own filings, with every figure linked to the statement it came from.
-- [AI for literature reviews with real citations — Doctiling](https://www.doctiling.app/en/use-cases/research): Synthesize across your own papers, surface contradictions and draft with citations you can verify. Bilingual studio for English and Spanish.
-- [Knowledge base for engineering teams over MCP — Doctiling](https://www.doctiling.app/en/use-cases/engineering-teams): Specs, ADRs and runbooks in one knowledge base your team and its coding agents query over MCP, with cited answers and a revocable token.
+- [AI for literature reviews that cites every paper — Doctiling](https://www.doctiling.app/en/use-cases/research): Upload your papers and ask: the AI synthesizes, surfaces contradictions and cites page and paragraph. Free to start, no credit card, English or Spanish.
+- [AI knowledge base for engineering teams (MCP) — Doctiling](https://www.doctiling.app/en/use-cases/engineering-teams): Specs, ADRs and runbooks your team and its coding agents query over MCP, with cited answers and revocable tokens. Free to start, no credit card.
 
 ## Comparisons (English)
 
@@ -40,7 +40,9 @@ Every page exists in English (/en/) and Spanish (/es/).
 
 - [How to build an AI knowledge base | Doctiling](https://www.doctiling.app/en/guides/ai-knowledge-base): A guide to building an AI knowledge base for your team: which sources go in, how to structure them, who curates them and how to query them with citations.
 - [What is MCP (Model Context Protocol)? | Doctiling](https://www.doctiling.app/en/guides/what-is-mcp): What MCP is, how it works and how to connect a knowledge base so your AI tools answer from your documents with citations, through scoped, revocable tokens.
-- [RAG vs a curated knowledge base | Doctiling](https://www.doctiling.app/en/guides/rag-vs-curated-knowledge-base): What RAG is, where it fails over uncurated documents and what a curated knowledge base adds to the quality and traceability of AI answers.
+- [RAG vs curated knowledge base: when to use each](https://www.doctiling.app/en/guides/rag-vs-curated-knowledge-base): What RAG is, why it fails on uncurated documents and when a curated knowledge base is the better choice. Practical criteria to decide.
+- [Chat with your documents using AI, with verifiable citations](https://www.doctiling.app/en/guides/chat-with-your-documents): How to ask an AI about your PDF, Word and Excel files and get answers cited to the exact paragraph. Which files work and how to start free.
+- [Private AI for documents: self-hosted, with a local model](https://www.doctiling.app/en/guides/private-ai-knowledge-base): How to use AI on confidential documents without them leaving your company: your own install, a local model, permissions and audit.
 
 ## Páginas (Español)
 
@@ -59,8 +61,8 @@ Every page exists in English (/en/) and Spanish (/es/).
 - [Base de conocimiento con IA para consultoras — Doctiling](https://www.doctiling.app/es/use-cases/consulting): Convierte data rooms, entrevistas y documentos del cliente en entregables donde cada conclusión cita su fuente. Compártela con tu equipo por MCP.
 - [IA para salud basada en tus propias fuentes — Doctiling](https://www.doctiling.app/es/use-cases/healthcare): Guías, literatura y notas clínicas en una base de conocimiento. El agente de IA responde citando la fuente y avisa cuando la respuesta no está ahí.
 - [IA para finanzas: cada cifra con su fuente — Doctiling](https://www.doctiling.app/es/use-cases/finance): Análisis de ratios, resúmenes ejecutivos y comparativas entre periodos sobre tus propios estados, con cada cifra enlazada al documento de origen.
-- [IA para revisión de literatura con citas reales — Doctiling](https://www.doctiling.app/es/use-cases/research): Sintetiza entre tus propios papers, detecta contradicciones y redacta con citas verificables. Estudio bilingüe para escribir en español o inglés.
-- [Base de conocimiento para equipos de ingeniería — Doctiling](https://www.doctiling.app/es/use-cases/engineering-teams): Specs, ADRs y runbooks en una base de conocimiento que tu equipo y sus agentes de código consultan por MCP, con respuestas citadas y token revocable.
+- [IA para revisión de literatura que cita cada paper](https://www.doctiling.app/es/use-cases/research): Sube tus papers y pregunta: la IA sintetiza, detecta contradicciones y cita página y párrafo. Gratis para empezar y sin tarjeta, en español o inglés.
+- [Base de conocimiento con IA para equipos de ingeniería (MCP)](https://www.doctiling.app/es/use-cases/engineering-teams): Specs, ADRs y runbooks que tu equipo y sus agentes de código consultan por MCP, con respuestas citadas y tokens revocables. Gratis para empezar.
 
 ## Comparativas (Español)
 
@@ -72,4 +74,6 @@ Every page exists in English (/en/) and Spanish (/es/).
 
 - [Cómo armar una base de conocimiento con IA | Doctiling](https://www.doctiling.app/es/guides/ai-knowledge-base): Guía para armar una base de conocimiento con IA para tu equipo: qué fuentes entran, cómo se estructuran, quién las cura y cómo se consultan con citas.
 - [Qué es MCP (Model Context Protocol) | Doctiling](https://www.doctiling.app/es/guides/what-is-mcp): Qué es MCP, cómo funciona y cómo conectar tu base de conocimiento para que tus herramientas de IA respondan con tus documentos, con citas y tokens seguros.
-- [RAG vs base de conocimiento curada | Doctiling](https://www.doctiling.app/es/guides/rag-vs-curated-knowledge-base): Qué es RAG, dónde falla sobre documentos sin curar y qué agrega una base de conocimiento curada a la calidad y la trazabilidad de las respuestas de IA.
+- [RAG vs base de conocimiento curada: cuándo usar cada una](https://www.doctiling.app/es/guides/rag-vs-curated-knowledge-base): Qué es RAG, por qué falla con documentos sin curar y cuándo conviene una base de conocimiento curada. Criterios prácticos para decidir.
+- [Chatear con tus documentos con IA y citas verificables](https://www.doctiling.app/es/guides/chat-with-your-documents): Cómo preguntarle a una IA sobre tus PDF, Word y Excel y recibir respuestas citadas al párrafo exacto. Qué archivos sirven y cómo empezar gratis.
+- [IA privada para documentos: autoalojada y con modelo local](https://www.doctiling.app/es/guides/private-ai-knowledge-base): Cómo usar IA sobre documentos confidenciales sin que salgan de tu empresa: instalación propia, modelo local, permisos y auditoría.

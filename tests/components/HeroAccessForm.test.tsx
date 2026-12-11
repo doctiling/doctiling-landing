@@ -76,6 +76,14 @@ describe('HeroAccessForm', () => {
     expect(screen.getByRole('link', { name: /landing\.hero\.access\.details/ })).toHaveAttribute('href', '#demo');
   });
 
+  it('offers Google in one click: the host sign-in with ?provider=google, reported as a google lead', () => {
+    renderWithHost(<HeroAccessForm detailsHref="#demo" form="guide" page="guides/what-is-mcp" />);
+    const google = screen.getByRole('link', { name: /landing\.hero\.access\.google/ });
+    expect(google).toHaveAttribute('href', '/es/signin?provider=google');
+    fireEvent.click(google);
+    expect(track).toHaveBeenCalledWith('generate_lead', { form: 'guide', page: 'guides/what-is-mcp', method: 'google' });
+  });
+
   it('offers to open the app instead of a form to someone already signed in', () => {
     renderWithHost(<HeroAccessForm detailsHref="#demo" analytics="guide_cta" />, { isAuthenticated: true });
     expect(screen.queryByLabelText('landing.hero.access.emailLabel')).not.toBeInTheDocument();

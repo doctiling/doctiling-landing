@@ -10,6 +10,8 @@ import { useLandingHost } from '../host';
 import { LANDING_EVENTS } from '../analytics';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const LINK =
+  'text-xs uppercase tracking-widest text-muted-foreground underline-offset-4 hover:text-foreground hover:underline';
 
 // Sign-up is open: one field takes the visitor straight to the host's sign-in
 // with the address filled in, where a magic link creates the account. A plain
@@ -85,12 +87,19 @@ export function HeroAccessForm({
           </Button>
         </SimpleTooltip>
       </form>
-      <a
-        href={detailsHref}
-        className="text-xs uppercase tracking-widest text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-      >
-        {t('landing.hero.access.details')}
-      </a>
+      <div className="flex flex-wrap gap-x-5 gap-y-1">
+        {/* One click to the account chooser: the host's sign-in starts Google on `?provider=google`. */}
+        <a
+          href={`${href('signin')}?provider=google`}
+          onClick={() => track(LANDING_EVENTS.lead, { form, page, method: 'google' })}
+          className={LINK}
+        >
+          {t('landing.hero.access.google')}
+        </a>
+        <a href={detailsHref} className={LINK}>
+          {t('landing.hero.access.details')}
+        </a>
+      </div>
     </div>
   );
 }

@@ -264,6 +264,7 @@
         "emailPlaceholder": "you@email.com",
         "submit": "Start free",
         "submitHint": "Just your email: we take you to sign-up and you get in with a magic link, no invitation needed.",
+        "google": "Or continue with Google",
         "details": "Tell us more about your case"
       },
       "titleMark": "documents.",
@@ -1755,6 +1756,7 @@
       "after": " apply."
     },
     "home": {
+      "productHunt": "We are live on Product Hunt today: tell us what you think",
       "notice": "New · sign up free and get AI credit to try it",
       "title": "Ask your documents",
       "lede": "Create a knowledge base, upload your documents and let the agent help you read, analyse and write.",

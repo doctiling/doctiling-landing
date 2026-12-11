@@ -2552,6 +2552,100 @@
           "ogAlt": "Guía: RAG frente a una base de conocimiento curada",
           "keywords": "RAG, qué es RAG, generación aumentada por recuperación, RAG vs base de conocimiento, base de conocimiento curada, IA con citas, RAG empresarial"
         }
+      },
+      "chat-with-your-documents": {
+        "h1": "Cómo chatear con tus documentos con IA, con cada respuesta citada",
+        "card": "Sube PDF, Word o Excel, pregunta en lenguaje natural y verifica cada respuesta en la página de donde salió.",
+        "lede": "Chatear con tus documentos es preguntarle a una IA sobre tus propios archivos — contratos, informes, manuales, hojas de cálculo — y recibir respuestas sacadas de ellos, no de la memoria del modelo. Lo que separa una respuesta útil de una peligrosa es la cita: cada afirmación debe llevar al párrafo o la fila exacta de donde salió, para que la puedas comprobar en un clic.",
+        "sections": {
+          "s1": {
+            "h": "Qué pasa por dentro cuando chateas con un documento",
+            "body": "El sistema convierte cada archivo en texto y tablas, lo divide en bloques y los indexa por significado. Ante cada pregunta busca los bloques más relevantes y se los da al modelo, que redacta la respuesta solo con ese material.\n\nSi la respuesta no está en tus documentos, un buen sistema lo dice en vez de completar con suposiciones."
+          },
+          "s2": {
+            "h": "Qué archivos sirven",
+            "body": "PDF, Word, Excel, PowerPoint, CSV, HTML, Markdown y también imágenes o PDF escaneados, que pasan por OCR.\n\nLas tablas de un PDF importan: si se aplanan a texto, la IA mezcla columnas y se equivoca en las cifras. Por eso conviene que se reconstruyan como tablas consultables, donde la IA puede filtrar y sumar filas."
+          },
+          "s3": {
+            "h": "Por qué la cita lo cambia todo",
+            "body": "Sin cita, una respuesta convincente y una inventada se ven igual. Con cita al bloque exacto, revisar toma segundos y el error se nota de inmediato: si el párrafo citado no dice lo que afirma la respuesta, la descartas.\n\nEn equipos legales, financieros o de salud, es la diferencia entre usar la IA para trabajar y no poder usarla."
+          },
+          "s4": {
+            "h": "Un archivo suelto o una base de conocimiento",
+            "body": "Subir un PDF a un chat sirve para una consulta rápida.\n\nPara el trabajo diario conviene una base de conocimiento: los documentos quedan indexados, el equipo pregunta sobre el mismo material, se comparte con roles y las respuestas cruzan varios archivos a la vez — por ejemplo, comparar las cláusulas de tres contratos en una tabla."
+          },
+          "s5": {
+            "h": "Cómo empezar en diez minutos",
+            "body": "Elige un proceso concreto (un expediente, un comité, un manual), sube de diez a veinte documentos vigentes y haz las preguntas que tu equipo hace de verdad.\n\nRevisa las citas de las primeras respuestas: si apuntan al documento correcto, ya tienes una fuente de consulta confiable. En Doctiling puedes hacerlo gratis, sin tarjeta."
+          }
+        },
+        "faq": {
+          "q1": {
+            "q": "¿La IA inventa respuestas cuando chateo con mis documentos?",
+            "a": "Puede pasar si el sistema no obliga a citar. Con respuestas citadas al bloque exacto y la instrucción de decir «no está en las fuentes», el riesgo baja y lo que queda se detecta al revisar la cita."
+          },
+          "q2": {
+            "q": "¿Puedo chatear con PDF escaneados?",
+            "a": "Sí, si el sistema aplica OCR. En Doctiling las imágenes y los PDF escaneados pasan por OCR en segundo plano y quedan consultables y citables como cualquier otro documento."
+          },
+          "q3": {
+            "q": "¿Mis documentos se usan para entrenar la IA?",
+            "a": "En Doctiling no: el contenido se usa para responder tus preguntas y queda aislado por usuario o en el servidor de tu empresa. Si los datos no pueden salir de tu organización, se puede instalar en tu propia infraestructura con un modelo local."
+          }
+        },
+        "seo": {
+          "title": "Chatear con tus documentos con IA y citas verificables",
+          "description": "Cómo preguntarle a una IA sobre tus PDF, Word y Excel y recibir respuestas citadas al párrafo exacto. Qué archivos sirven y cómo empezar gratis.",
+          "ogAlt": "Guía: chatear con tus documentos con IA y citas",
+          "keywords": "chatear con documentos, chatear con PDF, IA para documentos, preguntar a un PDF con IA, IA que lee documentos, chat con documentos de la empresa"
+        }
+      },
+      "private-ai-knowledge-base": {
+        "h1": "IA privada para los documentos de tu empresa: en tu infraestructura y con tu modelo",
+        "card": "Cómo usar IA sobre documentos sensibles sin que salgan de tu organización: autoalojado, modelo local y permisos.",
+        "lede": "Una IA privada para documentos es un asistente que responde sobre los archivos de tu empresa sin enviarlos a un servicio externo: el software corre en tus servidores, el índice vive en tu base de datos y el modelo de IA es local o usa tus propias llaves. Es la opción cuando la información es confidencial, regulada o simplemente no puede salir de tu frontera.",
+        "sections": {
+          "s1": {
+            "h": "Cuándo necesitas IA privada",
+            "body": "Cuando un contrato, una norma interna o la ley impiden que los documentos salgan de la organización: expedientes legales, historias clínicas, información financiera no pública, propiedad intelectual.\n\nTambién cuando la empresa quiere decidir qué modelo usa y cuánto gasta, en vez de depender de un proveedor."
+          },
+          "s2": {
+            "h": "Qué tiene que quedar dentro de tu frontera",
+            "body": "No basta con el modelo. Una IA sobre documentos tiene cuatro piezas: el estudio (editor y agente), la base de datos con el contenido, el índice de búsqueda y el modelo que redacta.\n\nSi una sola de ellas corre fuera, tus documentos salen con ella. La IA privada de verdad mantiene las cuatro dentro."
+          },
+          "s3": {
+            "h": "Modelo local o tus propias llaves",
+            "body": "Con un modelo local (servido con herramientas como LM Studio u Ollama) nada sale de tus equipos. Con tus propias llaves de un proveedor, el contenido viaja solo pregunta a pregunta, bajo tu contrato con ese proveedor.\n\nMuchas empresas combinan: lo restringido nunca llega a una IA externa y lo demás usa el modelo que mejor responde."
+          },
+          "s4": {
+            "h": "Permisos, clasificación y auditoría",
+            "body": "Privado no es solo dónde corre. Cada base debe tener roles (quién lee, quién edita), cada documento una clasificación (lo restringido no se publica, no se exporta ni sale por integraciones) y cada consulta debe quedar registrada sin poder modificarse.\n\nAsí puedes demostrar quién vio qué y cuándo."
+          },
+          "s5": {
+            "h": "Cómo probarlo",
+            "body": "Doctiling se instala en macOS, Windows o Linux con un comando y corre contra tu propia base de datos, apuntando a un modelo local o a tus llaves.\n\nPuedes probar primero el estudio alojado gratis para validar el caso de uso, y llevarlo a tu infraestructura con una licencia de uso cuando el piloto funcione."
+          }
+        },
+        "faq": {
+          "q1": {
+            "q": "¿Una IA local responde tan bien como una en la nube?",
+            "a": "Depende del modelo y de la tarea. Para responder sobre documentos bien curados, con citas, los modelos locales medianos rinden bien; para análisis más complejos conviene un modelo más grande. Lo práctico es medir con tus propias preguntas."
+          },
+          "q2": {
+            "q": "¿Qué necesito para instalarlo en mis servidores?",
+            "a": "Un equipo o servidor con macOS, Windows o Linux, el instalador y una licencia de uso vigente. El modelo puede correr en el mismo equipo o en otro de tu red."
+          },
+          "q3": {
+            "q": "¿Puedo empezar en la nube y migrar después?",
+            "a": "Sí. Es el mismo producto en los dos casos: puedes validar el caso de uso en el estudio alojado y luego llevarlo a tu infraestructura."
+          }
+        },
+        "seo": {
+          "title": "IA privada para documentos: autoalojada y con modelo local",
+          "description": "Cómo usar IA sobre documentos confidenciales sin que salgan de tu empresa: instalación propia, modelo local, permisos y auditoría.",
+          "ogAlt": "Guía: IA privada para los documentos de tu empresa",
+          "keywords": "IA privada, IA local para documentos, IA on-premise, IA autoalojada, base de conocimiento autoalojada, IA para documentos confidenciales"
+        }
       }
     }
   },

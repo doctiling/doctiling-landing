@@ -265,8 +265,14 @@ describe('search basics of the home (SEO review 2026-11-20)', () => {
 });
 
 describe('guides (SEO review 2026-11-20, point 6)', () => {
-  it('publishes the three guides the review asked for', () => {
-    expect(GUIDE_SLUGS).toEqual(['ai-knowledge-base', 'what-is-mcp', 'rag-vs-curated-knowledge-base']);
+  it('publishes the three guides the review asked for, then the two of the traffic review (2026-12-10)', () => {
+    expect(GUIDE_SLUGS).toEqual([
+      'ai-knowledge-base',
+      'what-is-mcp',
+      'rag-vs-curated-knowledge-base',
+      'chat-with-your-documents',
+      'private-ai-knowledge-base',
+    ]);
   });
 
   it('keeps every guide title within 60 characters and description within 155', () => {

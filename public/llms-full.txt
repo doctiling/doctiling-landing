@@ -41,6 +41,8 @@ Every page exists in English (/en/) and Spanish (/es/).
 - [How to build an AI knowledge base | Doctiling](https://www.doctiling.app/en/guides/ai-knowledge-base): A guide to building an AI knowledge base for your team: which sources go in, how to structure them, who curates them and how to query them with citations.
 - [What is MCP (Model Context Protocol)? | Doctiling](https://www.doctiling.app/en/guides/what-is-mcp): What MCP is, how it works and how to connect a knowledge base so your AI tools answer from your documents with citations, through scoped, revocable tokens.
 - [RAG vs curated knowledge base: when to use each](https://www.doctiling.app/en/guides/rag-vs-curated-knowledge-base): What RAG is, why it fails on uncurated documents and when a curated knowledge base is the better choice. Practical criteria to decide.
+- [Chat with your documents using AI, with verifiable citations](https://www.doctiling.app/en/guides/chat-with-your-documents): How to ask an AI about your PDF, Word and Excel files and get answers cited to the exact paragraph. Which files work and how to start free.
+- [Private AI for documents: self-hosted, with a local model](https://www.doctiling.app/en/guides/private-ai-knowledge-base): How to use AI on confidential documents without them leaving your company: your own install, a local model, permissions and audit.
 
 ## Páginas (Español)
 
@@ -73,6 +75,8 @@ Every page exists in English (/en/) and Spanish (/es/).
 - [Cómo armar una base de conocimiento con IA | Doctiling](https://www.doctiling.app/es/guides/ai-knowledge-base): Guía para armar una base de conocimiento con IA para tu equipo: qué fuentes entran, cómo se estructuran, quién las cura y cómo se consultan con citas.
 - [Qué es MCP (Model Context Protocol) | Doctiling](https://www.doctiling.app/es/guides/what-is-mcp): Qué es MCP, cómo funciona y cómo conectar tu base de conocimiento para que tus herramientas de IA respondan con tus documentos, con citas y tokens seguros.
 - [RAG vs base de conocimiento curada: cuándo usar cada una](https://www.doctiling.app/es/guides/rag-vs-curated-knowledge-base): Qué es RAG, por qué falla con documentos sin curar y cuándo conviene una base de conocimiento curada. Criterios prácticos para decidir.
+- [Chatear con tus documentos con IA y citas verificables](https://www.doctiling.app/es/guides/chat-with-your-documents): Cómo preguntarle a una IA sobre tus PDF, Word y Excel y recibir respuestas citadas al párrafo exacto. Qué archivos sirven y cómo empezar gratis.
+- [IA privada para documentos: autoalojada y con modelo local](https://www.doctiling.app/es/guides/private-ai-knowledge-base): Cómo usar IA sobre documentos confidenciales sin que salgan de tu empresa: instalación propia, modelo local, permisos y auditoría.
 
 # English
 
@@ -537,6 +541,102 @@ Because it retrieves the chunk that looks most like the question, not the most r
 
 Less than correcting wrong answers. Start with a small base for one process, one owner and a periodic review of what goes in and out. The citations on every answer show where curation is needed.
 
+## How to chat with your documents using AI, with every answer cited
+
+URL: https://www.doctiling.app/en/guides/chat-with-your-documents
+
+Chatting with your documents means asking an AI about your own files — contracts, reports, manuals, spreadsheets — and getting answers drawn from them, not from the model's memory. What separates a useful answer from a dangerous one is the citation: every claim should lead to the exact paragraph or row it came from, so you can check it in one click.
+
+### What happens when you chat with a document
+
+The system turns each file into text and tables, splits it into blocks and indexes them by meaning. For each question it retrieves the most relevant blocks and hands them to the model, which writes the answer from that material only.
+
+If the answer is not in your documents, a good system says so instead of filling the gap with guesses.
+
+### Which files work
+
+PDF, Word, Excel, PowerPoint, CSV, HTML, Markdown, and also images or scanned PDFs, which go through OCR.
+
+Tables in a PDF matter: flattened into text, the AI mixes up columns and gets figures wrong. They should be rebuilt as queryable tables, where the AI can filter and add up rows.
+
+### Why the citation changes everything
+
+Without a citation, a convincing answer and an invented one look the same. With a citation to the exact block, checking takes seconds and a mistake shows at once: if the cited paragraph does not say what the answer claims, you discard it.
+
+For legal, finance or healthcare teams, that is the difference between working with AI and not being able to use it.
+
+### A single file or a knowledge base
+
+Dropping a PDF into a chat works for a quick question.
+
+For daily work a knowledge base is better: documents stay indexed, the team asks about the same material, access is shared by role and answers span several files at once — for example, comparing the clauses of three contracts in one table.
+
+### How to start in ten minutes
+
+Pick one concrete process (a case file, a committee, a manual), upload ten to twenty current documents and ask the questions your team really asks.
+
+Check the citations of the first answers: if they point to the right document, you have a source you can trust. You can do it in Doctiling for free, no credit card.
+
+**Does the AI make up answers when I chat with my documents?**
+
+It can if the system does not force citations. With answers cited to the exact block and an instruction to say «it is not in the sources», the risk drops and what remains shows up when you check the citation.
+
+**Can I chat with scanned PDFs?**
+
+Yes, if the system runs OCR. In Doctiling images and scanned PDFs go through OCR in the background and become searchable and citable like any other document.
+
+**Are my documents used to train the AI?**
+
+Not in Doctiling: content is used to answer your questions and stays isolated per user or on your company's server. If the data cannot leave your organization, it can run on your own infrastructure with a local model.
+
+## Private AI for your company's documents: on your infrastructure, with your model
+
+URL: https://www.doctiling.app/en/guides/private-ai-knowledge-base
+
+Private AI for documents is an assistant that answers about your company's files without sending them to an outside service: the software runs on your servers, the index lives in your database and the AI model is local or uses your own keys. It is the choice when information is confidential, regulated or simply cannot leave your boundary.
+
+### When you need private AI
+
+When a contract, an internal policy or the law keeps documents inside the organization: legal case files, medical records, non-public financial information, intellectual property.
+
+Also when the company wants to choose its model and its spend instead of depending on a vendor.
+
+### What has to stay inside your boundary
+
+The model is not enough. AI over documents has four parts: the studio (editor and agent), the database with the content, the search index and the model that writes.
+
+If any one of them runs outside, your documents leave with it. Truly private AI keeps all four inside.
+
+### Local model or your own keys
+
+With a local model (served with tools such as LM Studio or Ollama) nothing leaves your machines. With your own provider keys, content travels one question at a time, under your contract with that provider.
+
+Many companies combine both: restricted content never reaches an outside AI, and the rest uses whichever model answers best.
+
+### Permissions, classification and audit
+
+Private is not only about where it runs. Each base needs roles (who reads, who edits), each document a classification (restricted content is not published, exported or sent through integrations) and every query must be logged where it cannot be changed.
+
+That is how you show who saw what, and when.
+
+### How to try it
+
+Doctiling installs on macOS, Windows or Linux with one command and runs against your own database, pointed at a local model or your keys.
+
+You can first try the hosted studio for free to validate the use case, then move it to your infrastructure under a usage license once the pilot works.
+
+**Does a local AI answer as well as a cloud one?**
+
+It depends on the model and the task. For answering over well-curated documents with citations, mid-size local models do well; for more complex analysis a larger model helps. The practical step is to measure with your own questions.
+
+**What do I need to install it on my servers?**
+
+A machine or server with macOS, Windows or Linux, the installer and a valid usage license. The model can run on the same machine or another one on your network.
+
+**Can I start in the cloud and move later?**
+
+Yes. It is the same product either way: validate the use case on the hosted studio, then move it to your infrastructure.
+
 # Español
 
 ## Base de conocimiento con IA para equipos | Doctiling
@@ -999,3 +1099,99 @@ Porque recupera el fragmento que más se parece a la pregunta, no el más recien
 **¿Curar una base toma mucho tiempo?**
 
 Menos que corregir respuestas equivocadas. Empieza con una base pequeña para un proceso, una persona dueña y una revisión periódica de lo que entra y sale. Las citas de cada respuesta muestran dónde hace falta curar.
+
+## Cómo chatear con tus documentos con IA, con cada respuesta citada
+
+URL: https://www.doctiling.app/es/guides/chat-with-your-documents
+
+Chatear con tus documentos es preguntarle a una IA sobre tus propios archivos — contratos, informes, manuales, hojas de cálculo — y recibir respuestas sacadas de ellos, no de la memoria del modelo. Lo que separa una respuesta útil de una peligrosa es la cita: cada afirmación debe llevar al párrafo o la fila exacta de donde salió, para que la puedas comprobar en un clic.
+
+### Qué pasa por dentro cuando chateas con un documento
+
+El sistema convierte cada archivo en texto y tablas, lo divide en bloques y los indexa por significado. Ante cada pregunta busca los bloques más relevantes y se los da al modelo, que redacta la respuesta solo con ese material.
+
+Si la respuesta no está en tus documentos, un buen sistema lo dice en vez de completar con suposiciones.
+
+### Qué archivos sirven
+
+PDF, Word, Excel, PowerPoint, CSV, HTML, Markdown y también imágenes o PDF escaneados, que pasan por OCR.
+
+Las tablas de un PDF importan: si se aplanan a texto, la IA mezcla columnas y se equivoca en las cifras. Por eso conviene que se reconstruyan como tablas consultables, donde la IA puede filtrar y sumar filas.
+
+### Por qué la cita lo cambia todo
+
+Sin cita, una respuesta convincente y una inventada se ven igual. Con cita al bloque exacto, revisar toma segundos y el error se nota de inmediato: si el párrafo citado no dice lo que afirma la respuesta, la descartas.
+
+En equipos legales, financieros o de salud, es la diferencia entre usar la IA para trabajar y no poder usarla.
+
+### Un archivo suelto o una base de conocimiento
+
+Subir un PDF a un chat sirve para una consulta rápida.
+
+Para el trabajo diario conviene una base de conocimiento: los documentos quedan indexados, el equipo pregunta sobre el mismo material, se comparte con roles y las respuestas cruzan varios archivos a la vez — por ejemplo, comparar las cláusulas de tres contratos en una tabla.
+
+### Cómo empezar en diez minutos
+
+Elige un proceso concreto (un expediente, un comité, un manual), sube de diez a veinte documentos vigentes y haz las preguntas que tu equipo hace de verdad.
+
+Revisa las citas de las primeras respuestas: si apuntan al documento correcto, ya tienes una fuente de consulta confiable. En Doctiling puedes hacerlo gratis, sin tarjeta.
+
+**¿La IA inventa respuestas cuando chateo con mis documentos?**
+
+Puede pasar si el sistema no obliga a citar. Con respuestas citadas al bloque exacto y la instrucción de decir «no está en las fuentes», el riesgo baja y lo que queda se detecta al revisar la cita.
+
+**¿Puedo chatear con PDF escaneados?**
+
+Sí, si el sistema aplica OCR. En Doctiling las imágenes y los PDF escaneados pasan por OCR en segundo plano y quedan consultables y citables como cualquier otro documento.
+
+**¿Mis documentos se usan para entrenar la IA?**
+
+En Doctiling no: el contenido se usa para responder tus preguntas y queda aislado por usuario o en el servidor de tu empresa. Si los datos no pueden salir de tu organización, se puede instalar en tu propia infraestructura con un modelo local.
+
+## IA privada para los documentos de tu empresa: en tu infraestructura y con tu modelo
+
+URL: https://www.doctiling.app/es/guides/private-ai-knowledge-base
+
+Una IA privada para documentos es un asistente que responde sobre los archivos de tu empresa sin enviarlos a un servicio externo: el software corre en tus servidores, el índice vive en tu base de datos y el modelo de IA es local o usa tus propias llaves. Es la opción cuando la información es confidencial, regulada o simplemente no puede salir de tu frontera.
+
+### Cuándo necesitas IA privada
+
+Cuando un contrato, una norma interna o la ley impiden que los documentos salgan de la organización: expedientes legales, historias clínicas, información financiera no pública, propiedad intelectual.
+
+También cuando la empresa quiere decidir qué modelo usa y cuánto gasta, en vez de depender de un proveedor.
+
+### Qué tiene que quedar dentro de tu frontera
+
+No basta con el modelo. Una IA sobre documentos tiene cuatro piezas: el estudio (editor y agente), la base de datos con el contenido, el índice de búsqueda y el modelo que redacta.
+
+Si una sola de ellas corre fuera, tus documentos salen con ella. La IA privada de verdad mantiene las cuatro dentro.
+
+### Modelo local o tus propias llaves
+
+Con un modelo local (servido con herramientas como LM Studio u Ollama) nada sale de tus equipos. Con tus propias llaves de un proveedor, el contenido viaja solo pregunta a pregunta, bajo tu contrato con ese proveedor.
+
+Muchas empresas combinan: lo restringido nunca llega a una IA externa y lo demás usa el modelo que mejor responde.
+
+### Permisos, clasificación y auditoría
+
+Privado no es solo dónde corre. Cada base debe tener roles (quién lee, quién edita), cada documento una clasificación (lo restringido no se publica, no se exporta ni sale por integraciones) y cada consulta debe quedar registrada sin poder modificarse.
+
+Así puedes demostrar quién vio qué y cuándo.
+
+### Cómo probarlo
+
+Doctiling se instala en macOS, Windows o Linux con un comando y corre contra tu propia base de datos, apuntando a un modelo local o a tus llaves.
+
+Puedes probar primero el estudio alojado gratis para validar el caso de uso, y llevarlo a tu infraestructura con una licencia de uso cuando el piloto funcione.
+
+**¿Una IA local responde tan bien como una en la nube?**
+
+Depende del modelo y de la tarea. Para responder sobre documentos bien curados, con citas, los modelos locales medianos rinden bien; para análisis más complejos conviene un modelo más grande. Lo práctico es medir con tus propias preguntas.
+
+**¿Qué necesito para instalarlo en mis servidores?**
+
+Un equipo o servidor con macOS, Windows o Linux, el instalador y una licencia de uso vigente. El modelo puede correr en el mismo equipo o en otro de tu red.
+
+**¿Puedo empezar en la nube y migrar después?**
+
+Sí. Es el mismo producto en los dos casos: puedes validar el caso de uso en el estudio alojado y luego llevarlo a tu infraestructura.

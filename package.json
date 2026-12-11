@@ -106,7 +106,9 @@
     "guides": [
       "ai-knowledge-base",
       "what-is-mcp",
-      "rag-vs-curated-knowledge-base"
+      "rag-vs-curated-knowledge-base",
+      "chat-with-your-documents",
+      "private-ai-knowledge-base"
     ]
   }
 }

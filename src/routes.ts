@@ -72,16 +72,16 @@ function priorityOf(path: LandingPagePath): number {
  * carries its own (`GUIDES[slug].updated`).
  */
 export const LANDING_PAGE_UPDATED: Record<LandingSlug | typeof LANDING_USE_CASES_SEGMENT | typeof LANDING_COMPARE_SEGMENT, string> = {
-  landing: '2026-12-02',
-  product: '2026-12-02',
-  enterprise: '2026-12-02',
-  faq: '2026-12-02',
+  landing: '2026-12-10',
+  product: '2026-12-10',
+  enterprise: '2026-12-10',
+  faq: '2026-12-10',
   documents: '2026-11-26',
   connect: '2026-10-27',
-  verticals: '2026-11-12',
-  pricing: '2026-12-02',
-  'use-cases': '2026-11-13',
-  compare: '2026-11-13',
+  verticals: '2026-12-10',
+  pricing: '2026-12-10',
+  'use-cases': '2026-12-10',
+  compare: '2026-12-10',
 };
 
 export function pageLastModified(path: LandingPagePath): Date {

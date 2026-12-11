@@ -257,14 +257,13 @@
       "eyebrow": "base de conocimiento con IA para equipos",
       "titleLine1": "Pregúntale a tus",
       "titleAccent": "Pregúntale a tus documentos.",
-      "freeBadge": "Gratis y sin tarjeta · te respondemos en menos de 24 h",
+      "freeBadge": "Gratis y sin tarjeta · entras al instante",
       "ctaPrimary": "Empieza gratis",
       "access": {
         "emailLabel": "Tu correo",
         "emailPlaceholder": "tu@correo.com",
         "submit": "Empieza gratis",
-        "submitHint": "Solo tu correo. Te respondemos en menos de 24 h con tu invitación.",
-        "success": "Listo — revisa tu correo. Te respondemos en menos de 24 h con tu invitación.",
+        "submitHint": "Solo tu correo: te llevamos al registro y entras con un enlace mágico, sin esperar invitación.",
         "details": "Cuéntanos más sobre tu caso"
       },
       "titleMark": "documentos.",
@@ -362,12 +361,12 @@
       "items": {
         "free": {
           "eyebrow": "gratis",
-          "name": "Gratis · Cupo patrocinado",
+          "name": "Gratis · Para empezar",
           "price": "$0",
-          "body": "Gratis y sin tarjeta. Deja tu correo y te respondemos en menos de 24 h con tu invitación al estudio compartido, con un saldo de IA patrocinado.",
+          "body": "Gratis y sin tarjeta. Te registras con tu correo y entras de inmediato al estudio compartido, con crédito de IA gratis para probarlo todo.",
           "bullets": {
-            "p1": "Te respondemos en menos de 24 h con tu invitación.",
-            "p2": "Presupuesto de IA patrocinado · 50 llamadas IA/día · 200/semana.",
+            "p1": "Registro inmediato con tu correo, sin esperar invitación.",
+            "p2": "Crédito de IA gratis al registrarte; si necesitas más, lo pides desde «Mejorar plan».",
             "p3": "Todos los topes Free se aplican del lado del servidor."
           },
           "cta": "Empieza gratis"
@@ -731,9 +730,9 @@
       }
     },
     "demo": {
-      "eyebrow": "empieza gratis",
-      "title": "Empieza gratis.",
-      "body": "Tu correo y para qué lo usarías: con eso basta. Te respondemos en menos de 24 h con tu invitación, sin tarjeta.",
+      "eyebrow": "demo guiada",
+      "title": "¿Prefieres una demo guiada?",
+      "body": "Para probar Doctiling no necesitas esperar: regístrate gratis con el botón «Empieza gratis» y entras al instante. Si prefieres una demo guiada para tu equipo, déjanos tu correo y para qué lo usarías: te escribimos en menos de 24 h.",
       "fields": {
         "name": "Nombre (opcional)",
         "namePlaceholder": "Tu nombre completo",
@@ -746,9 +745,9 @@
         "message": "¿Para qué lo usarías? (opcional)",
         "messagePlaceholder": "Ej.: revisar contratos y citar la cláusula exacta"
       },
-      "submit": "Empieza gratis",
+      "submit": "Pedir demo",
       "submitting": "Enviando…",
-      "success": "Gracias — revisa tu correo. Te respondemos en menos de 24 h con tu invitación.",
+      "success": "Gracias — te escribimos en menos de 24 h para agendar la demo.",
       "errors": {
         "missingFields": "Completa nombre, empresa, correo y mensaje.",
         "invalid_name": "Ingresa un nombre válido.",
@@ -762,7 +761,8 @@
         "captcha_failed": "No pudimos verificar que eres humano. Recarga la página e inténtalo de nuevo.",
         "consent_required": "Debes autorizar el tratamiento de tus datos para solicitar la demo."
       },
-      "consentMore": "Leer el aviso completo"
+      "consentMore": "Leer el aviso completo",
+      "signupCta": "O empieza gratis ahora"
     },
     "faq": {
       "eyebrow": "preguntas",
@@ -802,7 +802,7 @@
         },
         "pricing": {
           "q": "¿Cuánto cuesta Doctiling?",
-          "a": "Depende de si eres una persona o una empresa. Una persona paga su cuenta en el estudio compartido: $91.000 al mes en el plan Básico, $268.000 en Avanzado o $763.000 en Máximo, todo incluido. Una empresa paga desde $49.000 al mes por su estudio privado, más el plan de cada persona: Básico $77.900, Avanzado $254.900 o Máximo $749.900. Cada plan trae un saldo de IA en pesos ($68.100, $225.500 o $678.000 al mes, que rinde cerca de 150, 500 o 1.500 consultas); si se gasta, recargas desde $20.000 y ese mismo valor queda de saldo. Si la empresa conecta su propia IA, el plan baja a $9.800, $29.400 o $71.900. También hay acceso gratis por invitación y una licencia para correrlo en tu infraestructura. Son precios fijos en pesos colombianos, sin impuestos."
+          "a": "Depende de si eres una persona o una empresa. Una persona paga su cuenta en el estudio compartido: $91.000 al mes en el plan Básico, $268.000 en Avanzado o $763.000 en Máximo, todo incluido. Una empresa paga desde $49.000 al mes por su estudio privado, más el plan de cada persona: Básico $77.900, Avanzado $254.900 o Máximo $749.900. Cada plan trae un saldo de IA en pesos ($68.100, $225.500 o $678.000 al mes, que rinde cerca de 150, 500 o 1.500 consultas); si se gasta, recargas desde $20.000 y ese mismo valor queda de saldo. Si la empresa conecta su propia IA, el plan baja a $9.800, $29.400 o $71.900. También puedes empezar gratis, con registro inmediato y crédito de IA incluido, y hay una licencia para correrlo en tu infraestructura. Son precios fijos en pesos colombianos, sin impuestos."
         },
         "queries": {
           "q": "¿Qué es una consulta y qué pasa si se acaban?",
@@ -1203,7 +1203,7 @@
       "bullets": {
         "p1": "Fuentes, embeddings e índice dentro de la frontera que elijas.",
         "p2": "Cada afirmación cita el bloque exacto: todo se puede auditar.",
-        "p3": "Acceso por invitación y tokens MCP acotados y revocables.",
+        "p3": "Solo entra quien invitas a cada base, con su rol; tokens MCP acotados y revocables.",
         "p4": "Tope de gasto de IA por usuario, aplicado en el servidor."
       },
       "selfHostCta": "Ver la licencia self-host",
@@ -1221,7 +1221,7 @@
           "where": "nube gestionada · free",
           "badge": "aislamiento lógico por usuario",
           "alt": "Diagrama: en el plan hosteado, estudio, base de datos, índice y modelo corren en la nube gestionada de Doctiling, con tus datos aislados por usuario.",
-          "body": "Acceso gratis patrocinado, por invitación. Tus filas quedan aisladas por usuario y los topes se aplican en el servidor.",
+          "body": "Gratis para empezar, con registro inmediato. Tus filas quedan aisladas por usuario y los topes se aplican en el servidor.",
           "parts": {
             "studio": "Editor, agente con citas y vista espejo.",
             "database": "Compartida, con aislamiento por usuario.",
@@ -1818,7 +1818,7 @@
       "eyebrow": "soluciones por sector",
       "title": "Un estudio de IA que habla el idioma de tu profesión.",
       "lede": "Doctiling no es un chat genérico. Es un espacio donde tus propios documentos responden — con la cita exacta, no con conjeturas. Lo afinamos para el trabajo real de cada sector: contratos, historias clínicas, estados financieros, papers, data rooms. Esto es lo que cambia cuando tu campo deja de pegar PDFs en un chat y empieza a preguntarle a sus fuentes.",
-      "ctaPrimary": "Solicitar acceso gratis",
+      "ctaPrimary": "Empieza gratis",
       "ctaSecondary": "Ver todas las funciones"
     },
     "intro": {
@@ -1963,8 +1963,8 @@
     "cta": {
       "eyebrow": "tu sector, tu estudio",
       "title": "Empieza con un espacio hecho para tu especialidad.",
-      "lede": "Solicita tu acceso gratis y al entrar elige tu área: prepararemos bases de conocimiento, habilidades y documentos iniciales a tu medida. Sin tarjeta, por invitación.",
-      "primary": "Solicitar acceso gratis",
+      "lede": "Regístrate gratis y al entrar elige tu área: prepararemos bases de conocimiento, habilidades y documentos iniciales a tu medida. Sin tarjeta y sin esperar invitación.",
+      "primary": "Empieza gratis",
       "secondary": "Volver al inicio"
     }
   },
@@ -2146,14 +2146,14 @@
           },
           "q4": {
             "q": "¿Cómo obtengo acceso?",
-            "a": "El acceso gratuito es patrocinado y por invitación: lo solicitas con tu correo y, una vez aprobado, usas el estudio completo sin tarjeta."
+            "a": "El acceso gratuito es inmediato: te registras con tu correo y usas el estudio completo con crédito de IA gratis, sin tarjeta. Si necesitas más, lo pides desde «Mejorar plan»."
           }
         }
       },
       "research": {
         "seo": {
-          "title": "IA para revisión de literatura con citas reales — Doctiling",
-          "description": "Sintetiza entre tus propios papers, detecta contradicciones y redacta con citas verificables. Estudio bilingüe para escribir en español o inglés.",
+          "title": "IA para revisión de literatura que cita cada paper",
+          "description": "Sube tus papers y pregunta: la IA sintetiza, detecta contradicciones y cita página y párrafo. Gratis para empezar y sin tarjeta, en español o inglés.",
           "ogAlt": "Doctiling para investigación — revisiones de literatura con citas reales",
           "keywords": "IA revisión de literatura, IA para investigadores, IA con citas reales, IA para tesis, síntesis de papers IA, base de conocimiento académica"
         },
@@ -2184,14 +2184,14 @@
           },
           "q4": {
             "q": "¿Hay una opción gratuita?",
-            "a": "El acceso gratuito es patrocinado y por invitación, con una cuota diaria de IA y sin tarjeta."
+            "a": "Empiezas gratis, con registro inmediato, crédito de IA incluido y sin tarjeta."
           }
         }
       },
       "engineering-teams": {
         "seo": {
-          "title": "Base de conocimiento para equipos de ingeniería — Doctiling",
-          "description": "Specs, ADRs y runbooks en una base de conocimiento que tu equipo y sus agentes de código consultan por MCP, con respuestas citadas y token revocable.",
+          "title": "Base de conocimiento con IA para equipos de ingeniería (MCP)",
+          "description": "Specs, ADRs y runbooks que tu equipo y sus agentes de código consultan por MCP, con respuestas citadas y tokens revocables. Gratis para empezar.",
           "ogAlt": "Doctiling para equipos de ingeniería — conocimiento citado para personas y agentes de código",
           "keywords": "base de conocimiento ingeniería, base de conocimiento MCP, documentación para agentes de código, IA para equipos de ingeniería, documentación interna IA, base de conocimiento self-hosted"
         },
@@ -2258,8 +2258,8 @@
       "sources": "Subida de archivos y motores SQL de solo lectura. Sin sincronización nativa con Google Drive, Slack o Confluence.",
       "mcp": "Sí: cada base de conocimiento se puede exponer con un token acotado, revocable y de solo lectura.",
       "selfHost": "Sí: el mismo producto en tu infraestructura, con licencia de uso e instaladores públicos (el código es privado).",
-      "freePlan": "Sí: puesto patrocinado por invitación con IA incluida (50 llamadas de IA por día), sin tarjeta.",
-      "pricing": "Gratis por invitación y self-hosted con licencia de uso. Una persona, desde $91.000 COP al mes todo incluido; una empresa, desde $49.000 COP al mes por su estudio privado más el plan de cada persona, desde $77.900 COP con IA incluida o $9.800 COP con su propia IA."
+      "freePlan": "Sí: registro inmediato con crédito de IA gratis, sin tarjeta.",
+      "pricing": "Gratis para empezar, con registro inmediato, y self-hosted con licencia de uso. Una persona, desde $91.000 COP al mes todo incluido; una empresa, desde $49.000 COP al mes por su estudio privado más el plan de cada persona, desde $77.900 COP con IA incluida o $9.800 COP con su propia IA."
     },
     "items": {
       "notion-ai": {
@@ -2304,7 +2304,7 @@
           },
           "q3": {
             "q": "¿Puedo probar Doctiling gratis?",
-            "a": "Sí. El puesto alojado es patrocinado y por invitación, con IA incluida y sin tarjeta."
+            "a": "Sí. Te registras gratis en el estudio alojado, con crédito de IA incluido y sin tarjeta."
           }
         }
       },
@@ -2350,7 +2350,7 @@
           },
           "q3": {
             "q": "¿Hay una forma gratuita de probar Doctiling?",
-            "a": "Sí. El puesto alojado es patrocinado y por invitación, con IA incluida y sin tarjeta."
+            "a": "Sí. Te registras gratis en el estudio alojado, con crédito de IA incluido y sin tarjeta."
           }
         }
       },
@@ -2396,7 +2396,7 @@
           },
           "q3": {
             "q": "¿Hay una opción gratuita?",
-            "a": "Sí. El puesto alojado es patrocinado y por invitación, con IA incluida y sin tarjeta."
+            "a": "Sí. Te registras gratis en el estudio alojado, con crédito de IA incluido y sin tarjeta."
           }
         }
       }
@@ -2547,8 +2547,8 @@
           }
         },
         "seo": {
-          "title": "RAG vs base de conocimiento curada | Doctiling",
-          "description": "Qué es RAG, dónde falla sobre documentos sin curar y qué agrega una base de conocimiento curada a la calidad y la trazabilidad de las respuestas de IA.",
+          "title": "RAG vs base de conocimiento curada: cuándo usar cada una",
+          "description": "Qué es RAG, por qué falla con documentos sin curar y cuándo conviene una base de conocimiento curada. Criterios prácticos para decidir.",
           "ogAlt": "Guía: RAG frente a una base de conocimiento curada",
           "keywords": "RAG, qué es RAG, generación aumentada por recuperación, RAG vs base de conocimiento, base de conocimiento curada, IA con citas, RAG empresarial"
         }

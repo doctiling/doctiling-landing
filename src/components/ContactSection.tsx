@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Check } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { H2, MiniTitle } from '@doctiling/ui/atoms/typography';
 import { cn } from '@doctiling/ui/cn';
 import { useLandingHost } from '../host';
@@ -9,8 +9,8 @@ import { Reveal } from './Reveal';
 import { DemoRequestForm } from './DemoRequestForm';
 import { QuoteRequestForm } from './QuoteRequestForm';
 
-// One place to get in touch. A person (or a team trying it) asks for access; a
-// company asks for a quote — two tabs of one section instead of two forms one
+// One place to get in touch. Sign-up is open, so the demo tab offers it first and
+// keeps the form for a guided demo; a company asks for a quote — two tabs of one section instead of two forms one
 // after the other. `#demo` opens the access tab, `#cotizar` the quote tab; the
 // quote exists only where the host can take it (doctiling-billing US13).
 export const QUOTE_HASH = '#cotizar';
@@ -18,7 +18,7 @@ type Tab = 'demo' | 'quote';
 
 /** `initialTab`: the tab a page opens on (the enterprise page opens the quote). */
 export function ContactSection({ initialTab = 'demo' }: { initialTab?: Tab } = {}) {
-  const { t, submitQuoteRequest } = useLandingHost();
+  const { t, submitQuoteRequest, href, isAuthenticated } = useLandingHost();
   const canQuote = Boolean(submitQuoteRequest);
   const [tab, setTab] = useState<Tab>(canQuote ? initialTab : 'demo');
 
@@ -46,10 +46,20 @@ export function ContactSection({ initialTab = 'demo' }: { initialTab?: Tab } = {
             <H2 className="max-w-md text-balance text-4xl not-italic leading-tight sm:text-5xl">{t(`${copy}.title`)}</H2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">{t(`${copy}.body`)}</p>
             {tab === 'demo' && (
-              <p className="mt-6 flex items-start gap-2 text-sm font-medium text-foreground/80">
-                <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                {t('landing.hero.freeBadge')}
-              </p>
+              <>
+                <p className="mt-6 flex items-start gap-2 text-sm font-medium text-foreground/80">
+                  <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                  {t('landing.hero.freeBadge')}
+                </p>
+                <a
+                  href={href(isAuthenticated ? 'app' : 'signin')}
+                  data-analytics="contact_signup"
+                  className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-foreground underline underline-offset-4 hover:text-foreground/80"
+                >
+                  {t('landing.demo.signupCta')}
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              </>
             )}
           </Reveal>
           <Reveal delay={140} className="lg:col-span-7">

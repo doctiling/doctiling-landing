@@ -33,7 +33,7 @@ export const GUIDES: Record<GuideSlug, GuideEntry> = {
   'what-is-mcp': { published: '2026-11-20', updated: '2026-11-20', useCases: ['engineering-teams'] },
   'rag-vs-curated-knowledge-base': {
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2026-12-10',
     useCases: ['research', 'finance'],
   },
 };

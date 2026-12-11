@@ -1,23 +1,22 @@
 'use client';
 
-import { useState } from 'react';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@doctiling/ui/atoms/button';
 import { Input } from '@doctiling/ui/atoms/input';
 import { Label } from '@doctiling/ui/atoms/label';
 import { SimpleTooltip } from '@doctiling/ui/molecules/tooltip';
-import { useAsyncAction } from '@doctiling/ui/hooks/use-async-action';
-import { useRecaptchaV3 } from '@doctiling/ui/hooks/use-recaptcha-v3';
 import { useLandingHost } from '../host';
 import { LANDING_EVENTS } from '../analytics';
-import { CaptchaNotice } from './CaptchaNotice';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// One field is the whole ask: the invitation flow only needs an address to
-// write to. Name, company and use case are collected later, in the full form.
-// `form` and `page` travel with `generate_lead` so a lead can be attributed to
-// the page that produced it; `analytics` tags the submit as a named CTA.
+// Sign-up is open: one field takes the visitor straight to the host's sign-in
+// with the address filled in, where a magic link creates the account. A plain
+// GET form, so it works before hydration and leaves no lead to answer by hand.
+// `form` and `page` travel with `generate_lead` so a sign-up start can be
+// attributed to the page that produced it; `analytics` tags the submit as a
+// named CTA. `detailsHref` points at the guided-demo form for those who want one.
 export function HeroAccessForm({
   detailsHref,
   form = 'hero',
@@ -29,57 +28,37 @@ export function HeroAccessForm({
   page?: string;
   analytics?: string;
 }) {
-  const { t, notify, submitDemoRequest, recaptchaSiteKey, track } = useLandingHost();
+  const { t, notify, track, href, isAuthenticated } = useLandingHost();
   const [email, setEmail] = useState('');
-  const [sent, setSent] = useState(false);
-  const { execute: executeCaptcha } = useRecaptchaV3(recaptchaSiteKey);
 
-  const { run: submit, pending } = useAsyncAction(async () => {
-    const value = email.trim();
-    if (!EMAIL_RE.test(value)) {
-      notify({ title: t('landing.demo.errors.invalid_email'), variant: 'destructive' });
-      return;
-    }
-    try {
-      const captchaToken = (await executeCaptcha('demo_request')) ?? undefined;
-      const res = await submitDemoRequest({ email: value, captchaToken });
-      if (res.ok) {
-        track(LANDING_EVENTS.lead, { form, page });
-        setSent(true);
-        return;
-      }
-      notify({ title: t(`landing.demo.errors.${res.error ?? 'unknown'}`), variant: 'destructive' });
-    } catch (err) {
-      console.error('[hero-access] submit failed', err);
-      notify({ title: t('landing.demo.errors.unknown'), variant: 'destructive' });
-    }
-  });
-
-  if (sent) {
+  if (isAuthenticated) {
     return (
-      <div className="landing-card flex flex-col items-start gap-2 px-5 py-4">
-        <p className="flex items-center gap-2 text-sm text-foreground">
-          <Check className="size-4 shrink-0 text-emerald-500" />
-          {t('landing.hero.access.success')}
-        </p>
-        <a
-          href={detailsHref}
-          className="text-xs uppercase tracking-widest text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-        >
-          {t('landing.hero.access.details')}
+      <Button asChild variant="pill" size="pill">
+        <a href={href('app')} data-analytics={analytics}>
+          {t('landing.nav.openApp')}
+          <ArrowUpRight className="size-4" />
         </a>
-      </div>
+      </Button>
     );
   }
 
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    if (!EMAIL_RE.test(email.trim())) {
+      e.preventDefault();
+      notify({ title: t('landing.demo.errors.invalid_email'), variant: 'destructive' });
+      return;
+    }
+    track(LANDING_EVENTS.lead, { form, page, method: 'signup' });
+  };
+
   return (
-    <>
+    <div className="flex w-full max-w-xl flex-col gap-2">
       <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          submit();
-        }}
-        className="flex w-full max-w-xl flex-col gap-2 sm:flex-row sm:items-end"
+        method="get"
+        action={href('signin')}
+        onSubmit={onSubmit}
+        noValidate
+        className="flex w-full flex-col gap-2 sm:flex-row sm:items-end"
       >
         <div className="flex-1 space-y-1">
           <Label
@@ -90,6 +69,7 @@ export function HeroAccessForm({
           </Label>
           <Input
             id="hero-email"
+            name="email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -99,13 +79,18 @@ export function HeroAccessForm({
           />
         </div>
         <SimpleTooltip label={t('landing.hero.access.submitHint')}>
-          <Button type="submit" variant="pill" size="pill" disabled={pending} data-analytics={analytics}>
-            {pending ? t('landing.demo.submitting') : t('landing.hero.access.submit')}
+          <Button type="submit" variant="pill" size="pill" data-analytics={analytics}>
+            {t('landing.hero.access.submit')}
             <ArrowUpRight className="size-4" />
           </Button>
         </SimpleTooltip>
       </form>
-      <CaptchaNotice className="mt-2 max-w-xl" />
-    </>
+      <a
+        href={detailsHref}
+        className="text-xs uppercase tracking-widest text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+      >
+        {t('landing.hero.access.details')}
+      </a>
+    </div>
   );
 }

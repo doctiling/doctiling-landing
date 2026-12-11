@@ -257,14 +257,13 @@
       "eyebrow": "AI knowledge base for teams",
       "titleLine1": "Ask your",
       "titleAccent": "Ask your documents.",
-      "freeBadge": "Free, no credit card · we reply within 24 h",
+      "freeBadge": "Free, no credit card · you're in right away",
       "ctaPrimary": "Start free",
       "access": {
         "emailLabel": "Your email",
         "emailPlaceholder": "you@email.com",
         "submit": "Start free",
-        "submitHint": "Just your email. We reply within 24 h with your invitation.",
-        "success": "Done — check your inbox. We reply within 24 h with your invitation.",
+        "submitHint": "Just your email: we take you to sign-up and you get in with a magic link, no invitation needed.",
         "details": "Tell us more about your case"
       },
       "titleMark": "documents.",
@@ -364,9 +363,9 @@
           "eyebrow": "free",
           "name": "Free · Sponsored seat",
           "price": "$0",
-          "body": "Free, no credit card. Leave your email and we reply within 24 h with your invitation to the shared studio, with a sponsored AI balance.",
+          "body": "Free, no credit card. Sign up with your email and you're in the shared studio right away, with free AI credit to try everything.",
           "bullets": {
-            "p1": "We reply within 24 h with your invitation.",
+            "p1": "Instant sign-up with your email, no invitation needed.",
             "p2": "Sponsored AI budget · 50 AI calls/day · 200/week.",
             "p3": "All Free-tier limits enforced server-side."
           },
@@ -731,9 +730,9 @@
       }
     },
     "demo": {
-      "eyebrow": "start free",
-      "title": "Start free.",
-      "body": "Your email and what you would use it for: that is all. We reply within 24 h with your invitation, no credit card.",
+      "eyebrow": "guided demo",
+      "title": "Prefer a guided demo?",
+      "body": "You don't have to wait to try Doctiling: sign up free with the «Start free» button and you're in right away. If you'd rather have a guided demo for your team, leave your email and what you'd use it for: we write back within 24 h.",
       "fields": {
         "name": "Name (optional)",
         "namePlaceholder": "Your full name",
@@ -746,9 +745,9 @@
         "message": "What would you use it for? (optional)",
         "messagePlaceholder": "E.g. review contracts and cite the exact clause"
       },
-      "submit": "Start free",
+      "submit": "Request a demo",
       "submitting": "Sending…",
-      "success": "Thanks — check your inbox. We reply within 24 h with your invitation.",
+      "success": "Thanks — we'll write within 24 h to schedule the demo.",
       "errors": {
         "missingFields": "Please fill in name, company, email and message.",
         "invalid_name": "Please enter a valid name.",
@@ -762,7 +761,8 @@
         "captcha_failed": "We couldn't verify you're human. Please reload the page and try again.",
         "consent_required": "You must authorize the processing of your data to request a demo."
       },
-      "consentMore": "Read the full notice"
+      "consentMore": "Read the full notice",
+      "signupCta": "Or start free now"
     },
     "faq": {
       "eyebrow": "questions",
@@ -802,7 +802,7 @@
         },
         "pricing": {
           "q": "How much does Doctiling cost?",
-          "a": "It depends on whether you are a person or a company. A person pays for their account in the shared studio: about USD 28 a month on Basic, USD 82 on Advanced or USD 233 on Max, all included (COP 91,000, COP 268,000 or COP 763,000). A company pays from about USD 15 a month (COP 49,000) for its private studio, plus each person’s plan: Basic about USD 24, Advanced USD 78 or Max USD 229 (COP 77,900, COP 254,900 or COP 749,900). Each plan comes with an AI balance in pesos (about USD 21, USD 69 or USD 207 a month, enough for about 150, 500 or 1,500 queries); if it runs out, you top up from about USD 6 (COP 20,000) and get that same amount as balance. If the company connects its own AI, the plan drops to about USD 3, USD 9 or USD 22 (COP 9,800, COP 29,400 or COP 71,900). There is also free access by invitation and a license to run it on your infrastructure. You are charged in Colombian pesos, at fixed prices, before taxes; USD figures are a reference."
+          "a": "It depends on whether you are a person or a company. A person pays for their account in the shared studio: about USD 28 a month on Basic, USD 82 on Advanced or USD 233 on Max, all included (COP 91,000, COP 268,000 or COP 763,000). A company pays from about USD 15 a month (COP 49,000) for its private studio, plus each person’s plan: Basic about USD 24, Advanced USD 78 or Max USD 229 (COP 77,900, COP 254,900 or COP 749,900). Each plan comes with an AI balance in pesos (about USD 21, USD 69 or USD 207 a month, enough for about 150, 500 or 1,500 queries); if it runs out, you top up from about USD 6 (COP 20,000) and get that same amount as balance. If the company connects its own AI, the plan drops to about USD 3, USD 9 or USD 22 (COP 9,800, COP 29,400 or COP 71,900). You can also start free, with instant sign-up and AI credit included, and there is a license to run it on your infrastructure. You are charged in Colombian pesos, at fixed prices, before taxes; USD figures are a reference."
         },
         "queries": {
           "q": "What is a query, and what happens when they run out?",
@@ -1221,7 +1221,7 @@
           "where": "managed cloud · free",
           "badge": "logical isolation per user",
           "alt": "Diagram: on the hosted plan, studio, database, index and model run in Doctiling's managed cloud, with your data isolated per user.",
-          "body": "Sponsored free access, by invitation. Your rows are isolated per user and caps are enforced on the server.",
+          "body": "Free to start, with instant sign-up. Your rows are isolated per user and caps are enforced on the server.",
           "parts": {
             "studio": "Editor, cited agent and mirror view.",
             "database": "Shared, isolated per user.",
@@ -1963,7 +1963,7 @@
     "cta": {
       "eyebrow": "your field, your studio",
       "title": "Start with a space built for your specialty.",
-      "lede": "Request your free access and, once in, pick your field: we'll set up knowledge bases, skills and starter documents tailored to you. No credit card, invitation-only.",
+      "lede": "Sign up free and, once in, pick your field: we'll set up knowledge bases, skills and starter documents tailored to you. No credit card, no waiting for an invitation.",
       "primary": "Request free access",
       "secondary": "Back to home"
     }
@@ -2146,14 +2146,14 @@
           },
           "q4": {
             "q": "How do I get access?",
-            "a": "Free access is sponsored and invitation-only: request it with your email and, once approved, you use the full studio with no credit card."
+            "a": "Free access is instant: sign up with your email and use the full studio with free AI credit, no credit card. If you need more, request it from «Upgrade plan»."
           }
         }
       },
       "research": {
         "seo": {
-          "title": "AI for literature reviews with real citations — Doctiling",
-          "description": "Synthesize across your own papers, surface contradictions and draft with citations you can verify. Bilingual studio for English and Spanish.",
+          "title": "AI for literature reviews that cites every paper — Doctiling",
+          "description": "Upload your papers and ask: the AI synthesizes, surfaces contradictions and cites page and paragraph. Free to start, no credit card, English or Spanish.",
           "ogAlt": "Doctiling for research — literature reviews with real citations",
           "keywords": "AI literature review, AI for researchers, AI with real citations, thesis AI, paper synthesis AI, academic knowledge base"
         },
@@ -2184,14 +2184,14 @@
           },
           "q4": {
             "q": "Is there a free option?",
-            "a": "Free access is sponsored and invitation-only, with a daily AI quota and no credit card."
+            "a": "You start free, with instant sign-up, AI credit included and no credit card."
           }
         }
       },
       "engineering-teams": {
         "seo": {
-          "title": "Knowledge base for engineering teams over MCP — Doctiling",
-          "description": "Specs, ADRs and runbooks in one knowledge base your team and its coding agents query over MCP, with cited answers and a revocable token.",
+          "title": "AI knowledge base for engineering teams (MCP) — Doctiling",
+          "description": "Specs, ADRs and runbooks your team and its coding agents query over MCP, with cited answers and revocable tokens. Free to start, no credit card.",
           "ogAlt": "Doctiling for engineering teams — cited knowledge for people and coding agents",
           "keywords": "engineering knowledge base, MCP knowledge base, documentation for coding agents, AI for engineering teams, internal docs AI, self-hosted knowledge base"
         },
@@ -2258,8 +2258,8 @@
       "sources": "File uploads and read-only SQL engines. No native sync with Google Drive, Slack or Confluence.",
       "mcp": "Yes: each knowledge base can be exposed with a scoped, revocable, read-only token.",
       "selfHost": "Yes: the same product on your infrastructure, under a usage license with public installers (the code is private).",
-      "freePlan": "Yes: sponsored seat by invitation with AI included (50 AI calls per day), no credit card.",
-      "pricing": "Free by invitation and self-hosted under a usage license. One person, from about USD 28 a month all included (COP 91,000); a company, from about USD 15 a month (COP 49,000) for its private studio plus each person’s plan, from about USD 24 (COP 77,900) with AI included or USD 3 (COP 9,800) with its own AI. Charged in Colombian pesos."
+      "freePlan": "Yes: instant sign-up with free AI credit, no credit card.",
+      "pricing": "Free to start with instant sign-up, and self-hosted under a usage license. One person, from about USD 28 a month all included (COP 91,000); a company, from about USD 15 a month (COP 49,000) for its private studio plus each person’s plan, from about USD 24 (COP 77,900) with AI included or USD 3 (COP 9,800) with its own AI. Charged in Colombian pesos."
     },
     "items": {
       "notion-ai": {
@@ -2304,7 +2304,7 @@
           },
           "q3": {
             "q": "Can I try Doctiling for free?",
-            "a": "Yes. The hosted seat is sponsored and invitation-only, with AI included and no credit card."
+            "a": "Yes. Sign up free on the hosted studio, with AI credit included and no credit card."
           }
         }
       },
@@ -2350,7 +2350,7 @@
           },
           "q3": {
             "q": "Is there a free way to try Doctiling?",
-            "a": "Yes. The hosted seat is sponsored and invitation-only, with AI included and no credit card."
+            "a": "Yes. Sign up free on the hosted studio, with AI credit included and no credit card."
           }
         }
       },
@@ -2396,7 +2396,7 @@
           },
           "q3": {
             "q": "Is there a free option?",
-            "a": "Yes. The hosted seat is sponsored and invitation-only, with AI included and no credit card."
+            "a": "Yes. Sign up free on the hosted studio, with AI credit included and no credit card."
           }
         }
       }
@@ -2547,8 +2547,8 @@
           }
         },
         "seo": {
-          "title": "RAG vs a curated knowledge base | Doctiling",
-          "description": "What RAG is, where it fails over uncurated documents and what a curated knowledge base adds to the quality and traceability of AI answers.",
+          "title": "RAG vs curated knowledge base: when to use each",
+          "description": "What RAG is, why it fails on uncurated documents and when a curated knowledge base is the better choice. Practical criteria to decide.",
           "ogAlt": "Guide: RAG compared with a curated knowledge base",
           "keywords": "RAG, what is RAG, retrieval augmented generation, RAG vs knowledge base, curated knowledge base, AI with citations, enterprise RAG"
         }

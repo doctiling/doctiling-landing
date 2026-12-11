@@ -2460,7 +2460,7 @@
         }
       },
       "what-is-mcp": {
-        "h1": "What MCP is and how to connect your knowledge base",
+        "h1": "What MCP is and how to turn your documents into an MCP server",
         "card": "The protocol that lets AI tools query your sources, and how to connect them with a safe token.",
         "lede": "MCP (Model Context Protocol) is an open standard that lets an AI tool — a desktop assistant, a coding agent, a chat — connect to an external data source and query it while it works. Connecting your knowledge base over MCP makes those tools answer from your documents, not from what they remember.",
         "sections": {
@@ -2473,8 +2473,8 @@
             "body": "There are two pieces. The MCP server exposes tools — for example \"search this base\" or \"read this document\" — and describes what each one does. The MCP client is the AI tool: it reads those descriptions and decides when to call them to answer what it is asked.\n\nThe client does not get a copy of your data. It asks for what it needs for each question and the server decides what to return, based on the permissions of the token it connected with."
           },
           "s3": {
-            "h": "What changes when the source is a curated base",
-            "body": "Connecting a folder of files over MCP gives the tool access to everything, drafts and old versions included. Connecting a curated knowledge base gives it access only to what your team has validated.\n\nIn Doctiling, a base's MCP endpoint returns passages with their citation: the source document and section. The tool asking can show that citation, and whoever reads the answer can check it."
+            "h": "An MCP server for your documents, not for a folder",
+            "body": "A docs MCP server is an MCP server whose tools search and read documents: manuals, contracts, specs, policies. The simplest version points at a folder of files, and the tool gets everything in it, drafts and outdated versions included, with no way of telling which one is current.\n\nA knowledge base exposed as an MCP server only gives access to what your team has validated. In Doctiling, every passage it returns carries its citation, the source document and section, so the tool asking can show it and whoever reads the answer can check it."
           },
           "s4": {
             "h": "Security: scoped, revocable tokens",
@@ -2487,8 +2487,8 @@
         },
         "faq": {
           "q1": {
-            "q": "Does MCP belong to a particular AI vendor?",
-            "a": "No. It is an open standard implemented by several desktop AI tools, coding agents and platforms. A base exposed over MCP serves any compatible client."
+            "q": "What is an MCP server for documents?",
+            "a": "It is an MCP server whose tools let an AI tool search and read a set of documents. Connected to a curated knowledge base, it returns cited passages instead of whole files. MCP is an open standard, so the same server serves any compatible client."
           },
           "q2": {
             "q": "Can the connected tool modify my base?",
@@ -2500,10 +2500,10 @@
           }
         },
         "seo": {
-          "title": "What is MCP (Model Context Protocol)? | Doctiling",
-          "description": "What MCP is, how it works and how to connect a knowledge base so your AI tools answer from your documents with citations, through scoped, revocable tokens.",
+          "title": "What is MCP? Turn your documents into an MCP server",
+          "description": "What MCP (Model Context Protocol) is, how an MCP server works and how to expose your documents so AI tools answer with citations, through revocable tokens.",
           "ogAlt": "Guide: what MCP is and how to connect a knowledge base",
-          "keywords": "what is MCP, Model Context Protocol, MCP server, connect knowledge base, MCP knowledge base, AI integrations"
+          "keywords": "what is MCP, Model Context Protocol, MCP server, docs MCP server, MCP server for documents, knowledge base MCP server, MCP vs API"
         }
       },
       "rag-vs-curated-knowledge-base": {

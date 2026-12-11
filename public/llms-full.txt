@@ -39,7 +39,7 @@ Every page exists in English (/en/) and Spanish (/es/).
 ## Guides (English)
 
 - [How to build an AI knowledge base | Doctiling](https://www.doctiling.app/en/guides/ai-knowledge-base): A guide to building an AI knowledge base for your team: which sources go in, how to structure them, who curates them and how to query them with citations.
-- [What is MCP (Model Context Protocol)? | Doctiling](https://www.doctiling.app/en/guides/what-is-mcp): What MCP is, how it works and how to connect a knowledge base so your AI tools answer from your documents with citations, through scoped, revocable tokens.
+- [What is MCP? Turn your documents into an MCP server](https://www.doctiling.app/en/guides/what-is-mcp): What MCP (Model Context Protocol) is, how an MCP server works and how to expose your documents so AI tools answer with citations, through revocable tokens.
 - [RAG vs curated knowledge base: when to use each](https://www.doctiling.app/en/guides/rag-vs-curated-knowledge-base): What RAG is, why it fails on uncurated documents and when a curated knowledge base is the better choice. Practical criteria to decide.
 - [Chat with your documents using AI, with verifiable citations](https://www.doctiling.app/en/guides/chat-with-your-documents): How to ask an AI about your PDF, Word and Excel files and get answers cited to the exact paragraph. Which files work and how to start free.
 - [Private AI for documents: self-hosted, with a local model](https://www.doctiling.app/en/guides/private-ai-knowledge-base): How to use AI on confidential documents without them leaving your company: your own install, a local model, permissions and audit.
@@ -73,7 +73,7 @@ Every page exists in English (/en/) and Spanish (/es/).
 ## Guías (Español)
 
 - [Cómo armar una base de conocimiento con IA | Doctiling](https://www.doctiling.app/es/guides/ai-knowledge-base): Guía para armar una base de conocimiento con IA para tu equipo: qué fuentes entran, cómo se estructuran, quién las cura y cómo se consultan con citas.
-- [Qué es MCP (Model Context Protocol) | Doctiling](https://www.doctiling.app/es/guides/what-is-mcp): Qué es MCP, cómo funciona y cómo conectar tu base de conocimiento para que tus herramientas de IA respondan con tus documentos, con citas y tokens seguros.
+- [Qué es MCP: convierte tus documentos en un servidor MCP](https://www.doctiling.app/es/guides/what-is-mcp): Qué es MCP (Model Context Protocol), cómo funciona un servidor MCP y cómo exponer tus documentos para que la IA responda con citas, con tokens revocables.
 - [RAG vs base de conocimiento curada: cuándo usar cada una](https://www.doctiling.app/es/guides/rag-vs-curated-knowledge-base): Qué es RAG, por qué falla con documentos sin curar y cuándo conviene una base de conocimiento curada. Criterios prácticos para decidir.
 - [Chatear con tus documentos con IA y citas verificables](https://www.doctiling.app/es/guides/chat-with-your-documents): Cómo preguntarle a una IA sobre tus PDF, Word y Excel y recibir respuestas citadas al párrafo exacto. Qué archivos sirven y cómo empezar gratis.
 - [IA privada para documentos: autoalojada y con modelo local](https://www.doctiling.app/es/guides/private-ai-knowledge-base): Cómo usar IA sobre documentos confidenciales sin que salgan de tu empresa: instalación propia, modelo local, permisos y auditoría.
@@ -445,7 +445,7 @@ Few. A useful base can start with the ten or twenty documents an expert would us
 
 No. In Doctiling chunking, indexing and citation are already built: you upload the sources, organise them and curate them from the studio. What you do need is someone who knows the subject and decides what goes in and what comes out.
 
-## What MCP is and how to connect your knowledge base
+## What MCP is and how to turn your documents into an MCP server
 
 URL: https://www.doctiling.app/en/guides/what-is-mcp
 
@@ -463,11 +463,11 @@ There are two pieces. The MCP server exposes tools — for example "search this 
 
 The client does not get a copy of your data. It asks for what it needs for each question and the server decides what to return, based on the permissions of the token it connected with.
 
-### What changes when the source is a curated base
+### An MCP server for your documents, not for a folder
 
-Connecting a folder of files over MCP gives the tool access to everything, drafts and old versions included. Connecting a curated knowledge base gives it access only to what your team has validated.
+A docs MCP server is an MCP server whose tools search and read documents: manuals, contracts, specs, policies. The simplest version points at a folder of files, and the tool gets everything in it, drafts and outdated versions included, with no way of telling which one is current.
 
-In Doctiling, a base's MCP endpoint returns passages with their citation: the source document and section. The tool asking can show that citation, and whoever reads the answer can check it.
+A knowledge base exposed as an MCP server only gives access to what your team has validated. In Doctiling, every passage it returns carries its citation, the source document and section, so the tool asking can show it and whoever reads the answer can check it.
 
 ### Security: scoped, revocable tokens
 
@@ -481,9 +481,9 @@ First, build and curate the base you want to expose: only what should be a sourc
 
 From then on, when you ask something the base answers, the tool will query it and bring back the answer with its citation. Review from time to time which tokens are still active.
 
-**Does MCP belong to a particular AI vendor?**
+**What is an MCP server for documents?**
 
-No. It is an open standard implemented by several desktop AI tools, coding agents and platforms. A base exposed over MCP serves any compatible client.
+It is an MCP server whose tools let an AI tool search and read a set of documents. Connected to a curated knowledge base, it returns cited passages instead of whole files. MCP is an open standard, so the same server serves any compatible client.
 
 **Can the connected tool modify my base?**
 
@@ -1004,7 +1004,7 @@ Pocos. Una base útil puede empezar con los diez o veinte documentos que una per
 
 No. En Doctiling el troceado, el índice y la citación ya están construidos: subes las fuentes, las organizas y las curas desde el estudio. Lo que sí necesitas es una persona que conozca el tema y decida qué entra y qué sale.
 
-## Qué es MCP y cómo conectar tu base de conocimiento
+## Qué es MCP y cómo convertir tus documentos en un servidor MCP
 
 URL: https://www.doctiling.app/es/guides/what-is-mcp
 
@@ -1022,11 +1022,11 @@ Hay dos piezas. El servidor MCP expone herramientas — por ejemplo, "buscar en 
 
 El cliente no recibe una copia de tus datos. Pide lo que necesita para cada pregunta y el servidor decide qué devolver según los permisos del token con el que se conectó.
 
-### Qué cambia cuando la fuente es una base curada
+### Un servidor MCP para tus documentos, no para una carpeta
 
-Conectar una carpeta de archivos por MCP le da a la herramienta acceso a todo, incluidos borradores y versiones viejas. Conectar una base de conocimiento curada le da acceso solo a lo que tu equipo validó.
+Un servidor MCP de documentos es un servidor MCP cuyas herramientas buscan y leen documentos: manuales, contratos, especificaciones, políticas. La versión más simple apunta a una carpeta de archivos, y la herramienta recibe todo lo que hay en ella, borradores y versiones viejas incluidos, sin forma de saber cuál está vigente.
 
-En Doctiling, el endpoint MCP de una base devuelve pasajes con su cita: documento y sección de origen. La herramienta que pregunta puede mostrar esa cita, y quien lee la respuesta puede verificarla.
+Una base de conocimiento expuesta como servidor MCP solo da acceso a lo que tu equipo validó. En Doctiling, cada pasaje que devuelve trae su cita, el documento y la sección de origen, así que la herramienta que pregunta puede mostrarla y quien lee la respuesta puede comprobarla.
 
 ### Seguridad: tokens acotados y revocables
 
@@ -1040,9 +1040,9 @@ Primero, arma y cura la base que quieres exponer: solo lo que debe ser fuente de
 
 Desde ahí, cuando preguntes algo que la base responde, la herramienta la consultará y traerá la respuesta con su cita. Revisa cada cierto tiempo qué tokens siguen activos.
 
-**¿MCP es de un proveedor de IA en particular?**
+**¿Qué es un servidor MCP de documentos?**
 
-No. Es un estándar abierto y lo implementan varias herramientas de IA de escritorio, agentes de código y plataformas. Una base expuesta por MCP sirve a cualquier cliente compatible.
+Es un servidor MCP cuyas herramientas permiten a una herramienta de IA buscar y leer un conjunto de documentos. Conectado a una base de conocimiento curada, devuelve pasajes citados en lugar de archivos completos. MCP es un estándar abierto, así que el mismo servidor sirve a cualquier cliente compatible.
 
 **¿La herramienta conectada puede modificar mi base?**
 

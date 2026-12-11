@@ -39,7 +39,7 @@ Every page exists in English (/en/) and Spanish (/es/).
 ## Guides (English)
 
 - [How to build an AI knowledge base | Doctiling](https://www.doctiling.app/en/guides/ai-knowledge-base): A guide to building an AI knowledge base for your team: which sources go in, how to structure them, who curates them and how to query them with citations.
-- [What is MCP (Model Context Protocol)? | Doctiling](https://www.doctiling.app/en/guides/what-is-mcp): What MCP is, how it works and how to connect a knowledge base so your AI tools answer from your documents with citations, through scoped, revocable tokens.
+- [What is MCP? Turn your documents into an MCP server](https://www.doctiling.app/en/guides/what-is-mcp): What MCP (Model Context Protocol) is, how an MCP server works and how to expose your documents so AI tools answer with citations, through revocable tokens.
 - [RAG vs curated knowledge base: when to use each](https://www.doctiling.app/en/guides/rag-vs-curated-knowledge-base): What RAG is, why it fails on uncurated documents and when a curated knowledge base is the better choice. Practical criteria to decide.
 - [Chat with your documents using AI, with verifiable citations](https://www.doctiling.app/en/guides/chat-with-your-documents): How to ask an AI about your PDF, Word and Excel files and get answers cited to the exact paragraph. Which files work and how to start free.
 - [Private AI for documents: self-hosted, with a local model](https://www.doctiling.app/en/guides/private-ai-knowledge-base): How to use AI on confidential documents without them leaving your company: your own install, a local model, permissions and audit.
@@ -73,7 +73,7 @@ Every page exists in English (/en/) and Spanish (/es/).
 ## Guías (Español)
 
 - [Cómo armar una base de conocimiento con IA | Doctiling](https://www.doctiling.app/es/guides/ai-knowledge-base): Guía para armar una base de conocimiento con IA para tu equipo: qué fuentes entran, cómo se estructuran, quién las cura y cómo se consultan con citas.
-- [Qué es MCP (Model Context Protocol) | Doctiling](https://www.doctiling.app/es/guides/what-is-mcp): Qué es MCP, cómo funciona y cómo conectar tu base de conocimiento para que tus herramientas de IA respondan con tus documentos, con citas y tokens seguros.
+- [Qué es MCP: convierte tus documentos en un servidor MCP](https://www.doctiling.app/es/guides/what-is-mcp): Qué es MCP (Model Context Protocol), cómo funciona un servidor MCP y cómo exponer tus documentos para que la IA responda con citas, con tokens revocables.
 - [RAG vs base de conocimiento curada: cuándo usar cada una](https://www.doctiling.app/es/guides/rag-vs-curated-knowledge-base): Qué es RAG, por qué falla con documentos sin curar y cuándo conviene una base de conocimiento curada. Criterios prácticos para decidir.
 - [Chatear con tus documentos con IA y citas verificables](https://www.doctiling.app/es/guides/chat-with-your-documents): Cómo preguntarle a una IA sobre tus PDF, Word y Excel y recibir respuestas citadas al párrafo exacto. Qué archivos sirven y cómo empezar gratis.
 - [IA privada para documentos: autoalojada y con modelo local](https://www.doctiling.app/es/guides/private-ai-knowledge-base): Cómo usar IA sobre documentos confidenciales sin que salgan de tu empresa: instalación propia, modelo local, permisos y auditoría.

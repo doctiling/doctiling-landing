@@ -31,7 +31,7 @@ vi.mock('@doctiling/ui/molecules/dropdown-menu', () => ({
 }));
 
 
-import LandingClient from '../../src/components/LandingClient';
+import LandingClient, { isLaunchDay, PRODUCT_HUNT_URL } from '../../src/components/LandingClient';
 
 const assign = vi.fn();
 beforeEach(() => {
@@ -263,5 +263,32 @@ describe('LandingClient', () => {
   it('lists pricing in the footer', () => {
     renderWithHost(<LandingClient />);
     expect(screen.getByRole('link', { name: 'landing.nav.links.pricing' })).toHaveAttribute('href', '/es/pricing');
+  });
+});
+
+describe('Product Hunt launch notice', () => {
+  it('is on only from 2026-12-15 00:00 PT for two days', () => {
+    expect(isLaunchDay(Date.parse('2026-12-15T07:59:59Z'))).toBe(false);
+    expect(isLaunchDay(Date.parse('2026-12-15T08:00:00Z'))).toBe(true);
+    expect(isLaunchDay(Date.parse('2026-12-16T20:00:00Z'))).toBe(true);
+    expect(isLaunchDay(Date.parse('2026-12-17T08:00:00Z'))).toBe(false);
+  });
+
+  it('points the notice at the launch on launch day', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-15T15:00:00Z'));
+    renderWithHost(<LandingClient />);
+    expect(screen.getByRole('link', { name: /landing\.home\.productHunt/ })).toHaveAttribute('href', PRODUCT_HUNT_URL);
+    expect(screen.queryByText(/landing\.home\.notice/)).not.toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it('keeps the usual notice any other day', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-11T15:00:00Z'));
+    renderWithHost(<LandingClient />);
+    expect(screen.getByText(/landing\.home\.notice/)).toBeInTheDocument();
+    expect(screen.queryByText(/landing\.home\.productHunt/)).not.toBeInTheDocument();
+    vi.useRealTimers();
   });
 });

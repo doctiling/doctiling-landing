@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useLandingHost } from '../host';
@@ -23,12 +23,29 @@ const NAV_LINK =
 // The home is one prompt bar (doctiling-landing#43): create a base, search the site or ask
 // support. The long story lives on its own pages (/product, /enterprise, /pricing, /faq…),
 // one click away from the doors under the bar.
+// Product Hunt launch (2026-12-15, 00:01 PT): the notice above the title points there for two days.
+// Decided in the browser after hydration, so a cached page never shows it on the wrong day.
+export const PRODUCT_HUNT_URL =
+  'https://www.producthunt.com/posts/doctiling?utm_source=doctiling&utm_medium=landing&utm_campaign=launch-2026-12';
+export const LAUNCH_WINDOW = { from: Date.parse('2026-12-15T08:00:00Z'), to: Date.parse('2026-12-17T08:00:00Z') };
+
+export function isLaunchDay(now: number): boolean {
+  return now >= LAUNCH_WINDOW.from && now < LAUNCH_WINDOW.to;
+}
+
+function useLaunchDay(): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(isLaunchDay(Date.now())), []);
+  return on;
+}
+
 export default function LandingClient() {
   const { t, locale, isAuthenticated: isAuthed, href } = useLandingHost();
   const signinHref = href('signin');
   const appHref = href('app');
   // A support conversation takes the stage: the hero and the doors step aside.
   const [chatting, setChatting] = useState(false);
+  const launchDay = useLaunchDay();
 
   return (
     <main className="relative isolate flex min-h-svh flex-col overflow-hidden">
@@ -144,12 +161,23 @@ export default function LandingClient() {
         <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-5 py-14 sm:px-6 sm:py-20 lg:py-24">
           {!chatting && (
           <>
-          <Link
-            href={`/${locale}/pricing`}
-            className="landing-enter mb-7 rounded-full border border-border bg-card px-4 py-1.5 text-center text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            {t('landing.home.notice')} →
-          </Link>
+          {launchDay ? (
+            <a
+              href={PRODUCT_HUNT_URL}
+              target="_blank"
+              rel="noopener"
+              className="landing-enter mb-7 rounded-full border border-primary/40 bg-card px-4 py-1.5 text-center text-sm text-foreground transition-colors hover:border-primary"
+            >
+              {t('landing.home.productHunt')} →
+            </a>
+          ) : (
+            <Link
+              href={`/${locale}/pricing`}
+              className="landing-enter mb-7 rounded-full border border-border bg-card px-4 py-1.5 text-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {t('landing.home.notice')} →
+            </Link>
+          )}
           <h1 className="landing-enter" style={{ animationDelay: '80ms' }}>
             <Display as="span" className="block text-balance text-center leading-[1.04] sm:text-6xl lg:text-[4.25rem]">
               {t('landing.home.title')}

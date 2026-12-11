@@ -264,6 +264,7 @@
         "emailPlaceholder": "tu@correo.com",
         "submit": "Empieza gratis",
         "submitHint": "Solo tu correo: te llevamos al registro y entras con un enlace mágico, sin esperar invitación.",
+        "google": "O continúa con Google",
         "details": "Cuéntanos más sobre tu caso"
       },
       "titleMark": "documentos.",
@@ -1755,6 +1756,7 @@
       "after": " de Google."
     },
     "home": {
+      "productHunt": "Hoy estamos en Product Hunt: cuéntanos qué te parece",
       "notice": "Nuevo · regístrate gratis y recibe crédito de IA para probarlo",
       "title": "Pregúntale a tus documentos",
       "lede": "Crea una base de conocimiento, súbele tus documentos y deja que el agente te ayude a leer, analizar y escribir.",

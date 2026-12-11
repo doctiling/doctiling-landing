@@ -2460,7 +2460,7 @@
         }
       },
       "what-is-mcp": {
-        "h1": "Qué es MCP y cómo conectar tu base de conocimiento",
+        "h1": "Qué es MCP y cómo convertir tus documentos en un servidor MCP",
         "card": "El protocolo que deja a herramientas de IA consultar tus fuentes, y cómo hacerlo con un token seguro.",
         "lede": "MCP (Model Context Protocol) es un estándar abierto que permite a una herramienta de IA — un asistente de escritorio, un agente de código, un chat — conectarse a una fuente de datos externa y consultarla mientras trabaja. Conectar tu base de conocimiento por MCP hace que esas herramientas respondan con tus documentos, no con lo que recuerdan.",
         "sections": {
@@ -2473,8 +2473,8 @@
             "body": "Hay dos piezas. El servidor MCP expone herramientas — por ejemplo, \"buscar en esta base\" o \"leer este documento\" — y describe qué hace cada una. El cliente MCP es la herramienta de IA: lee esas descripciones y decide cuándo llamarlas para responder lo que le preguntan.\n\nEl cliente no recibe una copia de tus datos. Pide lo que necesita para cada pregunta y el servidor decide qué devolver según los permisos del token con el que se conectó."
           },
           "s3": {
-            "h": "Qué cambia cuando la fuente es una base curada",
-            "body": "Conectar una carpeta de archivos por MCP le da a la herramienta acceso a todo, incluidos borradores y versiones viejas. Conectar una base de conocimiento curada le da acceso solo a lo que tu equipo validó.\n\nEn Doctiling, el endpoint MCP de una base devuelve pasajes con su cita: documento y sección de origen. La herramienta que pregunta puede mostrar esa cita, y quien lee la respuesta puede verificarla."
+            "h": "Un servidor MCP para tus documentos, no para una carpeta",
+            "body": "Un servidor MCP de documentos es un servidor MCP cuyas herramientas buscan y leen documentos: manuales, contratos, especificaciones, políticas. La versión más simple apunta a una carpeta de archivos, y la herramienta recibe todo lo que hay en ella, borradores y versiones viejas incluidos, sin forma de saber cuál está vigente.\n\nUna base de conocimiento expuesta como servidor MCP solo da acceso a lo que tu equipo validó. En Doctiling, cada pasaje que devuelve trae su cita, el documento y la sección de origen, así que la herramienta que pregunta puede mostrarla y quien lee la respuesta puede comprobarla."
           },
           "s4": {
             "h": "Seguridad: tokens acotados y revocables",
@@ -2487,8 +2487,8 @@
         },
         "faq": {
           "q1": {
-            "q": "¿MCP es de un proveedor de IA en particular?",
-            "a": "No. Es un estándar abierto y lo implementan varias herramientas de IA de escritorio, agentes de código y plataformas. Una base expuesta por MCP sirve a cualquier cliente compatible."
+            "q": "¿Qué es un servidor MCP de documentos?",
+            "a": "Es un servidor MCP cuyas herramientas permiten a una herramienta de IA buscar y leer un conjunto de documentos. Conectado a una base de conocimiento curada, devuelve pasajes citados en lugar de archivos completos. MCP es un estándar abierto, así que el mismo servidor sirve a cualquier cliente compatible."
           },
           "q2": {
             "q": "¿La herramienta conectada puede modificar mi base?",
@@ -2500,10 +2500,10 @@
           }
         },
         "seo": {
-          "title": "Qué es MCP (Model Context Protocol) | Doctiling",
-          "description": "Qué es MCP, cómo funciona y cómo conectar tu base de conocimiento para que tus herramientas de IA respondan con tus documentos, con citas y tokens seguros.",
+          "title": "Qué es MCP: convierte tus documentos en un servidor MCP",
+          "description": "Qué es MCP (Model Context Protocol), cómo funciona un servidor MCP y cómo exponer tus documentos para que la IA responda con citas, con tokens revocables.",
           "ogAlt": "Guía: qué es MCP y cómo conectar una base de conocimiento",
-          "keywords": "qué es MCP, Model Context Protocol, servidor MCP, conectar base de conocimiento, MCP base de conocimiento, integraciones IA"
+          "keywords": "qué es MCP, Model Context Protocol, servidor MCP, servidor MCP de documentos, MCP para documentos, base de conocimiento MCP, MCP vs API"
         }
       },
       "rag-vs-curated-knowledge-base": {

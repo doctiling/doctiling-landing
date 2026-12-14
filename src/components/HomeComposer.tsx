@@ -33,7 +33,7 @@ export function withQuery(base: string, key: string, value: string): string {
 
 /** `onChattingChange`: the page hides its hero while a support conversation is open. */
 export function HomeComposer({ onChattingChange }: { onChattingChange?: (chatting: boolean) => void } = {}) {
-  const { t, locale, href, supportChat, recaptchaSiteKey } = useLandingHost();
+  const { t, locale, href, supportChat, recaptchaSiteKey, monthPrices } = useLandingHost();
   // The captcha script loads only where Soporte can answer in place.
   const chat = useSupportChat({
     endpoint: supportChat?.endpoint ?? '',
@@ -46,7 +46,7 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  const index = useMemo(() => buildSearchIndex(locale), [locale]);
+  const index = useMemo(() => buildSearchIndex(locale, monthPrices), [locale, monthPrices]);
   const query = text.trim();
   const hits = useMemo(() => (mode === 'search' ? searchEntries(index, query) : []), [index, mode, query]);
   const pageHref = (path: string) => `/${locale}/${path}`;

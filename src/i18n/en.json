@@ -1808,6 +1808,29 @@
         "followups": "Keep going with"
       },
       "suggested": "Use cases"
+    },
+    "month": {
+      "line": "Prices for {month}: valid until {until}. Rate of the month: {rate} pesos per US dollar.",
+      "tiersBody": "Pick who pays to see their price, what it includes and how it works. Either way you pay in Colombian pesos, at the price of the month, and it already includes AI.",
+      "from": "From {amount}",
+      "year": "{months} × {amount}",
+      "personalPriceNote": "a month, all included",
+      "goldPriceNote": "a month per studio, plus each person’s plan",
+      "goldNote": "Example: a team of 5, with 4 on Basic and 1 on Advanced, pays each month the studio base ({studio}), four Basic plans ({basic} each) and one Advanced plan ({advanced}). Everyone’s AI balance adds up into one pool for the team.",
+      "topupsNote": "You pay {t1}, {t2}, {t3} or {t4} and get that same amount as balance. A top-up is optional: without one, AI comes back on the 1st. In a company the person in charge of payment buys it and it serves the whole team. There are no top-ups for an overdue account or when the company uses its own AI.",
+      "byoAiBody": "Per person a month, by plan. You pay your provider for the AI, with no balance from us.",
+      "byoDbBody": "Per person a month. Your information lives in your database, with no space cap from us.",
+      "byoNote": "Either way the studio base is paid too, from {studio}. For companies only.",
+      "fixedTitle": "Price in pesos, fixed for the month",
+      "fixedBody": "You pay in Colombian pesos. The price is set on the first day of each month and does not change during that month.",
+      "ownAiBody": "If your company connects its own AI provider, the plan drops to {basic}, {advanced} or {max} per person and you pay your provider for the AI.",
+      "d1": "You are charged in Colombian pesos (COP), before taxes; if VAT applies, it is added to the published price. Peso prices are updated on the first day of each month with the rate of the month.",
+      "d5": "For a company, {studio} is the minimum base. A studio under heavier load pays a higher base, stated before you sign up.",
+      "d10": "On a personal plan, each price already adds the account base ({base}) and the plan.",
+      "d11": "Plans come with an AI balance in pesos: {basic}, {advanced} or {max} a month. “About 150, 500 or 1,500 queries” is what that balance goes for with normal queries.",
+      "faqPricing": "It depends on whether you are a person or a company. A person pays for their account in the shared studio: {pBasic} a month on Basic, {pAdvanced} on Advanced or {pMax} on Max, all included. A company pays from {studio} a month for its private studio, plus each person’s plan: Basic {cBasic}, Advanced {cAdvanced} or Max {cMax}. Each plan comes with an AI balance in pesos ({aiBasic}, {aiAdvanced} or {aiMax} a month, enough for about 150, 500 or 1,500 queries); if it runs out, you top up from {topup} and get that same amount as balance. If the company connects its own AI, the plan drops to {ownBasic}, {ownAdvanced} or {ownMax}. You can also start free, with instant sign-up and AI credit included, and there is a license to run it on your infrastructure. These are the peso prices of the current month, before taxes; they are updated on the first day of each month with the rate of the month.",
+      "faqQueries": "A query is one request to the AI: a question to the agent, a generated document, a scheduled task or a search in your documents. Your plan does not come with a fixed number of queries but with an AI balance in pesos, and each query takes what it cost: simple ones take little, big ones more. If the balance runs out, AI pauses until the 1st or you top up from {topup}; the rest of the studio keeps working.",
+      "compare": "Free to start with instant sign-up, and self-hosted under a usage license. One person, from {pBasic} a month all included; a company, from {studio} a month for its private studio plus each person’s plan, from {cBasic} with AI included or {ownBasic} with its own AI. Charged in Colombian pesos, at the price of the current month."
     }
   },
   "verticalsPage": {

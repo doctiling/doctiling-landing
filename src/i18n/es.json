@@ -1808,6 +1808,29 @@
         "followups": "Sigue con"
       },
       "suggested": "Casos de uso"
+    },
+    "month": {
+      "line": "Precios de {month}: valen hasta el {until}. Tasa del mes: {rate} pesos por dólar.",
+      "tiersBody": "Escoge quién paga y verás su precio, qué incluye y cómo se usa. En los dos casos pagas en pesos colombianos, al precio del mes, y ya incluye la IA.",
+      "from": "Desde {amount}",
+      "year": "{months} × {amount}",
+      "personalPriceNote": "al mes, todo incluido",
+      "goldPriceNote": "al mes por estudio, más el plan de cada persona",
+      "goldNote": "Ejemplo: un equipo de 5, con 4 en Básico y 1 en Avanzado, paga al mes la base del estudio ({studio}), cuatro planes Básico ({basic} cada uno) y un plan Avanzado ({advanced}). El saldo de IA de todos se suma en una sola bolsa para el equipo.",
+      "topupsNote": "La recarga es opcional: sin recarga, la IA vuelve el día 1. En una empresa la compra el responsable de pago y sirve para todo el equipo. No hay recargas con una cuenta en mora ni cuando la empresa usa su propia IA.",
+      "byoAiBody": "Por persona al mes, según el plan. La IA se la pagas a tu proveedor, sin saldo nuestro.",
+      "byoDbBody": "Por persona al mes. Tu información vive en tu base de datos, sin tope de espacio nuestro.",
+      "byoNote": "En los dos casos se paga además la base del estudio, desde {studio}. Solo para empresas.",
+      "fixedTitle": "Precio en pesos, fijo durante el mes",
+      "fixedBody": "Pagas en pesos colombianos. El precio se fija el primer día de cada mes y no cambia durante ese mes.",
+      "ownAiBody": "Si tu empresa conecta su propio proveedor de IA, el plan baja a {basic}, {advanced} o {max} por persona y la IA se la pagas a tu proveedor.",
+      "d1": "Precios en pesos colombianos (COP), sin impuestos. Si aplica IVA, se suma al precio publicado. Los precios en pesos se actualizan el primer día de cada mes con la tasa del mes.",
+      "d5": "En una empresa, {studio} es la base mínima. Un estudio con más carga paga una base mayor, que se informa antes de contratar.",
+      "d10": "En el plan de una persona, cada precio ya suma la base de la cuenta ({base}) y el plan.",
+      "d11": "Los planes traen un saldo de IA en pesos: {basic}, {advanced} o {max} al mes. «Cerca de 150, 500 o 1.500 consultas» es lo que rinde ese saldo con consultas normales.",
+      "faqPricing": "Depende de si eres una persona o una empresa. Una persona paga su cuenta en el estudio compartido: {pBasic} al mes en el plan Básico, {pAdvanced} en Avanzado o {pMax} en Máximo, todo incluido. Una empresa paga desde {studio} al mes por su estudio privado, más el plan de cada persona: Básico {cBasic}, Avanzado {cAdvanced} o Máximo {cMax}. Cada plan trae un saldo de IA en pesos ({aiBasic}, {aiAdvanced} o {aiMax} al mes, que rinde cerca de 150, 500 o 1.500 consultas); si se gasta, recargas desde {topup} y ese mismo valor queda de saldo. Si la empresa conecta su propia IA, el plan baja a {ownBasic}, {ownAdvanced} o {ownMax}. También puedes empezar gratis, con registro inmediato y crédito de IA incluido, y hay una licencia para correrlo en tu infraestructura. Son los precios en pesos del mes en curso, sin impuestos; se actualizan el primer día de cada mes con la tasa del mes.",
+      "faqQueries": "Una consulta es una petición a la IA: una pregunta al agente, un documento generado, una tarea programada o la búsqueda en tus documentos. Tu plan no trae un número fijo de consultas sino un saldo de IA en pesos, y cada consulta descuenta lo que costó: las sencillas gastan poco y las grandes, más. Si el saldo se acaba, la IA se pausa hasta el día 1 o recargas desde {topup}; el resto del estudio sigue funcionando.",
+      "compare": "Gratis para empezar, con registro inmediato, y self-hosted con licencia de uso. Una persona, desde {pBasic} COP al mes todo incluido; una empresa, desde {studio} COP al mes por su estudio privado más el plan de cada persona, desde {cBasic} COP con IA incluida o {ownBasic} COP con su propia IA. Son los precios en pesos del mes en curso."
     }
   },
   "verticalsPage": {

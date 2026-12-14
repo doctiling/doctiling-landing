@@ -3,6 +3,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { landingMessages, translate, type LandingLocale, type TranslateFn } from './i18n';
 import { dataLayerTrack, type LandingTrackFn } from './analytics';
+import { activeMonthPrices, withMonthPrices, type ActiveMonthPrices, type MonthPrices } from './month-prices';
 
 // Everything the marketing surface needs from the product that hosts it. The
 // landing never imports the host: auth state, the lead action, the toaster and
@@ -114,13 +115,21 @@ export interface LandingHost {
     /** Extra controls in the landing header (e.g. a PWA install button). */
     navExtras?: ReactNode;
   };
+  /**
+   * Optional (doctiling-landing#61): the month's prices in pesos, as billing publishes them without a credential
+   * (`GET /public/prices`). The host fetches them; the landing never does. Absent, null or with `mes: null` the
+   * page is the hand-written one, unchanged.
+   */
+  monthPrices?: MonthPrices | null;
   /** Overrides the dictionary lookup (tests echo the key back). */
   t?: TranslateFn;
   /** Where landing events go; defaults to the dataLayer (read by the Google tag `LandingAnalytics` loads). */
   track?: LandingTrackFn;
 }
 
-export interface ResolvedLandingHost extends Omit<LandingHost, 'routes' | 't' | 'features' | 'track'> {
+export interface ResolvedLandingHost extends Omit<LandingHost, 'routes' | 't' | 'features' | 'track' | 'monthPrices'> {
+  /** The month's prices, only when the host handed a month the page can read; null = today's hand-written page. */
+  monthPrices: ActiveMonthPrices | null;
   features: { integrations: boolean };
   track: LandingTrackFn;
   routes: LandingRoutes;
@@ -139,10 +148,13 @@ export function LandingHostProvider({ host, children }: { host: LandingHost; chi
   const value = useMemo<ResolvedLandingHost>(() => {
     const routes = { ...DEFAULT_LANDING_ROUTES, ...host.routes };
     const messages = landingMessages(host.locale);
-    const t: TranslateFn = host.t ?? ((key, values) => translate(messages, key, values));
-    const { routes: _routes, t: _t, features, track, ...rest } = host;
+    const lookup: TranslateFn = host.t ?? ((key, values) => translate(messages, key, values));
+    const monthPrices = activeMonthPrices(host.monthPrices);
+    const t = monthPrices ? withMonthPrices(lookup, monthPrices, host.locale) : lookup;
+    const { routes: _routes, t: _t, features, track, monthPrices: _monthPrices, ...rest } = host;
     return {
       ...rest,
+      monthPrices,
       features: { integrations: features?.integrations ?? false },
       routes,
       t,

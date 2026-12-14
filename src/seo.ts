@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { FAQ_KEYS } from './components/faq-keys';
-import { LANDING_MESSAGES, toLandingLocale, type LandingLocale } from './i18n';
+import { LANDING_MESSAGES, toLandingLocale, translate, type LandingLocale, type TranslateFn } from './i18n';
+import { activeMonthPrices, withMonthPrices, type MonthPrices } from './month-prices';
 import {
   LANDING_HOME_SLUG,
   comparePath,
@@ -321,6 +322,11 @@ export interface LandingSeoContext {
   /** Canonical origin, no trailing slash (`https://www.doctiling.app`). */
   siteUrl: string;
   locale: string;
+  /**
+   * Optional (doctiling-landing#61): the month's prices the host also hands the page (`LandingHost.monthPrices`),
+   * so the structured FAQ quotes what a visitor reads. Without them the output is the hand-written one.
+   */
+  monthPrices?: MonthPrices | null;
 }
 
 /** Open Graph locales per page language: the first is `og:locale`, the rest `og:locale:alternate`. */
@@ -388,12 +394,13 @@ export function landingMetadata(slug: LandingPagePath, { siteUrl, locale }: Land
 }
 
 /** Organization + WebSite + SoftwareApplication + FAQPage, from the same copy the page renders. */
-export function landingHomeJsonLd({ siteUrl, locale }: LandingSeoContext): Record<string, unknown> {
+export function landingHomeJsonLd({ siteUrl, locale, monthPrices }: LandingSeoContext): Record<string, unknown> {
   const lang = toLandingLocale(locale);
   const copy = LANDING_SEO_COPY.landing[lang];
   const url = pageUrl(siteUrl, lang, LANDING_HOME_SLUG);
-  const faqItems = (LANDING_MESSAGES[lang] as { landing: { faq: { items: Record<string, { q: string; a: string }> } } })
-    .landing.faq.items;
+  const month = activeMonthPrices(monthPrices);
+  const lookup: TranslateFn = (key, values) => translate(LANDING_MESSAGES[lang], key, values);
+  const t = month ? withMonthPrices(lookup, month, lang) : lookup;
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -438,8 +445,8 @@ export function landingHomeJsonLd({ siteUrl, locale }: LandingSeoContext): Recor
         inLanguage: lang,
         mainEntity: FAQ_KEYS.map((key) => ({
           '@type': 'Question',
-          name: faqItems[key].q,
-          acceptedAnswer: { '@type': 'Answer', text: faqItems[key].a },
+          name: t(`landing.faq.items.${key}.q`),
+          acceptedAnswer: { '@type': 'Answer', text: t(`landing.faq.items.${key}.a`) },
         })),
       },
     ],

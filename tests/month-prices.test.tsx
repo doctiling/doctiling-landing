@@ -5,7 +5,9 @@ import type { ReactElement } from 'react';
 import { fireEvent } from '@testing-library/react';
 import { renderWithHost } from './helpers/host';
 import { FIXED_LIST, MONTH_PRICES } from './helpers/month-prices';
-import { activeMonthPrices, type MonthPrices } from '../src/month-prices';
+import { activeMonthPrices, amountText, type MonthPrices } from '../src/month-prices';
+import { landingHomeJsonLd } from '../src/seo';
+import { buildSearchIndex } from '../src/search';
 import type { LandingLocale } from '../src/i18n';
 
 class ObserverMock {
@@ -185,5 +187,79 @@ describe('with the month’s prices (en)', () => {
     const compare = read('compare', 'en', MONTH_PRICES);
     for (const stale of STALE_EN) expect(compare, stale).not.toContain(stale);
     expect(compare).toContain('from COP 95,800 a month');
+  });
+});
+
+// Billing adds the totals of the annual payment (doctiling-billing#143). With them the year shows the total;
+// without them (today's payload) it keeps the months paid and the month's price.
+describe('yearly prices', () => {
+  const withTotals: MonthPrices = {
+    ...MONTH_PRICES,
+    estudio_anual: { cop: 523000, texto: '$523.000' },
+    planes: MONTH_PRICES.planes.map((p, i) => ({
+      ...p,
+      empresa_anual: { cop: [816000, 2652000, 7834000][i], texto: ['$816.000', '$2.652.000', '$7.834.000'][i] },
+      persona_anual: { cop: [958000, 2794000, 7976000][i], texto: ['$958.000', '$2.794.000', '$7.976.000'][i] },
+      con_tu_ia_anual: { cop: [102000, 306000, 755000][i], texto: ['$102.000', '$306.000', '$755.000'][i] },
+    })),
+  };
+
+  it('shows billing’s yearly totals when the payload carries them', () => {
+    const es = read('pricing, by year', 'es', withTotals);
+    for (const total of ['$958.000', '$2.794.000', '$7.976.000', '$816.000', '$2.652.000', '$7.834.000']) expect(es, total).toContain(total);
+    expect(es).not.toContain('10 ×');
+    const en = read('pricing, by year', 'en', withTotals);
+    for (const total of ['COP 958,000', 'COP 7,976,000', 'COP 816,000', 'COP 7,834,000']) expect(en, total).toContain(total);
+    expect(en).not.toContain('10 ×');
+  });
+
+  it('falls back to the months paid and the month’s price for an audience whose totals are missing', () => {
+    const partial: MonthPrices = { ...withTotals, planes: withTotals.planes.map(({ persona_anual: _gone, ...p }) => p) };
+    const es = read('pricing, by year', 'es', partial);
+    expect(es).toContain('10 × $95.800');
+    expect(es).toContain('$816.000');
+    expect(es).not.toContain('10 × $81.600');
+    expect(read('pricing, by year', 'es', MONTH_PRICES)).toContain('10 × $81.600');
+  });
+
+  it('the monthly view is the same with and without the totals', () => {
+    expect(read('pricing', 'es', withTotals)).toBe(read('pricing', 'es', MONTH_PRICES));
+    expect(read('pricing', 'en', withTotals)).toBe(read('pricing', 'en', MONTH_PRICES));
+  });
+});
+
+describe('amountText: how an amount reads in each language', () => {
+  it('Spanish is the text billing wrote; English formats the same number, never another one', () => {
+    expect(amountText({ cop: 95800, texto: '$95.800' }, 'es')).toBe('$95.800');
+    expect(amountText({ cop: 95800, texto: '$95.800' }, 'en')).toBe('COP 95,800');
+    expect(amountText({ cop: 7976000, texto: '$7.976.000' }, 'en')).toBe('COP 7,976,000');
+    // Spanish trusts the text even when it is not the number's usual format.
+    expect(amountText({ cop: 95800, texto: '95.800 pesos' }, 'es')).toBe('95.800 pesos');
+  });
+});
+
+// The structured FAQ search engines read, and the home composer's search, quote the same month as the page.
+describe('FAQ JSON-LD and site search', () => {
+  const ctx = { siteUrl: 'https://www.example.com' };
+  const answers = (jsonLd: Record<string, unknown>) =>
+    JSON.stringify((jsonLd['@graph'] as { '@type': string }[]).find((n) => n['@type'] === 'FAQPage'));
+
+  it.each(LOCALES)('JSON-LD (%s): no data is today’s output; a month quotes the month', (locale) => {
+    const today = landingHomeJsonLd({ ...ctx, locale });
+    expect(landingHomeJsonLd({ ...ctx, locale, monthPrices: null })).toEqual(today);
+    expect(landingHomeJsonLd({ ...ctx, locale, monthPrices: FIXED_LIST })).toEqual(today);
+    const month = answers(landingHomeJsonLd({ ...ctx, locale, monthPrices: MONTH_PRICES }));
+    for (const stale of locale === 'es' ? STALE_ES : STALE_EN) expect(month, stale).not.toContain(stale);
+    expect(month).toContain(locale === 'es' ? '$95.800 al mes en el plan Básico' : 'COP 95,800 a month on Basic');
+    expect(month).toContain(locale === 'es' ? 'se actualizan el primer día de cada mes' : 'updated on the first day of each month');
+    expect(answers(today)).toContain(locale === 'es' ? 'Son precios fijos en pesos colombianos' : 'at fixed prices');
+  });
+
+  it.each(LOCALES)('search index (%s): no data is today’s index; a month quotes the month', (locale) => {
+    const today = buildSearchIndex(locale);
+    expect(buildSearchIndex(locale, null)).toEqual(today);
+    const month = JSON.stringify(buildSearchIndex(locale, activeMonthPrices(MONTH_PRICES)));
+    for (const stale of locale === 'es' ? STALE_ES : STALE_EN) expect(month, stale).not.toContain(stale);
+    expect(month).toContain(locale === 'es' ? '$95.800 al mes en el plan Básico' : 'COP 95,800 a month on Basic');
   });
 });

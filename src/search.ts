@@ -1,4 +1,5 @@
-import { landingMessages, translate, type LandingLocale } from './i18n';
+import { landingMessages, translate, type LandingLocale, type TranslateFn } from './i18n';
+import { withMonthPrices, type ActiveMonthPrices } from './month-prices';
 import { USE_CASE_SLUGS } from './use-cases';
 import { COMPARE_SLUGS } from './compare';
 import { GUIDE_SLUGS } from './guides';
@@ -34,9 +35,11 @@ const PAGES = [
   ['faq', 'faqPage'],
 ] as const;
 
-export function buildSearchIndex(locale: LandingLocale): SearchEntry[] {
+/** `monthPrices` (doctiling-landing#61): the host's month, so a FAQ hit quotes the prices the page shows. */
+export function buildSearchIndex(locale: LandingLocale, monthPrices: ActiveMonthPrices | null = null): SearchEntry[] {
   const m = landingMessages(locale);
-  const t = (key: string) => translate(m, key);
+  const lookup: TranslateFn = (key, values) => translate(m, key, values);
+  const t = monthPrices ? withMonthPrices(lookup, monthPrices, locale) : lookup;
   return [
     ...PAGES.map(([path, dict]) => ({ kind: 'page' as const, title: t(`${dict}.hero.title`), body: t(`${dict}.hero.lede`), path })),
     ...GUIDE_SLUGS.map((s) => ({

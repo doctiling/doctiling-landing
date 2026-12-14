@@ -23,6 +23,11 @@ export interface MonthPlanPrices {
   saldo_ia: PriceAmount;
   /** Per person, when the company brings its own AI. */
   con_tu_ia: PriceAmount;
+  /** The annual payment of each (doctiling-billing#143). Absent on a billing that does not state them yet. */
+  empresa_anual?: PriceAmount;
+  persona_anual?: PriceAmount;
+  /** Not shown: the page has no yearly price for a company with its own AI. */
+  con_tu_ia_anual?: PriceAmount;
   consultas_ref: number;
   almacenamiento_gb: string;
   /** The list the pesos come from. Not shown yet. */
@@ -40,6 +45,8 @@ export interface MonthPrices {
   tasa_comercial: { valor: string | number; texto: string } | null;
   nota: string | null;
   estudio: PriceAmount;
+  /** The studio base paid by the year. Not shown: the page prices the studio by the month only. */
+  estudio_anual?: PriceAmount;
   base_persona: PriceAmount;
   planes: MonthPlanPrices[];
   con_tu_ia_y_base_de_datos: PriceAmount;
@@ -97,7 +104,7 @@ function dayName(day: string, locale: LandingLocale): string {
  * How an amount reads. Spanish shows the text billing wrote («$97.200»). English writes the same number the way
  * the English copy already writes pesos («COP 97,200»): a format of the number given, never a conversion.
  */
-function amountText(a: PriceAmount, locale: LandingLocale): string {
+export function amountText(a: PriceAmount, locale: LandingLocale): string {
   return locale === 'en' ? `COP ${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(a.cop)}` : a.texto;
 }
 
@@ -133,6 +140,12 @@ function overrides(prices: ActiveMonthPrices, locale: LandingLocale): { text: Re
   const balance = of('saldo_ia');
   const ownAi = of('con_tu_ia');
   const topups = prices.recargas.slice(0, PACKS.length).map(amt);
+  // The yearly totals of an audience, only when every plan carries one.
+  const totals = (field: 'empresa_anual' | 'persona_anual') => {
+    const [basic, advanced, max] = PLANS.map((name) => plan(name)[field]);
+    return isAmount(basic) && isAmount(advanced) && isAmount(max) ? { basic: amt(basic), advanced: amt(advanced), max: amt(max) } : null;
+  };
+  const yearly = { personal: totals('persona_anual'), gold: totals('empresa_anual') };
 
   const out: Record<string, string> = {
     'landing.tiers.items.gold.price': studio,
@@ -178,8 +191,11 @@ function overrides(prices: ActiveMonthPrices, locale: LandingLocale): { text: Re
     for (const [audience, prices_] of [['personal', person], ['gold', company]] as const) {
       const base = `landing.tiers.items.${audience}`;
       out[`${base}.prices.${tier}`] = prices_[tier];
-      // A year: the months paid and the month's price, written out. The total is billing's to state.
-      alt[`${base}.pricesYear.${tier}`] = { key: 'landing.month.year', values: { months, amount: prices_[tier] } };
+      // A year: the total billing states. Where it states none yet, the months paid and the month's price,
+      // written out — this page never multiplies.
+      const year = yearly[audience]?.[tier];
+      if (year) out[`${base}.pricesYear.${tier}`] = year;
+      else alt[`${base}.pricesYear.${tier}`] = { key: 'landing.month.year', values: { months, amount: prices_[tier] } };
       // The price is already the peso charge: no second line.
       out[`${base}.billed.${tier}`] = '';
       out[`${base}.billedYear.${tier}`] = '';

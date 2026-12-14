@@ -1,0 +1,189 @@
+// doctiling-landing#61: the page is exactly today's page unless the host hands it the month's prices; with
+// them, every peso amount comes from that payload and no sentence promises a fixed peso price.
+import { describe, it, expect, vi } from 'vitest';
+import type { ReactElement } from 'react';
+import { fireEvent } from '@testing-library/react';
+import { renderWithHost } from './helpers/host';
+import { FIXED_LIST, MONTH_PRICES } from './helpers/month-prices';
+import { activeMonthPrices, type MonthPrices } from '../src/month-prices';
+import type { LandingLocale } from '../src/i18n';
+
+class ObserverMock {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+vi.stubGlobal('ResizeObserver', ObserverMock);
+vi.stubGlobal('IntersectionObserver', ObserverMock);
+vi.mock('../src/components/DemoRequestForm', () => ({ DemoRequestForm: () => <div data-testid="demo-form" /> }));
+vi.mock('@doctiling/ui/molecules/dropdown-menu', () => ({
+  DropdownMenu: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  DropdownMenuTrigger: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  DropdownMenuContent: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  DropdownMenuItem: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+}));
+
+import PricingPage from '../src/components/PricingPageClient';
+import FaqPage from '../src/components/FaqPageClient';
+import ComparePage from '../src/components/ComparePageClient';
+import { QuoteRequestForm } from '../src/components/QuoteRequestForm';
+
+// A view: the page, the answer the FAQ opens on arrival (`/faq#<key>`) and whether the year is chosen on the plans.
+const PAGES: Record<string, { ui: () => ReactElement; hash?: string; annual?: boolean }> = {
+  pricing: { ui: () => <PricingPage /> },
+  'pricing, by year': { ui: () => <PricingPage />, annual: true },
+  'faq#pricing': { ui: () => <FaqPage />, hash: '#pricing' },
+  'faq#queries': { ui: () => <FaqPage />, hash: '#queries' },
+  compare: { ui: () => <ComparePage slug="notion-ai" /> },
+  quote: { ui: () => <QuoteRequestForm /> },
+};
+const LOCALES: LandingLocale[] = ['es', 'en'];
+
+/** What a visitor reads, with the real dictionary of the locale (not the key echo). */
+function read(page: keyof typeof PAGES, locale: LandingLocale, monthPrices?: MonthPrices | null): string {
+  const view = PAGES[page];
+  window.location.hash = view.hash ?? '';
+  const { container, unmount } = renderWithHost(view.ui(), {
+    locale,
+    t: undefined,
+    submitQuoteRequest: vi.fn(async () => ({ ok: true })),
+    ...(monthPrices === undefined ? {} : { monthPrices }),
+  });
+  if (view.annual) fireEvent.click(container.querySelector('[data-cycle="annual"]')!);
+  // Every panel counts, the hidden ones too: both audiences' prices are in the document.
+  const text = container.textContent ?? '';
+  unmount();
+  return text;
+}
+
+describe('without the month’s prices the page is today’s page', () => {
+  it.each(LOCALES.flatMap((l) => Object.keys(PAGES).map((p) => [p, l] as const)))('%s (%s): absent, null and a fixed list read the same', (page, locale) => {
+    const today = read(page, locale);
+    expect(today.length).toBeGreaterThan(200);
+    expect(read(page, locale, null)).toBe(today);
+    expect(read(page, locale, FIXED_LIST)).toBe(today);
+    // A payload the page cannot read is no payload.
+    expect(read(page, locale, { ...MONTH_PRICES, planes: [] })).toBe(today);
+    expect(read(page, locale, { ...MONTH_PRICES, recargas: MONTH_PRICES.recargas.slice(0, 2) })).toBe(today);
+  });
+
+  it('today’s page still carries today’s hand-written amounts and promise', () => {
+    expect(read('pricing', 'es')).toContain('$91.000');
+    expect(read('pricing', 'es')).toContain('No depende del dólar.');
+    expect(read('pricing', 'en')).toContain('billed as COP 91,000');
+    expect(read('pricing', 'en')).toContain('the peso price does not follow the dollar');
+    expect(read('pricing', 'es')).not.toContain('Precios de enero de 2027');
+  });
+});
+
+describe('activeMonthPrices', () => {
+  it('is the payload only when it names a month and carries every amount the page shows', () => {
+    expect(activeMonthPrices(MONTH_PRICES)).toBe(MONTH_PRICES);
+    expect(activeMonthPrices(undefined)).toBeNull();
+    expect(activeMonthPrices(null)).toBeNull();
+    expect(activeMonthPrices(FIXED_LIST)).toBeNull();
+    expect(activeMonthPrices({ ...MONTH_PRICES, vigente_hasta: null })).toBeNull();
+    expect(activeMonthPrices({ ...MONTH_PRICES, tasa_comercial: null })).toBeNull();
+    expect(activeMonthPrices({ ...MONTH_PRICES, planes: MONTH_PRICES.planes.slice(1) })).toBeNull();
+    expect(activeMonthPrices({ ...MONTH_PRICES, estudio: { cop: 1 } } as unknown as MonthPrices)).toBeNull();
+    expect(activeMonthPrices({ mes: '2027-01' } as unknown as MonthPrices)).toBeNull();
+  });
+});
+
+// Today's hand-written amounts: none may survive next to the month's prices.
+const STALE_ES = ['$91.000', '$268.000', '$763.000', '$910.000', '$49.000', '$77.900', '$254.900', '$749.900', '$779.000', '$311.600', '$615.500',
+  '$20.000', '$90.000', '$225.000', '$450.000', '$9.800', '$29.400', '$71.900', '$13.100', '$68.100', '$225.500', '$678.000'];
+const STALE_EN = ['91,000', '268,000', '763,000', '910,000', '49,000', '77,900', '254,900', '749,900', '779,000', '311,600', '615,500',
+  '20,000', '90,000', '225,000', '450,000', '9,800', '29,400', '71,900', '13,100', '68,100', '225,500', '678,000', '3,270'];
+
+describe('with the month’s prices (es)', () => {
+  const pricing = () => read('pricing', 'es', MONTH_PRICES);
+
+  it('says which month the prices are of, until when they hold and the rate', () => {
+    expect(pricing()).toContain('Precios de enero de 2027: valen hasta el 31 de enero de 2027. Tasa del mes: $4.080 pesos por dólar.');
+  });
+
+  it('every peso amount is the payload’s text', () => {
+    const text = pricing();
+    for (const stale of STALE_ES) expect(text, stale).not.toContain(stale);
+    for (const fresh of ['Desde $95.800', '$95.800', '$279.400', '$797.600', '$52.300', '$81.600', '$265.200', '$783.400',
+      '$21.000', '$94.000', '$235.000', '$470.000', '$10.200 · $30.600 · $75.500', '$14.200', '$71.400, $236.600 o $710.900']) {
+      expect(text, fresh).toContain(fresh);
+    }
+  });
+
+  it('a year is the months paid times the month’s price, written out and never multiplied here', () => {
+    const text = read('pricing, by year', 'es', MONTH_PRICES);
+    for (const stale of STALE_ES) expect(text, stale).not.toContain(stale);
+    expect(text).toContain('10 × $95.800');
+    expect(text).toContain('10 × $81.600');
+    expect(text).not.toContain('$958.000');
+    expect(text).not.toContain('$816.000');
+  });
+
+  it('promises a price fixed for the month, not a fixed peso price', () => {
+    const text = pricing();
+    expect(text).not.toContain('No depende del dólar');
+    expect(text).not.toContain('Precio fijo en pesos');
+    expect(text).not.toContain('el precio es fijo');
+    expect(text).toContain('Pagas en pesos colombianos. El precio se fija el primer día de cada mes y no cambia durante ese mes.');
+  });
+
+  it('the FAQ, the comparison and the quote form quote the same month', () => {
+    const faq = read('faq#pricing', 'es', MONTH_PRICES);
+    for (const stale of STALE_ES) expect(faq, stale).not.toContain(stale);
+    expect(faq).not.toContain('Son precios fijos en pesos colombianos');
+    expect(faq).toContain('Son los precios en pesos del mes en curso, sin impuestos; se actualizan el primer día de cada mes con la tasa del mes.');
+    expect(faq).toContain('$95.800 al mes en el plan Básico');
+    const queries = read('faq#queries', 'es', MONTH_PRICES);
+    expect(queries).toContain('recargas desde $21.000');
+    const compare = read('compare', 'es', MONTH_PRICES);
+    for (const stale of STALE_ES) expect(compare, stale).not.toContain(stale);
+    expect(compare).toContain('desde $95.800 COP al mes');
+    const quote = read('quote', 'es', MONTH_PRICES);
+    for (const stale of STALE_ES) expect(quote, stale).not.toContain(stale);
+    expect(quote).toContain('$81.600');
+  });
+});
+
+describe('with the month’s prices (en)', () => {
+  const pricing = () => read('pricing', 'en', MONTH_PRICES);
+
+  it('says which month the prices are of, until when they hold and the rate', () => {
+    expect(pricing()).toContain('Prices for January 2027: valid until January 31, 2027. Rate of the month: 4,080 pesos per US dollar.');
+  });
+
+  it('prices are the month’s pesos; no hand-written peso amount and no dollar figure is left', () => {
+    const text = pricing();
+    for (const stale of STALE_EN) expect(text, stale).not.toContain(stale);
+    expect(text).not.toMatch(/≈|USD/);
+    expect(text).not.toContain('billed as');
+    for (const fresh of ['From COP 95,800', 'COP 279,400', 'COP 797,600', 'COP 52,300', 'COP 81,600', 'COP 265,200', 'COP 783,400',
+      'COP 21,000', 'COP 470,000', 'COP 10,200 · COP 30,600 · COP 75,500', 'COP 14,200']) {
+      expect(text, fresh).toContain(fresh);
+    }
+    const year = read('pricing, by year', 'en', MONTH_PRICES);
+    for (const stale of STALE_EN) expect(year, stale).not.toContain(stale);
+    expect(year).not.toMatch(/≈|USD/);
+    expect(year).toContain('10 × COP 95,800');
+    expect(read('faq#queries', 'en', MONTH_PRICES)).toContain('you top up from COP 21,000;');
+  });
+
+  it('promises a price fixed for the month, not a fixed peso price', () => {
+    const text = pricing();
+    expect(text).not.toContain('does not follow the dollar');
+    expect(text).not.toContain('Fixed price in pesos');
+    expect(text).not.toContain('the price is fixed');
+    expect(text).toContain('You pay in Colombian pesos. The price is set on the first day of each month and does not change during that month.');
+  });
+
+  it('the FAQ and the comparison quote the same month', () => {
+    const faq = read('faq#pricing', 'en', MONTH_PRICES);
+    for (const stale of STALE_EN) expect(faq, stale).not.toContain(stale);
+    expect(faq).not.toContain('at fixed prices');
+    expect(faq).toContain('These are the peso prices of the current month, before taxes; they are updated on the first day of each month with the rate of the month.');
+    const compare = read('compare', 'en', MONTH_PRICES);
+    for (const stale of STALE_EN) expect(compare, stale).not.toContain(stale);
+    expect(compare).toContain('from COP 95,800 a month');
+  });
+});

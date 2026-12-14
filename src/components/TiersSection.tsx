@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { useLandingHost, useLandingText } from '../host';
+import { monthLineValues } from '../month-prices';
 import { Button } from '@doctiling/ui/atoms/button';
 import { H2, MiniTitle } from '@doctiling/ui/atoms/typography';
 import { Reveal } from './Reveal';
@@ -34,7 +35,7 @@ const BYO_KEYS = ['ai', 'db'] as const;
 
 export function TiersSection({ requestAccessHref }: { requestAccessHref: string }) {
   const { t, locale } = useLandingText();
-  const { plansHref, submitQuoteRequest } = useLandingHost();
+  const { plansHref, submitQuoteRequest, monthPrices } = useLandingHost();
   // A company asks for a quote where the host takes one; otherwise, the demo request (as before).
   const companyHref = submitQuoteRequest ? '#cotizar' : '#demo';
   const [audience, setAudience] = useState<Tab>('gold');
@@ -116,6 +117,12 @@ export function TiersSection({ requestAccessHref }: { requestAccessHref: string 
             <p data-edge className="max-w-2xl text-center text-sm leading-relaxed text-foreground/80">
               {t('landing.tiers.edge')}
             </p>
+            {/* #61: only when the host hands the month's prices — which month, until when, at which rate. */}
+            {monthPrices && (
+              <p data-month-prices className="max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
+                {t('landing.month.line', monthLineValues(monthPrices, locale))}
+              </p>
+            )}
           </div>
         )}
 

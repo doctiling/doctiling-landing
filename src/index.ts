@@ -19,6 +19,7 @@ export {
   type QuoteRequestInput,
   type QuoteRequestOutcome,
 } from './host';
+export type { MonthPrices, MonthPlanPrices, PriceAmount } from './month-prices';
 export { QuoteRequestForm } from './components/QuoteRequestForm';
 
 export { default as LandingPage } from './components/LandingClient';

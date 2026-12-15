@@ -45,7 +45,7 @@ export interface MonthPrices {
   tasa_comercial: { valor: string | number; texto: string } | null;
   nota: string | null;
   estudio: PriceAmount;
-  /** The studio base paid by the year. Not shown: the page prices the studio by the month only. */
+  /** The studio base paid by the year: what stands over a company's plans when the year is chosen. */
   estudio_anual?: PriceAmount;
   base_persona: PriceAmount;
   planes: MonthPlanPrices[];
@@ -186,6 +186,24 @@ function overrides(prices: ActiveMonthPrices, locale: LandingLocale): { text: Re
       values: { pBasic: person.basic, studio, cBasic: company.basic, ownBasic: ownAi.basic },
     },
   };
+  // What stands over the plans of an audience when the year is chosen (`TiersSection` asks these two keys only
+  // with the month's prices): the year's total where billing states one, with a line that says it is a year.
+  // Where it states none, the month's figure and its line, which says it is a month.
+  const head = 'landing.tiers.items';
+  if (yearly.personal) {
+    alt[`${head}.personal.priceYear`] = { key: 'landing.month.from', values: { amount: yearly.personal.basic } };
+    alt[`${head}.personal.priceNoteYear`] = { key: 'landing.month.personalPriceNoteYear' };
+  } else {
+    alt[`${head}.personal.priceYear`] = alt[`${head}.personal.price`];
+    alt[`${head}.personal.priceNoteYear`] = alt[`${head}.personal.priceNote`];
+  }
+  if (isAmount(prices.estudio_anual)) {
+    out[`${head}.gold.priceYear`] = amt(prices.estudio_anual);
+    alt[`${head}.gold.priceNoteYear`] = { key: 'landing.month.goldPriceNoteYear' };
+  } else {
+    out[`${head}.gold.priceYear`] = studio;
+    alt[`${head}.gold.priceNoteYear`] = alt[`${head}.gold.priceNote`];
+  }
   for (const name of PLANS) {
     const tier = TIER[name];
     for (const [audience, prices_] of [['personal', person], ['gold', company]] as const) {

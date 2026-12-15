@@ -41,6 +41,9 @@ export function TiersSection({ requestAccessHref }: { requestAccessHref: string 
   const [audience, setAudience] = useState<Tab>('gold');
   const [cycle, setCycle] = useState<Cycle>('monthly');
   const annual = cycle === 'annual';
+  // The figure over the plans follows the cycle only with the month's prices, which carry the year's totals;
+  // the hand-written page keeps its one figure, by the month.
+  const headYear = monthPrices && annual ? 'Year' : '';
 
   useEffect(() => {
     const openFromHash = () => {
@@ -143,9 +146,9 @@ export function TiersSection({ requestAccessHref }: { requestAccessHref: string 
                   {t(`landing.tiers.items.${key}.eyebrow`)}
                 </span>
                 <h3 className="mt-3 font-display text-2xl leading-snug">{t(`landing.tiers.items.${key}.name`)}</h3>
-                <p className="mt-3 font-display text-4xl tracking-tight">{t(`landing.tiers.items.${key}.price`)}</p>
+                <p className="mt-3 font-display text-4xl tracking-tight">{t(`landing.tiers.items.${key}.price${headYear}`)}</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  {t(`landing.tiers.items.${key}.priceNote`)}
+                  {t(`landing.tiers.items.${key}.priceNote${headYear}`)}
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                   {t(`landing.tiers.items.${key}.body`)}

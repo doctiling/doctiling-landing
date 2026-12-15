@@ -222,6 +222,43 @@ describe('yearly prices', () => {
     expect(read('pricing, by year', 'es', MONTH_PRICES)).toContain('10 × $81.600');
   });
 
+  // What stands over the plans of an audience: the figure and the line under it.
+  function header(audience: 'personal' | 'gold', locale: LandingLocale, monthPrices: MonthPrices | undefined, annual: boolean): [string, string] {
+    window.location.hash = '';
+    const { container, unmount } = renderWithHost(<PricingPage />, { locale, t: undefined, ...(monthPrices ? { monthPrices } : {}) });
+    if (annual) fireEvent.click(container.querySelector('[data-cycle="annual"]')!);
+    const price = container.querySelector(`[data-audience="${audience}"] article p.text-4xl`)!;
+    const out: [string, string] = [price.textContent ?? '', price.nextElementSibling?.textContent ?? ''];
+    unmount();
+    return out;
+  }
+
+  it('by year, the figure over the plans is a year too: the total of the cheapest plan, and the studio’s year', () => {
+    expect(header('personal', 'es', withTotals, true)).toEqual(['Desde $958.000', 'al año, todo incluido']);
+    expect(header('personal', 'en', withTotals, true)).toEqual(['From COP 958,000', 'a year, all included']);
+    expect(header('gold', 'es', withTotals, true)).toEqual(['$523.000', 'al año por estudio, más el plan de cada persona']);
+    expect(header('gold', 'en', withTotals, true)).toEqual(['COP 523,000', 'a year per studio, plus each person’s plan']);
+    // By month, the month's figure, as before.
+    expect(header('personal', 'es', withTotals, false)).toEqual(['Desde $95.800', 'al mes, todo incluido']);
+    expect(header('gold', 'en', withTotals, false)).toEqual(['COP 52,300', 'a month per studio, plus each person’s plan']);
+  });
+
+  it('by year without a total, the figure over the plans stays the month’s and says so', () => {
+    expect(header('personal', 'es', MONTH_PRICES, true)).toEqual(['Desde $95.800', 'al mes, todo incluido']);
+    expect(header('gold', 'es', MONTH_PRICES, true)).toEqual(['$52.300', 'al mes por estudio, más el plan de cada persona']);
+    // Each audience on its own: the people's totals without the studio's year.
+    const { estudio_anual: _gone, ...noStudioYear } = withTotals;
+    expect(header('personal', 'es', noStudioYear, true)).toEqual(['Desde $958.000', 'al año, todo incluido']);
+    expect(header('gold', 'es', noStudioYear, true)).toEqual(['$52.300', 'al mes por estudio, más el plan de cada persona']);
+  });
+
+  it('without the month’s prices the figure over the plans is today’s, by month and by year', () => {
+    for (const annual of [false, true]) {
+      expect(header('personal', 'es', undefined, annual)).toEqual(['Desde $91.000', 'al mes, todo incluido']);
+      expect(header('gold', 'es', undefined, annual)).toEqual(['$49.000', 'al mes por estudio, más el plan de cada persona']);
+    }
+  });
+
   it('the monthly view is the same with and without the totals', () => {
     expect(read('pricing', 'es', withTotals)).toBe(read('pricing', 'es', MONTH_PRICES));
     expect(read('pricing', 'en', withTotals)).toBe(read('pricing', 'en', MONTH_PRICES));

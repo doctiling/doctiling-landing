@@ -5,7 +5,7 @@ The marketing surface of Doctiling — the landing page, its three deep-dive pag
 copy (en/es), SEO metadata, JSON-LD and static assets — as a
 **host-agnostic Next.js package**. Raw TypeScript, no build step; the host transpiles it.
 
-It exists so that the product (`doctiling-web`, private) can ship in two editions from one codebase:
+It exists so that the product (`doctiling-studio`, private) can ship in two editions from one codebase:
 
 | Edition | Who | Landing |
 |---|---|---|
@@ -80,16 +80,16 @@ fails when they drift — regenerate with `UPDATE_LLMS=1 npx vitest run tests/ll
 them at its web root through the usual asset copy (`/llms.txt`, `/llms-full.txt`), SaaS edition only.
 
 Static assets live in `public/` (screenshots, OG images, pitch decks); the host copies them into its own
-`public/` at build time in the SaaS edition (`doctiling-web/scripts/landing-assets.mjs`).
+`public/` at build time in the SaaS edition (`doctiling-studio/scripts/landing-assets.mjs`).
 
 ### Peer dependency on the design system
 
 The pages are built from `@doctiling/ui` (atoms, molecules, hooks), a raw-TS workspace package inside the
-private `doctiling-web` repo. It is a **requirement of the host, not a declared peer**: an unpublished
+private `doctiling-studio` repo. It is a **requirement of the host, not a declared peer**: an unpublished
 package in `peerDependencies` makes npm reshuffle the consumer's workspace link on every install, so the
 host (which owns `@doctiling/ui`) resolves it from its own workspace. This repo's own
-typecheck and tests resolve it through a `.ui` symlink to a web checkout (`scripts/link-ui.sh`,
-`../web/packages/ui` by default; `DOCTILING_UI_DIR` in CI, where a sparse checkout needs the
+typecheck and tests resolve it through a `.ui` symlink to a studio checkout (`scripts/link-ui.sh`,
+`../studio/packages/ui` by default; `DOCTILING_UI_DIR` in CI, where a sparse checkout needs the
 `WEB_READ_TOKEN` secret).
 
 ## Analytics and consent

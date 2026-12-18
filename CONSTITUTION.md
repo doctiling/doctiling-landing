@@ -1,6 +1,6 @@
 # Constitution — doctiling-landing
 
-**Version 2.0.0** · Principles of the marketing-surface package consumed by doctiling-web.
+**Version 2.0.0** · Principles of the marketing-surface package consumed by doctiling-studio.
 Every principle states its strength: **BLOCKING** names the command that fails; otherwise it is
 **REVIEW** (judged by the `reviewer` subagent and the human). Amendments bump the version, in their own
 commit.
@@ -37,13 +37,13 @@ compile), the `HOST-IMPORT` rule of `node scripts/repo-lint.mjs`, and `tests/hos
 
 *Mechanism:* `tests/i18n.test.ts` (en and es expose the same key set; only the marketing namespaces).
 
-## P6 — Studio edition ships without the landing · BLOCKING in doctiling-web
+## P6 — Studio edition ships without the landing · BLOCKING in doctiling-studio
 
 The host mounts this package only in its SaaS edition; a self-host release carries no landing route,
 copy or asset.
 
-*Mechanism:* `doctiling-web/scripts/self-host/assert-studio-build.mjs` (run by `release.yml` and
-`doctiling-web/scripts/self-host/pack.sh`) and `doctiling-web/tests/edition.test.ts`. Here: REVIEW.
+*Mechanism:* `doctiling-studio/scripts/self-host/assert-studio-build.mjs` (run by `release.yml` and
+`doctiling-studio/scripts/self-host/pack.sh`) and `doctiling-studio/tests/edition.test.ts`. Here: REVIEW.
 
 ## P7 — Consumers pin tags · REVIEW
 

@@ -18,7 +18,7 @@ in `gate.signals`, each with its `why`.
 | docs link-check | `node scripts/docs-linkcheck.mjs` | a doc pointer to a file that does not exist |
 | convention lint | `node scripts/repo-lint.mjs` | the rules of this repo no compiler sees (`--rules` lists them), e.g. `HOST-IMPORT` |
 | artifacts in place | `node scripts/artifacts-check.mjs` | a spec or plan loose here (specs live in doctiling-workspace specs/) |
-| link @doctiling/ui | `npm run link:ui` | the `.ui` symlink to the design system missing (`DOCTILING_UI_DIR`, default `../web/packages/ui`) |
+| link @doctiling/ui | `npm run link:ui` | the `.ui` symlink to the design system missing (`DOCTILING_UI_DIR`, default `../studio/packages/ui`) |
 | white-label guard | `node scripts/white-label-guard.mjs --all` | a vendor name in marketing copy |
 | typecheck | `npm run typecheck` | an invalid import or a host-contract break the tests transpile past |
 | tests | `npm test` | behaviour of every section and page against a fake host |

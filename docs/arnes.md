@@ -17,7 +17,7 @@ in `gate.signals`, each with its `why`.
 | harness self-test | `node scripts/harness-selftest.mjs` | a hook that no longer bites, a guard that bites innocent work, a config key pointing at nothing |
 | docs link-check | `node scripts/docs-linkcheck.mjs` | a doc pointer to a file that does not exist |
 | convention lint | `node scripts/repo-lint.mjs` | the rules of this repo no compiler sees (`--rules` lists them), e.g. `HOST-IMPORT` |
-| artifacts in place | `node scripts/artifacts-check.mjs` | a spec or plan loose here (specs live in doctiling-web) |
+| artifacts in place | `node scripts/artifacts-check.mjs` | a spec or plan loose here (specs live in doctiling-workspace specs/) |
 | link @doctiling/ui | `npm run link:ui` | the `.ui` symlink to the design system missing (`DOCTILING_UI_DIR`, default `../web/packages/ui`) |
 | white-label guard | `node scripts/white-label-guard.mjs --all` | a vendor name in marketing copy |
 | typecheck | `npm run typecheck` | an invalid import or a host-contract break the tests transpile past |
@@ -61,9 +61,9 @@ node scripts/repo-lint.mjs --rules
 
 ## Known debt
 
-- The gate needs a doctiling-web checkout for `@doctiling/ui` (private repo). CI reads it with the
+- The gate needs a doctiling-studio checkout for `@doctiling/ui` (private repo). CI reads it with the
   `WEB_READ_TOKEN` secret; until an owner sets it, the CI gate is red while the local gate is green.
   The structural fix is extracting `@doctiling/ui` to its own public repo, pinned by tag like brand.
-- P6 (studio edition without landing) is enforced in doctiling-web, not here; this repo cannot see it.
+- P6 (studio edition without landing) is enforced in doctiling-studio, not here; this repo cannot see it.
 - Generic-file drift against the other doctiling repos and upstream is checked only from
   doctiling-workspace (`node doctiling-workspace/scripts/harness-drift.mjs`), never in this repo's CI.

@@ -49,7 +49,7 @@
           "node",
           "scripts/artifacts-check.mjs"
         ],
-        "why": "specs live in doctiling-web (the host); a plan loose here splits the record in two"
+        "why": "specs live in doctiling-workspace (specs/landing/); a plan loose here splits the record in two"
       },
       {
         "name": "link @doctiling/ui",
@@ -125,7 +125,7 @@
     },
     {
       "pattern": "^\\.ui/",
-      "reason": "`.ui` is a symlink into the doctiling-web checkout (scripts/link-ui.sh): the design system is changed in doctiling-web, never copied or edited from here."
+      "reason": "`.ui` is a symlink into the doctiling-studio checkout (scripts/link-ui.sh): the design system is changed in doctiling-studio, never copied or edited from here."
     },
     {
       "pattern": "^\\.codegraph/",
@@ -267,7 +267,7 @@
       "coverage",
       ".ui",
       ".next",
-      "web"
+      "studio"
     ],
     "ignoreFiles": [
       "docs/buenas-practicas.md"
@@ -277,7 +277,7 @@
       "docs/arnes.md"
     ],
     "ignoreMarker": "linkcheck:ignore",
-    "$commentWeb": "`web/` is the sparse checkout of doctiling-web that CI makes for @doctiling/ui (DOCTILING_UI_DIR); gitignored, never this repo's prose."
+    "$commentWeb": "`studio/` is the sparse checkout of doctiling-studio that CI makes for @doctiling/ui (DOCTILING_UI_DIR); gitignored, never this repo's prose."
   },
   "status": {
     "file": "STATUS.md",
@@ -330,7 +330,7 @@
           "\\bnueva (feature|funcionalidad|pantalla|p[aá]gina)\\b",
           "\\bspec \\d{3}\\b"
         ],
-        "message": "Feature-sized request → the spec lives in doctiling-web (specs/NNN-*), the host that mounts this package; here only the package changes, with its tests."
+        "message": "Feature-sized request → the spec lives in doctiling-workspace (specs/<project>/NNN-*); doctiling-studio is the host that mounts this package; here only the package changes, with its tests."
       },
       {
         "route": "cicd",

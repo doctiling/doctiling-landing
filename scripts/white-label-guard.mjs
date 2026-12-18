@@ -1,4 +1,4 @@
-// White-label guard (CLAUDE.md of doctiling-web, inherited by the landing): vendor
+// White-label guard (CLAUDE.md of doctiling-studio, inherited by the landing): vendor
 // names must not reach marketing copy.
 //
 // It replaced a stack of `grep -v` filters because the exceptions are scoped by

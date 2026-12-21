@@ -14,6 +14,7 @@ import { COMPARE_FAQ_KEYS, COMPARE_SLUGS, type CompareSlug } from './compare';
 import { USE_CASE_FAQ_KEYS, USE_CASE_SLUGS, type UseCaseSlug } from './use-cases';
 import { GUIDES, GUIDE_FAQ_KEYS, GUIDE_SLUGS, type GuideSlug } from './guides';
 import { SOCIAL_PROFILES } from './social';
+import { ACADEMY_URL } from './academy';
 
 // Search-engine surface of every landing page: metadata (title, description,
 // canonical + hreflang, Open Graph, Twitter) and the JSON-LD graphs. Server
@@ -343,6 +344,7 @@ export const OG_LOCALES: Record<LandingLocale, readonly string[]> = {
  */
 export const ORG_PROFILES: readonly string[] = [
   'https://github.com/doctiling',
+  ACADEMY_URL,
   ...SOCIAL_PROFILES.map((p) => p.url),
 ];
 

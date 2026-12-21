@@ -100,6 +100,11 @@ export interface LandingHost {
    * Optional (doctiling-web#544): the support base's public chat the home's Soporte talks to,
    * answering in place. Without it Soporte hands the question to the studio (`?help=…&send=1`).
    */
+  /**
+   * Optional (spec landing 010): Doctiling Academy's address. Given, the nav, the footer, the guides and the
+   * home link to it; absent (another edition), the academy is not mentioned.
+   */
+  academyUrl?: string;
   supportChat?: {
     endpoint: string;
     /** The support wiki: a citation `doc:<id>` opens `<docsUrl>?doc=<id>`. Without it the title shows unlinked. */

@@ -249,7 +249,8 @@
       },
       "signin": "Iniciar sesión",
       "openApp": "Abrir estudio",
-      "resources": "Recursos"
+      "resources": "Recursos",
+      "academy": "Academia"
     },
     "hero": {
       "videoTitle": "Video demo de Doctiling",
@@ -846,7 +847,8 @@
         "contact": "Contacto",
         "useCases": "Casos de uso",
         "compare": "Comparativas",
-        "guides": "Guías"
+        "guides": "Guías",
+        "learn": "Aprende"
       },
       "useCases": {
         "legal": "IA para equipos legales",
@@ -1833,6 +1835,14 @@
       "faqPricing": "Depende de si eres una persona o una empresa. Una persona paga su cuenta en el estudio compartido: {pBasic} al mes en el plan Básico, {pAdvanced} en Avanzado o {pMax} en Máximo, todo incluido. Una empresa paga desde {studio} al mes por su estudio privado, más el plan de cada persona: Básico {cBasic}, Avanzado {cAdvanced} o Máximo {cMax}. Cada plan trae un saldo de IA en pesos ({aiBasic}, {aiAdvanced} o {aiMax} al mes, que rinde cerca de 150, 500 o 1.500 consultas); si se gasta, recargas desde {topup} y ese mismo valor queda de saldo. Si la empresa conecta su propia IA, el plan baja a {ownBasic}, {ownAdvanced} o {ownMax}. También puedes empezar gratis, con registro inmediato y crédito de IA incluido, y hay una licencia para correrlo en tu infraestructura. Son los precios en pesos del mes en curso, sin impuestos; se actualizan el primer día de cada mes con la tasa del mes.",
       "faqQueries": "Una consulta es una petición a la IA: una pregunta al agente, un documento generado, una tarea programada o la búsqueda en tus documentos. Tu plan no trae un número fijo de consultas sino un saldo de IA en pesos, y cada consulta descuenta lo que costó: las sencillas gastan poco y las grandes, más. Si el saldo se acaba, la IA se pausa hasta el día 1 o recargas desde {topup}; el resto del estudio sigue funcionando.",
       "compare": "Gratis para empezar, con registro inmediato, y self-hosted con licencia de uso. Una persona, desde {pBasic} COP al mes todo incluido; una empresa, desde {studio} COP al mes por su estudio privado más el plan de cada persona, desde {cBasic} COP con IA incluida o {ownBasic} COP con su propia IA. Son los precios en pesos del mes en curso."
+    },
+    "academy": {
+      "name": "Doctiling Academy",
+      "home": "¿Empiezas con IA para documentos? Aprende gratis en Doctiling Academy",
+      "guide": {
+        "title": "Apréndelo en la academia",
+        "body": "Doctiling Academy tiene una lección gratuita, con video, que profundiza en este tema y muestra cómo lo resuelve Doctiling por dentro."
+      }
     }
   },
   "verticalsPage": {

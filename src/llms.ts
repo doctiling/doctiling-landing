@@ -12,6 +12,7 @@ import { GUIDE_FAQ_KEYS, GUIDE_SECTION_KEYS, GUIDE_SLUGS, paragraphs } from './g
 import { USE_CASE_FAQ_KEYS, USE_CASE_SLUGS } from './use-cases';
 import { COMPARE, COMPARE_FAQ_KEYS, COMPARE_ROW_KEYS, COMPARE_SLUGS } from './compare';
 import { FAQ_KEYS } from './components/faq-keys';
+import { ACADEMY_PATHWAYS, ACADEMY_URL } from './academy';
 
 /** Canonical origin the published files point at. */
 export const LLMS_SITE_URL = 'https://www.doctiling.app';
@@ -44,6 +45,11 @@ function summary(): string[] {
     `Access: ${en.landing.faq.items.free.a} Self-hosting: ${en.landing.control.deployments.local.body}`,
     '',
     'Every page exists in English (/en/) and Spanish (/es/).',
+    '',
+    '## Academy',
+    '',
+    `- [Doctiling Academy](${ACADEMY_URL}): free pathways (in Spanish) on LLMs, embeddings, RAG with citations, agents, MCP and AI safety, each explained with how Doctiling solves it.`,
+    ...ACADEMY_PATHWAYS.map((p) => `- [${p.title}](${ACADEMY_URL}/rutas/${p.id})`),
   ];
 }
 

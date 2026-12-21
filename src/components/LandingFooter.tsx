@@ -8,6 +8,8 @@ import { comparePath, guidePath, useCasePath } from '../routes';
 import { GUIDE_SLUGS } from '../guides';
 import { USE_CASE_SLUGS } from '../use-cases';
 import { SOCIAL_PROFILES } from '../social';
+import { ACADEMY_PATHWAYS } from '../academy';
+import { AcademyLink } from './AcademyLink';
 
 const LINK = 'text-foreground/80 hover:text-foreground';
 const HEADING = 'text-[11px] font-semibold uppercase tracking-widest text-muted-foreground';
@@ -23,12 +25,14 @@ export function LandingFooter({
   appHref: string;
   signinHref: string;
 }) {
-  const { t, href } = useLandingHost();
+  const { t, href, academyUrl } = useLandingHost();
   const supportEmail = t('landing.footer.support.email');
 
   return (
     <footer id="site-footer" className="border-t border-border">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-10 px-5 py-14 sm:px-6 md:grid-cols-3 lg:grid-cols-7 lg:px-10">
+      <div className={`mx-auto grid max-w-7xl grid-cols-2 gap-10 px-5 py-14 sm:px-6 md:grid-cols-3 lg:px-10 ${
+        academyUrl ? 'lg:grid-cols-8' : 'lg:grid-cols-7'
+      }`}>
         <div className="col-span-2 flex flex-col gap-3 md:col-span-3 lg:col-span-1">
           <span className="font-display text-xl">{t('landing.nav.brand')}</span>
           <span className="max-w-[16rem] text-sm leading-relaxed text-muted-foreground">
@@ -81,6 +85,20 @@ export function LandingFooter({
             </Link>
           ))}
         </nav>
+        {academyUrl ? (
+          /* Spec landing 010: the free academy, one step before buying. */
+          <nav aria-label={t('landing.footer.columns.learn')} className="flex flex-col gap-2.5 text-sm">
+            <span className={HEADING}>{t('landing.footer.columns.learn')}</span>
+            <AcademyLink placement="footer" className={LINK}>
+              {t('landing.academy.name')}
+            </AcademyLink>
+            {ACADEMY_PATHWAYS.map(({ id, title }) => (
+              <AcademyLink key={id} path={`/rutas/${id}`} placement="footer" className={LINK}>
+                {title}
+              </AcademyLink>
+            ))}
+          </nav>
+        ) : null}
         <nav aria-label={t('landing.footer.columns.legal')} className="flex flex-col gap-2.5 text-sm">
           <span className={HEADING}>{t('landing.footer.columns.legal')}</span>
           <Link href={href('privacy')} className={LINK}>

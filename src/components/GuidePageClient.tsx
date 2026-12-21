@@ -9,6 +9,8 @@ import { HeroAccessForm } from './HeroAccessForm';
 import { FaqList } from './FaqList';
 import { guidePath, useCasePath } from '../routes';
 import { GUIDES, GUIDE_FAQ_KEYS, GUIDE_SECTION_KEYS, GUIDE_SLUGS, paragraphs, type GuideSlug } from '../guides';
+import { GUIDE_ACADEMY, academyTargetPath } from '../academy';
+import { AcademyLink } from './AcademyLink';
 
 /** Name of the guide CTAs in `cta_click` / `generate_lead` (LandingAnalytics). */
 export const GUIDE_CTA = 'guide_cta';
@@ -18,11 +20,12 @@ export const GUIDE_CTA = 'guide_cta';
 // own; the sections are plain HTML headings and paragraphs, so the whole article
 // is in the server-rendered page without JavaScript.
 export default function GuidePageClient({ slug }: { slug: GuideSlug }) {
-  const { t, locale, isAuthenticated, landingHref } = useLandingHost();
+  const { t, locale, isAuthenticated, landingHref, academyUrl } = useLandingHost();
   const k = (key: string) => `guidesPage.items.${slug}.${key}`;
   const entry = GUIDES[slug];
   const page = guidePath(slug);
   const others = GUIDE_SLUGS.filter((s) => s !== slug);
+  const lesson = GUIDE_ACADEMY[slug];
 
   return (
     <SubPageShell
@@ -69,6 +72,24 @@ export default function GuidePageClient({ slug }: { slug: GuideSlug }) {
           ))}
         </div>
       </article>
+
+      {academyUrl && lesson ? (
+        /* Spec landing 010: the academy lesson that goes deeper on this guide. */
+        <section id="academy" aria-labelledby="academy-title" className="border-b border-border">
+          <div className="mx-auto flex max-w-3xl flex-col gap-3 px-6 py-14 lg:px-10">
+            <MiniTitle id="academy-title">{t('landing.academy.guide.title')}</MiniTitle>
+            <p className="text-base leading-relaxed text-muted-foreground">{t('landing.academy.guide.body')}</p>
+            <AcademyLink
+              path={academyTargetPath(lesson)}
+              placement="guide"
+              className="inline-flex items-center gap-2 font-display text-lg text-accent transition-colors hover:text-foreground"
+            >
+              {lesson.title}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </AcademyLink>
+          </div>
+        </section>
+      ) : null}
 
       <FaqList
         title={t('guidesPage.labels.faq')}

@@ -291,4 +291,16 @@ describe('Product Hunt launch notice', () => {
     expect(screen.queryByText(/landing\.home\.productHunt/)).not.toBeInTheDocument();
     vi.useRealTimers();
   });
+
+  it('links Doctiling Academy from the top navigation when the host gives its address (spec landing 010)', () => {
+    renderWithHost(<LandingClient />, { academyUrl: 'https://doctiling.academy' });
+    const link = screen.getAllByRole('link', { name: /landing\.nav\.academy/ })[0];
+    expect(link.getAttribute('href')).toContain('utm_campaign=nav');
+    expect(link).toHaveAttribute('target', '_blank');
+  });
+
+  it('does not mention the academy without its address', () => {
+    renderWithHost(<LandingClient />);
+    expect(screen.queryByRole('link', { name: /landing\.nav\.academy/ })).toBeNull();
+  });
 });

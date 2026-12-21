@@ -249,7 +249,8 @@
       },
       "signin": "Sign in",
       "openApp": "Open studio",
-      "resources": "Resources"
+      "resources": "Resources",
+      "academy": "Academy"
     },
     "hero": {
       "videoTitle": "Doctiling demo video",
@@ -846,7 +847,8 @@
         "contact": "Contact",
         "useCases": "Use cases",
         "compare": "Comparisons",
-        "guides": "Guides"
+        "guides": "Guides",
+        "learn": "Learn"
       },
       "useCases": {
         "legal": "AI for legal teams",
@@ -1833,6 +1835,14 @@
       "faqPricing": "It depends on whether you are a person or a company. A person pays for their account in the shared studio: {pBasic} a month on Basic, {pAdvanced} on Advanced or {pMax} on Max, all included. A company pays from {studio} a month for its private studio, plus each person’s plan: Basic {cBasic}, Advanced {cAdvanced} or Max {cMax}. Each plan comes with an AI balance in pesos ({aiBasic}, {aiAdvanced} or {aiMax} a month, enough for about 150, 500 or 1,500 queries); if it runs out, you top up from {topup} and get that same amount as balance. If the company connects its own AI, the plan drops to {ownBasic}, {ownAdvanced} or {ownMax}. You can also start free, with instant sign-up and AI credit included, and there is a license to run it on your infrastructure. These are the peso prices of the current month, before taxes; they are updated on the first day of each month with the rate of the month.",
       "faqQueries": "A query is one request to the AI: a question to the agent, a generated document, a scheduled task or a search in your documents. Your plan does not come with a fixed number of queries but with an AI balance in pesos, and each query takes what it cost: simple ones take little, big ones more. If the balance runs out, AI pauses until the 1st or you top up from {topup}; the rest of the studio keeps working.",
       "compare": "Free to start with instant sign-up, and self-hosted under a usage license. One person, from {pBasic} a month all included; a company, from {studio} a month for its private studio plus each person’s plan, from {cBasic} with AI included or {ownBasic} with its own AI. Charged in Colombian pesos, at the price of the current month."
+    },
+    "academy": {
+      "name": "Doctiling Academy (Spanish)",
+      "home": "New to AI for documents? Learn for free at Doctiling Academy (in Spanish)",
+      "guide": {
+        "title": "Learn it at the academy",
+        "body": "Doctiling Academy has a free lesson, with video and in Spanish, that goes deeper on this topic and shows how Doctiling solves it inside."
+      }
     }
   },
   "verticalsPage": {

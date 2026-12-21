@@ -15,6 +15,7 @@ import {
 import { SELF_HOST_HASH } from './TiersSection';
 import { LandingFooter } from './LandingFooter';
 import { HomeComposer, HomeDoors } from './HomeComposer';
+import { AcademyLink } from './AcademyLink';
 
 const SECTION = 'mx-auto max-w-7xl px-5 sm:px-6 lg:px-10';
 const NAV_LINK =
@@ -107,6 +108,9 @@ export default function LandingClient() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            <AcademyLink placement="nav" className={`${NAV_LINK} inline-flex items-center gap-1`}>
+              {t('landing.nav.academy')} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </AcademyLink>
           </nav>
           <div className="flex shrink-0 items-center gap-2">
             <div
@@ -198,6 +202,14 @@ export default function LandingClient() {
             <div className="landing-enter mt-12" style={{ animationDelay: '320ms' }}>
               <HomeDoors />
             </div>
+          )}
+          {!chatting && (
+            <AcademyLink
+              placement="home"
+              className="landing-enter mt-10 rounded-full border border-border bg-card px-4 py-1.5 text-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {t('landing.academy.home')} →
+            </AcademyLink>
           )}
         </div>
       </section>

@@ -14,6 +14,8 @@ export const LANDING_EVENTS = {
   videoPlay: 'video_play',
   /** A self-host install command was copied. */
   selfHostCopy: 'self_host_copy',
+  /** A link to Doctiling Academy (spec landing 010); `placement` says where it was. */
+  academyClick: 'academy_click',
 } as const;
 
 export type LandingEventName = (typeof LANDING_EVENTS)[keyof typeof LANDING_EVENTS];

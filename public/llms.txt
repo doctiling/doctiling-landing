@@ -10,6 +10,11 @@ Access: Sign up with your email or Google account and get free AI credit to try 
 
 Every page exists in English (/en/) and Spanish (/es/).
 
+## Mobile app
+
+- [Doctiling on App Store](https://apps.apple.com/app/id6842222743): free app for iOS.
+- [Doctiling on Google Play](https://play.google.com/store/apps/details?id=app.velyne.doctiling): free app for Android.
+
 ## Academy
 
 - [Doctiling Academy](https://doctiling.academy): free pathways (in Spanish) on LLMs, embeddings, RAG with citations, agents, MCP and AI safety, each explained with how Doctiling solves it.

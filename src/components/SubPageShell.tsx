@@ -6,6 +6,8 @@ import { useLandingHost } from '../host';
 import { Button } from '@doctiling/ui/atoms/button';
 import { Display, MiniTitle } from '@doctiling/ui/atoms/typography';
 import { Reveal } from './Reveal';
+import { SocialLinks } from './SocialLinks';
+import { StoreLinks } from './StoreLinks';
 
 type SiblingLink = { href: string; label: string };
 
@@ -126,6 +128,10 @@ export function SubPageShell({
           <Link href={landingHref('faq')} className="hover:text-foreground">
             {t('landing.nav.links.faq')}
           </Link>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 lg:ml-auto">
+            <StoreLinks compact />
+            <SocialLinks />
+          </div>
         </div>
       </footer>
     </main>

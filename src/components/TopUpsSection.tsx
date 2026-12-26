@@ -1,12 +1,18 @@
 'use client';
 
+import { CalendarCheck, Gauge, Play, Wallet } from 'lucide-react';
 import { useLandingText } from '../host';
 import { Reveal } from './Reveal';
 
 // How the monthly AI balance runs out and is topped up: four steps and the four
 // amounts, the minimum first. It used to sit under the plans on the home page;
 // it now lives on /pricing and the plans link here (`#top-ups`).
-const TOPUP_STEP_KEYS = ['s1', 's2', 's3', 's4'] as const;
+const TOPUP_STEPS = [
+  { key: 's1', Icon: Gauge },
+  { key: 's2', Icon: Wallet },
+  { key: 's3', Icon: Play },
+  { key: 's4', Icon: CalendarCheck },
+] as const;
 const PACK_KEYS = ['p50', 'p200', 'p500', 'p1000'] as const;
 
 export function TopUpsSection() {
@@ -22,9 +28,12 @@ export function TopUpsSection() {
           </div>
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
             <ol className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
-              {TOPUP_STEP_KEYS.map((s, i) => (
+              {TOPUP_STEPS.map(({ key: s, Icon }, i) => (
                 <li key={s} className="border-t border-border pt-4">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{i + 1}</span>
+                  <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                    <Icon className="size-4 text-accent" aria-hidden="true" />
+                    {i + 1}
+                  </span>
                   <p className="mt-1 font-display text-xl leading-snug">{t(`landing.tiers.topups.steps.${s}.title`)}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {t(`landing.tiers.topups.steps.${s}.body`)}

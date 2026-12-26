@@ -12,6 +12,7 @@ import { GUIDE_FAQ_KEYS, GUIDE_SECTION_KEYS, GUIDE_SLUGS, paragraphs } from './g
 import { USE_CASE_FAQ_KEYS, USE_CASE_SLUGS } from './use-cases';
 import { COMPARE, COMPARE_FAQ_KEYS, COMPARE_ROW_KEYS, COMPARE_SLUGS } from './compare';
 import { FAQ_KEYS } from './components/faq-keys';
+import { STORE_APPS } from './apps';
 import { ACADEMY_PATHWAYS, ACADEMY_URL } from './academy';
 
 /** Canonical origin the published files point at. */
@@ -45,6 +46,10 @@ function summary(): string[] {
     `Access: ${en.landing.faq.items.free.a} Self-hosting: ${en.landing.control.deployments.local.body}`,
     '',
     'Every page exists in English (/en/) and Spanish (/es/).',
+    '',
+    '## Mobile app',
+    '',
+    ...STORE_APPS.map((app) => `- [Doctiling on ${app.label}](${app.url}): free app for ${app.os}.`),
     '',
     '## Academy',
     '',

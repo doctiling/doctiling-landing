@@ -5,12 +5,14 @@
  * footer does not pull the SEO module into its bundle.
  */
 export interface SocialProfile {
+  /** Its mark in components/BrandIcon. */
+  readonly icon: 'youtube' | 'x' | 'facebook';
   readonly label: string;
   readonly url: string;
 }
 
 export const SOCIAL_PROFILES: readonly SocialProfile[] = [
-  { label: 'YouTube', url: 'https://www.youtube.com/@doctiling' },
-  { label: 'X', url: 'https://x.com/doctiling' },
-  { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597137983933' },
+  { icon: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@doctiling' },
+  { icon: 'x', label: 'X', url: 'https://x.com/doctiling' },
+  { icon: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597137983933' },
 ];

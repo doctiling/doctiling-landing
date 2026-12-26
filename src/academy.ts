@@ -39,7 +39,7 @@ export const GUIDE_ACADEMY: Record<GuideSlug, AcademyTarget> = {
   'private-ai-knowledge-base': { kind: 'lesson', id: 'modelos-locales', title: 'Modelos locales vs. modelos por API' },
 };
 
-export type AcademyPlacement = 'nav' | 'footer' | 'guide' | 'home';
+export type AcademyPlacement = 'nav' | 'footer' | 'guide' | 'home' | 'search';
 
 export const academyTargetPath = (target: AcademyTarget): string =>
   target.kind === 'lesson' ? `/lecciones/${target.id}` : `/rutas/${target.id}`;

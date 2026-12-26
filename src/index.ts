@@ -62,6 +62,8 @@ export { GUIDE_SLUGS, GUIDES, isGuideSlug, type GuideSlug } from './guides';
 
 export { buildSearchIndex, searchEntries, type SearchEntry, type SearchHit, type SearchKind } from './search';
 
+export { STORE_APPS, MOBILE_APP_ID, type StoreApp } from './apps';
+
 export { llmsTxt, llmsFullTxt, LLMS_SITE_URL } from './llms';
 
 export {

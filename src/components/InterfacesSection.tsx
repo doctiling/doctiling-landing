@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { MessageSquare, PanelsTopLeft, Plug, Smartphone } from 'lucide-react';
 import { H2, MiniTitle } from '@doctiling/ui/atoms/typography';
 import { BrowserFrame } from '@doctiling/ui/molecules/browser-frame';
 import { cn } from '@doctiling/ui/cn';
 import { useLandingText } from '../host';
 import { Reveal } from './Reveal';
+import { StoreLinks } from './StoreLinks';
 import { ConnectDiagram } from './landing-diagrams';
 
 // One knowledge base, four surfaces. Studio, chat and mobile are real captures
@@ -13,10 +15,10 @@ import { ConnectDiagram } from './landing-diagrams';
 // dev.db, answers generated live by the agent); the MCP tab is a terminal
 // transcript drawn in HTML so the tool call stays legible at any width.
 const SURFACES = [
-  { key: 'studio', shot: '/screenshots/nortera-studio.webp' },
-  { key: 'chat', shot: '/screenshots/nortera-chat.webp' },
-  { key: 'mcp', shot: null },
-  { key: 'mobile', shot: '/screenshots/nortera-mobile-chat.webp' },
+  { key: 'studio', Icon: PanelsTopLeft, shot: '/screenshots/nortera-studio.webp' },
+  { key: 'chat', Icon: MessageSquare, shot: '/screenshots/nortera-chat.webp' },
+  { key: 'mcp', Icon: Plug, shot: null },
+  { key: 'mobile', Icon: Smartphone, shot: '/screenshots/nortera-mobile-chat.webp' },
 ] as const;
 
 type SurfaceKey = (typeof SURFACES)[number]['key'];
@@ -187,7 +189,7 @@ export function InterfacesSection() {
             aria-label={t('landing.anywhere.tablistLabel')}
             className="mx-auto mb-8 flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-border bg-card p-1"
           >
-            {SURFACES.map(({ key }) => {
+            {SURFACES.map(({ key, Icon }) => {
               const selected = key === surface.key;
               return (
                 <button
@@ -203,7 +205,10 @@ export function InterfacesSection() {
                     selected ? 'bg-accent text-accent-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
-                  {t(`landing.anywhere.${key}.tab`)}
+                  <span className="inline-flex items-center gap-2">
+                    <Icon className="size-4" aria-hidden="true" />
+                    {t(`landing.anywhere.${key}.tab`)}
+                  </span>
                   {selected && autoplay && (
                     <span
                       className="absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-accent-foreground/70"
@@ -248,6 +253,7 @@ export function InterfacesSection() {
           <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
             {t(`landing.anywhere.${surface.key}.body`)}
           </p>
+          {surface.key === 'mobile' && <StoreLinks compact className="mt-5 justify-center" />}
         </div>
       </div>
     </section>

@@ -245,7 +245,8 @@
         "pricing": "Pricing and top-ups",
         "how": "How it works",
         "security": "Security",
-        "enterprise": "For companies"
+        "enterprise": "For companies",
+        "app": "Mobile app"
       },
       "signin": "Sign in",
       "openApp": "Open studio",
@@ -813,6 +814,10 @@
         "billing": {
           "q": "How do I pay, and can I cancel?",
           "a": "You are invoiced every month in pesos and charged automatically to the payment method you register. You can pay the year up front and get two months free, and cancel whenever you want, with no penalty; we keep your information for 60 days."
+        },
+        "app": {
+          "q": "Is there a mobile app?",
+          "a": "Yes. The Doctiling app is on the App Store (iPhone) and Google Play (Android), and it is free to download. You get in with Google or Apple, with a link or by scanning a QR code; you ask your bases and open the source of every answer, record notes that are transcribed, and upload documents or photos. You need a Doctiling knowledge base or a shared link."
         }
       }
     },
@@ -857,7 +862,8 @@
         "finance": "AI for finance",
         "research": "AI for research",
         "engineering-teams": "AI for engineering teams"
-      }
+      },
+      "social": "Social media"
     },
     "subnav": {
       "requestAccess": "Start free",
@@ -1769,12 +1775,12 @@
       },
       "placeholder": {
         "new": "What is your new base called? E.g. Supplier contracts",
-        "search": "Search guides, pricing, use cases and questions…",
+        "search": "Search pricing, security, mobile app, guides…",
         "support": "Type your question for the support agent…"
       },
       "hint": {
         "new": "We take you to the studio. No account? Sign up free.",
-        "search": "Search by title and content · ⌘K from anywhere",
+        "search": "↑ ↓ to move · Enter to open · ⌘K from anywhere",
         "support": "The Doctiling support agent answers from its guides."
       },
       "run": {
@@ -1790,13 +1796,16 @@
         "guide": "Guide",
         "useCase": "Use case",
         "compare": "Comparison",
-        "faq": "Question"
+        "faq": "Question",
+        "app": "App",
+        "academy": "Academy"
       },
       "pills": {
         "enterprise": "For companies",
         "pricing": "Pricing",
         "selfHost": "Self-host",
-        "guides": "Guides and cases"
+        "guides": "Guides and cases",
+        "app": "Mobile app"
       },
       "support": {
         "waiting": "Searching the support guides…",
@@ -1809,7 +1818,23 @@
         "source": "the guide",
         "followups": "Keep going with"
       },
-      "suggested": "Use cases"
+      "suggested": "Use cases",
+      "entries": {
+        "contact": {
+          "title": "Contact and guided demo",
+          "body": "Write to support@doctiling.app or ask for a demo for you, your team or your company."
+        },
+        "signin": {
+          "body": "Enter your studio or create your free account."
+        },
+        "privacy": {
+          "body": "What data we process, what for and how to exercise your rights."
+        },
+        "terms": {
+          "body": "The conditions for using the service."
+        }
+      },
+      "results": "{n} results"
     },
     "month": {
       "line": "Prices for {month}: valid until {until}. Rate of the month: {rate} pesos per US dollar.",
@@ -1843,6 +1868,24 @@
         "title": "Learn it at the academy",
         "body": "Doctiling Academy has a free lesson, with video and in Spanish, that goes deeper on this topic and shows how Doctiling solves it inside."
       }
+    },
+    "apps": {
+      "eyebrow": "mobile app",
+      "title": "Your documents, on your phone too.",
+      "lede": "The Doctiling app is live on the App Store and Google Play. Sign in with Google or Apple, or scan a QR code, and ask your bases from wherever you are.",
+      "features": {
+        "ask": "Ask in your own words and open the source of every answer.",
+        "notes": "Record a note: it is transcribed and kept in chapters inside your base.",
+        "photo": "Take a photo of an invoice or a form and say what to do with it.",
+        "upload": "Upload PDF, Word, Excel or photos and review what was read before saving."
+      },
+      "stores": {
+        "appStore": "Download on the",
+        "googlePlay": "Get it on"
+      },
+      "note": "Free download for iPhone and Android.",
+      "chatAlt": "Chat in the Doctiling app: it answers what the warranty covers from the product manual.",
+      "homeAlt": "Home of the Doctiling app with a person's bases, wikis and chats."
     }
   },
   "verticalsPage": {

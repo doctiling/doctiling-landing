@@ -12,5 +12,6 @@ export const FAQ_KEYS = [
   'queries',
   'billing',
   'mcp',
+  'app',
   'langs',
 ] as const;

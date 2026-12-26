@@ -10,6 +10,11 @@ Access: Sign up with your email or Google account and get free AI credit to try 
 
 Every page exists in English (/en/) and Spanish (/es/).
 
+## Mobile app
+
+- [Doctiling on App Store](https://apps.apple.com/app/id6842222743): free app for iOS.
+- [Doctiling on Google Play](https://play.google.com/store/apps/details?id=app.velyne.doctiling): free app for Android.
+
 ## Academy
 
 - [Doctiling Academy](https://doctiling.academy): free pathways (in Spanish) on LLMs, embeddings, RAG with citations, agents, MCP and AI safety, each explained with how Doctiling solves it.
@@ -133,6 +138,10 @@ You are invoiced every month in pesos and charged automatically to the payment m
 **What is MCP and why should I care?**
 
 Model Context Protocol is an open standard that lets external AI tools read from a data source. With Doctiling you can expose a knowledge base through a scoped, revocable, read-only token, so the desktop AI tools your team already uses can query your documents as a source of truth.
+
+**Is there a mobile app?**
+
+Yes. The Doctiling app is on the App Store (iPhone) and Google Play (Android), and it is free to download. You get in with Google or Apple, with a link or by scanning a QR code; you ask your bases and open the source of every answer, record notes that are transcribed, and upload documents or photos. You need a Doctiling knowledge base or a shared link.
 
 **Does it work in Spanish?**
 
@@ -692,6 +701,10 @@ Se factura cada mes en pesos y se cobra automáticamente al medio de pago que re
 **¿Qué es MCP y por qué debería importarme?**
 
 Model Context Protocol es un estándar abierto que permite a herramientas de IA externas leer una fuente de datos. Con Doctiling puedes exponer una base de conocimiento mediante un token acotado, revocable y de solo lectura, para que las herramientas de IA de escritorio que tu equipo ya usa consulten tus documentos como fuente de verdad.
+
+**¿Hay una app para el celular?**
+
+Sí. La app de Doctiling está en App Store (iPhone) y Google Play (Android), y la descarga es gratuita. Entras con Google o Apple, con un enlace o escaneando un código QR; preguntas a tus bases y abres la fuente de cada respuesta, grabas notas que se transcriben y subes documentos o fotos. Necesitas una base de conocimiento de Doctiling o un enlace compartido.
 
 **¿Funciona en español?**
 

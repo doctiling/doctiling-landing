@@ -2,10 +2,38 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUp, BookOpen, Building2, CornerDownLeft, LifeBuoy, MessageCircleQuestion, Plus, RotateCcw, Search, Server, Tag } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  ArrowUp,
+  BookOpen,
+  Briefcase,
+  Building2,
+  CircleHelp,
+  Code,
+  CornerDownLeft,
+  FileText,
+  GraduationCap,
+  Landmark,
+  LifeBuoy,
+  MessageCircleQuestion,
+  Microscope,
+  Plus,
+  RotateCcw,
+  Scale,
+  Search,
+  Server,
+  Smartphone,
+  Stethoscope,
+  Tag,
+  type LucideIcon,
+} from 'lucide-react';
 import { cn } from '@doctiling/ui/cn';
 import { useLandingHost } from '../host';
-import { buildSearchIndex, searchEntries, tokens } from '../search';
+import { buildSearchIndex, highlight, searchEntries, snippet, tokens, type SearchEntry, type SearchKind, type TextPart } from '../search';
+import { MOBILE_APP_ID } from '../apps';
+import { LANDING_EVENTS } from '../analytics';
+import { useCasePath } from '../routes';
+import type { UseCaseSlug } from '../use-cases';
 import { SELF_HOST_HASH } from './TiersSection';
 import { useSupportChat } from './use-support-chat';
 import { SupportAnswer, splitFollowups } from './SupportAnswer';
@@ -23,6 +51,38 @@ const MODES: { key: ComposerMode; Icon: typeof Search }[] = [
   { key: 'support', Icon: MessageCircleQuestion },
 ];
 
+const KIND_ICONS: Record<SearchKind, LucideIcon> = {
+  page: FileText,
+  guide: BookOpen,
+  useCase: Briefcase,
+  compare: ArrowLeftRight,
+  faq: CircleHelp,
+  app: Smartphone,
+  academy: GraduationCap,
+};
+
+const USE_CASE_ICONS: Record<UseCaseSlug, LucideIcon> = {
+  legal: Scale,
+  consulting: Briefcase,
+  healthcare: Stethoscope,
+  finance: Landmark,
+  research: Microscope,
+  'engineering-teams': Code,
+};
+const ICON_BY_PATH = new Map<string, LucideIcon>(
+  Object.entries(USE_CASE_ICONS).map(([slug, Icon]) => [useCasePath(slug as UseCaseSlug), Icon]),
+);
+const iconFor = (entry: SearchEntry): LucideIcon => ICON_BY_PATH.get(entry.path) ?? KIND_ICONS[entry.kind];
+
+/** Matched words in bold; `mark` would bring the browser's yellow. */
+function Marked({ parts }: { parts: TextPart[] }) {
+  return (
+    <>
+      {parts.map((p, i) => (p.hit ? <strong key={i} className="font-semibold text-accent">{p.text}</strong> : p.text))}
+    </>
+  );
+}
+
 const NAME_MAX = 120;
 const QUESTION_MAX = 500;
 
@@ -33,7 +93,7 @@ export function withQuery(base: string, key: string, value: string): string {
 
 /** `onChattingChange`: the page hides its hero while a support conversation is open. */
 export function HomeComposer({ onChattingChange }: { onChattingChange?: (chatting: boolean) => void } = {}) {
-  const { t, locale, href, supportChat, recaptchaSiteKey, monthPrices } = useLandingHost();
+  const { t, locale, href, supportChat, recaptchaSiteKey, monthPrices, academyUrl, track } = useLandingHost();
   // The captcha script loads only where Soporte can answer in place.
   const chat = useSupportChat({
     endpoint: supportChat?.endpoint ?? '',
@@ -46,10 +106,13 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  const index = useMemo(() => buildSearchIndex(locale, monthPrices), [locale, monthPrices]);
+  const index = useMemo(() => buildSearchIndex(locale, monthPrices, { academyUrl }), [locale, monthPrices, academyUrl]);
   const query = text.trim();
   const hits = useMemo(() => (mode === 'search' ? searchEntries(index, query) : []), [index, mode, query]);
-  const pageHref = (path: string) => `/${locale}/${path}`;
+  const entryHref = (e: SearchEntry) => e.url ?? (e.route ? href(e.route) : `/${locale}/${e.path}`);
+  const openAcademy = (e: SearchEntry) => {
+    if (e.kind === 'academy') track(LANDING_EVENTS.academyClick, { placement: 'search' });
+  };
   // Before anything is typed, search offers the use cases: the questions most visitors come with.
   const suggested = useMemo(() => index.filter((e) => e.kind === 'useCase'), [index]);
 
@@ -73,7 +136,7 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
   };
 
   const target = (): string | null => {
-    if (mode === 'search') return hits[active] ? pageHref(hits[active].path) : null;
+    if (mode === 'search') return hits[active] ? entryHref(hits[active]) : null;
     if (!query) return null;
     if (mode === 'new') return withQuery(href('app'), 'new', query.slice(0, NAME_MAX));
     // `send=1`: the person already asked here, so the studio sends it on arrival (doctiling-web#542).
@@ -91,7 +154,9 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
       void chat.ask(query.slice(0, QUESTION_MAX));
       return;
     }
-    if (destination) window.location.assign(destination);
+    if (!destination) return;
+    if (mode === 'search') openAcademy(hits[active]);
+    window.location.assign(destination);
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -99,11 +164,21 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
     if (mode === 'search' && step && hits.length > 0) {
       e.preventDefault();
       setActive((i) => (i + step + hits.length) % hits.length);
+    } else if (mode === 'search' && e.key === 'Escape' && text) {
+      e.preventDefault();
+      setText('');
+      setActive(0);
     } else if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       submit();
     }
   };
+
+  // Arrow keys can move past the fold of the list: keep the active result in sight.
+  const listRef = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    listRef.current?.children[active]?.scrollIntoView?.({ block: 'nearest' });
+  }, [active]);
 
   const showEmpty = mode === 'search' && tokens(query).length > 0 && hits.length === 0;
   const RunIcon = mode === 'search' ? CornerDownLeft : ArrowUp;
@@ -303,50 +378,68 @@ export function HomeComposer({ onChattingChange }: { onChattingChange?: (chattin
   return (
     <div className="w-full">
       {composer}
+      <p role="status" className="sr-only">
+        {hits.length > 0 ? t('landing.home.results', { n: hits.length }) : ''}
+      </p>
       {hits.length > 0 ? (
         <ul
+          ref={listRef}
           className="landing-card mt-2 flex max-h-[22rem] flex-col gap-0.5 overflow-y-auto p-1.5"
           data-testid="home-search-results"
         >
-          {hits.map((hit, i) => (
-            <li key={hit.path}>
-              <Link
-                href={pageHref(hit.path)}
-                onMouseEnter={() => setActive(i)}
-                className={cn(
-                  'flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors',
-                  i === active ? 'bg-primary/10' : 'hover:bg-primary/5',
-                )}
-              >
-                <span className="mt-0.5 shrink-0 rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-medium text-primary">
-                  {t(`landing.home.kinds.${hit.kind}`)}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium text-foreground">{hit.title}</span>
-                  <span className="block truncate text-xs text-muted-foreground">{hit.body}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
+          {hits.map((hit, i) => {
+            const Icon = iconFor(hit);
+            return (
+              <li key={hit.path}>
+                <Link
+                  href={entryHref(hit)}
+                  onClick={() => openAcademy(hit)}
+                  onMouseEnter={() => setActive(i)}
+                  className={cn(
+                    'flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors',
+                    i === active ? 'bg-primary/10' : 'hover:bg-primary/5',
+                  )}
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/15 text-accent">
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium text-foreground">
+                      <Marked parts={highlight(hit.title, query)} />
+                    </span>
+                    <span className="block truncate text-xs text-muted-foreground">
+                      <Marked parts={snippet(hit.body, query)} />
+                    </span>
+                  </span>
+                  <span className="hidden shrink-0 text-[11px] text-muted-foreground sm:inline">
+                    {t(`landing.home.kinds.${hit.kind}`)}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       ) : mode === 'search' && !query ? (
         <div className="landing-card mt-2 p-1.5" data-testid="home-search-suggested">
           <p className="px-3 pb-1 pt-2 text-xs font-medium text-muted-foreground">{t('landing.home.suggested')}</p>
           <ul className="grid grid-cols-1 gap-0.5 sm:grid-cols-2">
-            {suggested.map((entry) => (
-              <li key={entry.path} className="min-w-0">
-                <Link
-                  href={pageHref(entry.path)}
-                  className="flex items-start gap-2.5 rounded-xl px-3 py-2.5 transition-colors hover:bg-primary/5"
-                >
-                  <BookOpen className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium text-foreground">{entry.title}</span>
-                    <span className="block truncate text-xs text-muted-foreground">{entry.body}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
+            {suggested.map((entry) => {
+              const Icon = iconFor(entry);
+              return (
+                <li key={entry.path} className="min-w-0">
+                  <Link
+                    href={entryHref(entry)}
+                    className="flex items-start gap-2.5 rounded-xl px-3 py-2.5 transition-colors hover:bg-primary/5"
+                  >
+                    <Icon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-medium text-foreground">{entry.title}</span>
+                      <span className="block truncate text-xs text-muted-foreground">{entry.body}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ) : (
@@ -371,6 +464,7 @@ export function HomeDoors() {
     { href: `/${locale}/pricing`, Icon: Tag, label: t('landing.home.pills.pricing') },
     { href: `/${locale}/pricing${SELF_HOST_HASH}`, Icon: Server, label: t('landing.home.pills.selfHost') },
     { href: `/${locale}/verticals`, Icon: BookOpen, label: t('landing.home.pills.guides') },
+    { href: `/${locale}/landing#${MOBILE_APP_ID}`, Icon: Smartphone, label: t('landing.home.pills.app') },
   ];
   return (
     <nav aria-label={t('landing.home.pills.enterprise')} className="flex flex-wrap justify-center gap-3">

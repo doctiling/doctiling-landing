@@ -2,7 +2,19 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import {
+  ArrowUpRight,
+  BookOpenCheck,
+  Briefcase,
+  ChevronDown,
+  CircleHelp,
+  Files,
+  PieChart,
+  Plug,
+  Server,
+  Smartphone,
+  Workflow,
+} from 'lucide-react';
 import { useLandingHost } from '../host';
 import { Button } from '@doctiling/ui/atoms/button';
 import { Display } from '@doctiling/ui/atoms/typography';
@@ -16,8 +28,11 @@ import { SELF_HOST_HASH } from './TiersSection';
 import { LandingFooter } from './LandingFooter';
 import { HomeComposer, HomeDoors } from './HomeComposer';
 import { AcademyLink } from './AcademyLink';
+import { MobileAppSection } from './MobileAppSection';
+import { MOBILE_APP_ID } from '../apps';
 
 const SECTION = 'mx-auto max-w-7xl px-5 sm:px-6 lg:px-10';
+const MENU_ICON = 'size-4 text-primary';
 const NAV_LINK =
   'whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-foreground/75 transition-colors hover:bg-card hover:text-foreground';
 
@@ -70,19 +85,40 @@ export default function LandingClient() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="rounded-xl">
                 <DropdownMenuItem asChild>
-                  <Link href={`/${locale}/product`}>{t('landing.nav.links.how')}</Link>
+                  <Link href={`/${locale}/product`}>
+                    <Workflow className={MENU_ICON} aria-hidden="true" />
+                    {t('landing.nav.links.how')}
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href={`/${locale}/documents`}>{t('landing.nav.links.docTypes')}</Link>
+                  <Link href={`/${locale}/documents`}>
+                    <Files className={MENU_ICON} aria-hidden="true" />
+                    {t('landing.nav.links.docTypes')}
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href={`/${locale}/documents#agent-output`}>{t('landing.nav.links.agentOutput')}</Link>
+                  <Link href={`/${locale}/documents#agent-output`}>
+                    <PieChart className={MENU_ICON} aria-hidden="true" />
+                    {t('landing.nav.links.agentOutput')}
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href={`/${locale}/connect`}>{t('landing.nav.links.connect')}</Link>
+                  <Link href={`/${locale}/connect`}>
+                    <Plug className={MENU_ICON} aria-hidden="true" />
+                    {t('landing.nav.links.connect')}
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href={`/${locale}/verticals`}>{t('landing.nav.links.verticals')}</Link>
+                  <Link href={`/${locale}/verticals`}>
+                    <Briefcase className={MENU_ICON} aria-hidden="true" />
+                    {t('landing.nav.links.verticals')}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href={`/${locale}/landing#${MOBILE_APP_ID}`}>
+                    <Smartphone className={MENU_ICON} aria-hidden="true" />
+                    {t('landing.nav.links.app')}
+                  </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -98,13 +134,22 @@ export default function LandingClient() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="rounded-xl">
                 <DropdownMenuItem asChild>
-                  <Link href={`/${locale}/documents#evidence`}>{t('landing.nav.links.evidence')}</Link>
+                  <Link href={`/${locale}/documents#evidence`}>
+                    <BookOpenCheck className={MENU_ICON} aria-hidden="true" />
+                    {t('landing.nav.links.evidence')}
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href={`/${locale}/pricing${SELF_HOST_HASH}`}>{t('landing.nav.links.selfHost')}</Link>
+                  <Link href={`/${locale}/pricing${SELF_HOST_HASH}`}>
+                    <Server className={MENU_ICON} aria-hidden="true" />
+                    {t('landing.nav.links.selfHost')}
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href={`/${locale}/faq`}>{t('landing.nav.links.faq')}</Link>
+                  <Link href={`/${locale}/faq`}>
+                    <CircleHelp className={MENU_ICON} aria-hidden="true" />
+                    {t('landing.nav.links.faq')}
+                  </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -215,6 +260,7 @@ export default function LandingClient() {
       </section>
 
       {/* A conversation reads like a chat: nothing under it but the bar. */}
+      {!chatting && <MobileAppSection />}
       {!chatting && <LandingFooter locale={locale} isAuthed={isAuthed} appHref={appHref} signinHref={signinHref} />}
     </main>
   );

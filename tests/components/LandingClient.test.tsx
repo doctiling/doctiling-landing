@@ -57,7 +57,7 @@ describe('LandingClient', () => {
     for (const gone of ['differentiator', 'benchmarks', 'verticals', 'security', 'stack', 'demo', 'faq']) expect(ids).not.toContain(gone);
   });
 
-  it('opens four doors under the bar: companies, pricing, self-host and guides', () => {
+  it('opens five doors under the bar: companies, pricing, self-host, guides and the mobile app', () => {
     renderWithHost(<LandingClient />);
     expect(screen.getByRole('link', { name: 'landing.home.pills.enterprise' })).toHaveAttribute('href', '/es/enterprise');
     expect(screen.getByRole('link', { name: 'landing.home.pills.pricing' })).toHaveAttribute('href', '/es/pricing');

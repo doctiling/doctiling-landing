@@ -15,6 +15,7 @@ import { USE_CASE_FAQ_KEYS, USE_CASE_SLUGS, type UseCaseSlug } from './use-cases
 import { GUIDES, GUIDE_FAQ_KEYS, GUIDE_SLUGS, type GuideSlug } from './guides';
 import { SOCIAL_PROFILES } from './social';
 import { ACADEMY_URL } from './academy';
+import { STORE_APPS } from './apps';
 
 // Search-engine surface of every landing page: metadata (title, description,
 // canonical + hreflang, Open Graph, Twitter) and the JSON-LD graphs. Server
@@ -395,7 +396,7 @@ export function landingMetadata(slug: LandingPagePath, { siteUrl, locale }: Land
   };
 }
 
-/** Organization + WebSite + SoftwareApplication + FAQPage, from the same copy the page renders. */
+/** Organization + WebSite + SoftwareApplication + MobileApplication per store + FAQPage, from the same copy the page renders. */
 export function landingHomeJsonLd({ siteUrl, locale, monthPrices }: LandingSeoContext): Record<string, unknown> {
   const lang = toLandingLocale(locale);
   const copy = LANDING_SEO_COPY.landing[lang];
@@ -441,6 +442,19 @@ export function landingHomeJsonLd({ siteUrl, locale, monthPrices }: LandingSeoCo
         image: ogImage(siteUrl, lang),
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       },
+      // The published mobile app, one node per store.
+      ...STORE_APPS.map((app) => ({
+        '@type': 'MobileApplication',
+        '@id': `${siteUrl}#app-${app.os.toLowerCase()}`,
+        name: 'Doctiling',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: app.os,
+        description: t('landing.apps.lede'),
+        url: app.url,
+        installUrl: app.url,
+        publisher: { '@id': `${siteUrl}#org` },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      })),
       {
         '@type': 'FAQPage',
         '@id': `${url}#faq`,

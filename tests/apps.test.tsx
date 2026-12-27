@@ -12,9 +12,9 @@ class IntersectionObserverMock {
 }
 vi.stubGlobal('IntersectionObserver', IntersectionObserverMock);
 
-import { MOBILE_APP_ID, STORE_APPS } from '../src/apps';
+import { STORE_APPS } from '../src/apps';
 import { SOCIAL_PROFILES } from '../src/social';
-import { MobileAppSection } from '../src/components/MobileAppSection';
+import MobileAppPageClient from '../src/components/MobileAppPageClient';
 import { LandingFooter } from '../src/components/LandingFooter';
 import LandingClient from '../src/components/LandingClient';
 import ConnectPageClient from '../src/components/ConnectPageClient';
@@ -25,7 +25,7 @@ const footerProps = { locale: 'es', isAuthed: false, appHref: '/app', signinHref
 
 describe('the published mobile app', () => {
   it('links both stores with an accessible name, in a new tab', () => {
-    renderWithHost(<MobileAppSection />);
+    renderWithHost(<MobileAppPageClient />);
     for (const { key, label, url } of STORE_APPS) {
       const link = screen.getByRole('link', { name: `landing.apps.stores.${key} ${label}` });
       expect(link).toHaveAttribute('href', url);
@@ -35,19 +35,13 @@ describe('the published mobile app', () => {
   });
 
   it.each(['es', 'en'] as const)('shows captures that ship with the package (%s)', (locale) => {
-    const { container } = renderWithHost(<MobileAppSection />, { locale });
+    const { container } = renderWithHost(<MobileAppPageClient />, { locale });
     const shots = Array.from(container.querySelectorAll('img')).map((i) => i.getAttribute('src') ?? '');
     expect(shots).toHaveLength(2);
     for (const src of shots) {
       expect(src).toContain(`-${locale}.webp`);
       expect(existsSync(resolve(process.cwd(), `public${src}`)), src).toBe(true);
     }
-  });
-
-  it('is on the home, where the search and the menus point', () => {
-    const { container } = renderWithHost(<LandingClient />);
-    expect(container.querySelector(`section#${MOBILE_APP_ID}`)).not.toBeNull();
-    expect(screen.getByRole('link', { name: 'landing.home.pills.app' })).toHaveAttribute('href', `/es/landing#${MOBILE_APP_ID}`);
   });
 
   it('tells search engines and LLMs about each store', () => {

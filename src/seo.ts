@@ -238,6 +238,22 @@ const STATIC_SEO_COPY: Record<LandingSlug, LocalizedCopy> = {
       keywords: ['preguntas frecuentes Doctiling', 'qué es Doctiling', 'base de conocimiento IA gratis', 'precios Doctiling'],
     },
   },
+  'mobile-app': {
+    en: {
+      title: 'Doctiling app for iPhone and Android — ask your documents',
+      description:
+        'The Doctiling app, free on the App Store and Google Play: ask your knowledge bases, open the source of every answer, record notes and upload documents from your phone.',
+      ogAlt: 'Doctiling app for iPhone and Android',
+      keywords: ['Doctiling app', 'AI knowledge base app', 'chat with documents app', 'document AI iPhone', 'document AI Android'],
+    },
+    es: {
+      title: 'App de Doctiling para iPhone y Android — pregunta a tus documentos',
+      description:
+        'La app de Doctiling, gratis en App Store y Google Play: pregunta a tus bases de conocimiento, abre la fuente de cada respuesta, graba notas y sube documentos desde el teléfono.',
+      ogAlt: 'App de Doctiling para iPhone y Android',
+      keywords: ['app Doctiling', 'app base de conocimiento IA', 'app para chatear con documentos', 'IA documentos iPhone', 'IA documentos Android'],
+    },
+  },
   pricing: {
     en: {
       title: 'Doctiling pricing — AI balance and top-ups',

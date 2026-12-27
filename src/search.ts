@@ -5,10 +5,10 @@ import { COMPARE_SLUGS } from './compare';
 import { GUIDE_SLUGS } from './guides';
 import { FAQ_KEYS } from './components/faq-keys';
 import { SEARCH_KEYWORDS } from './search-keywords';
-import { MOBILE_APP_ID } from './apps';
+import { MOBILE_APP_SLUG } from './apps';
 import { ACADEMY_PATHWAYS, academyHref } from './academy';
 import type { LandingRoutes } from './host';
-import { LANDING_COMPARE_SEGMENT, LANDING_GUIDES_SEGMENT, LANDING_HOME_SLUG, LANDING_USE_CASES_SEGMENT } from './routes';
+import { LANDING_COMPARE_SEGMENT, LANDING_GUIDES_SEGMENT, LANDING_USE_CASES_SEGMENT } from './routes';
 
 // The home composer's search (doctiling-landing#43): a lexical index over the landing's own
 // copy, built in the browser from the dictionaries the package already ships. No request, no
@@ -112,7 +112,7 @@ export function buildSearchIndex(locale: LandingLocale, monthPrices: ActiveMonth
       kind: 'app' as const,
       title: t('landing.apps.title'),
       body: t('landing.apps.lede'),
-      path: `${LANDING_HOME_SLUG}#${MOBILE_APP_ID}`,
+      path: MOBILE_APP_SLUG,
     },
     ...SECTIONS.map(([path, title, body]) => ({ kind: 'page' as const, title: t(title), body: t(body), path })),
     ...HOST_PAGES.map(([route, title]) => ({

@@ -71,15 +71,15 @@ describe('finding what people type, not what the copy says', () => {
   const top = (locale: 'es' | 'en', q: string, n = 3) => searchEntries(buildSearchIndex(locale), q, n).map((h) => h.path);
 
   it.each([
-    ['es', 'android', 'landing#mobile-app'],
-    ['es', 'celular', 'landing#mobile-app'],
+    ['es', 'android', 'mobile-app'],
+    ['es', 'celular', 'mobile-app'],
     ['es', 'abogados', 'use-cases/legal'],
     ['es', 'sso', 'enterprise#security'],
     ['es', 'excel', 'documents'],
     ['es', 'contacto', 'pricing#demo'],
     ['es', 'iniciar sesion', 'signin'],
     ['es', 'instalar en mi servidor', 'pricing#self-host'],
-    ['en', 'iphone', 'landing#mobile-app'],
+    ['en', 'iphone', 'mobile-app'],
     ['en', 'login', 'signin'],
     ['en', 'lawyers', 'use-cases/legal'],
   ] as const)('%s: "%s" finds %s', (locale, q, path) => {

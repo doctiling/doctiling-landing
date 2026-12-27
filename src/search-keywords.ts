@@ -18,7 +18,7 @@ export const SEARCH_KEYWORDS: Readonly<Record<string, string>> = {
   'pricing#self-host': 'self host selfhosted instalar install servidor server local on premise docker linux windows mac homebrew ollama licencia license descargar download',
   'pricing#top-ups': 'recarga topup saldo balance credito credit',
   'pricing#demo': 'contacto contact demo ventas sales correo email soporte support telefono whatsapp cotizar cotizacion quote',
-  'landing#mobile-app': 'app movil mobile celular telefono phone android iphone ios ipad apple google play store tienda descargar download instalar install',
+  'mobile-app': 'app movil mobile celular telefono phone android iphone ios ipad apple google play store tienda descargar download instalar install',
   signin: 'login log in sign in ingresar entrar acceder cuenta account registro registrarse signup register contrasena password',
   privacy: 'privacidad privacy datos personales personal data habeas gdpr politica policy',
   terms: 'terminos condiciones terms conditions legal contrato',

@@ -29,6 +29,7 @@ export { default as VerticalsPage } from './components/VerticalsPageClient';
 export { default as PricingPage } from './components/PricingPageClient';
 export { default as ProductPage } from './components/ProductPageClient';
 export { default as EnterprisePage } from './components/EnterprisePageClient';
+export { default as MobileAppPage } from './components/MobileAppPageClient';
 export { default as FaqPage } from './components/FaqPageClient';
 export { default as UseCasePage, USE_CASE_CTA } from './components/UseCasePageClient';
 export { default as ComparePage, COMPARE_CTA } from './components/ComparePageClient';
@@ -62,7 +63,7 @@ export { GUIDE_SLUGS, GUIDES, isGuideSlug, type GuideSlug } from './guides';
 
 export { buildSearchIndex, searchEntries, type SearchEntry, type SearchHit, type SearchKind } from './search';
 
-export { STORE_APPS, MOBILE_APP_ID, type StoreApp } from './apps';
+export { STORE_APPS, MOBILE_APP_SLUG, type StoreApp } from './apps';
 
 export { llmsTxt, llmsFullTxt, LLMS_SITE_URL } from './llms';
 

@@ -23,5 +23,5 @@ export const STORE_APPS: readonly StoreApp[] = [
   },
 ];
 
-/** Section of the home that presents the app: `/{locale}/landing#mobile-app`. */
-export const MOBILE_APP_ID = 'mobile-app';
+/** Page that presents the app: `/{locale}/mobile-app`. */
+export const MOBILE_APP_SLUG = 'mobile-app';

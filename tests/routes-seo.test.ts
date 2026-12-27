@@ -36,9 +36,9 @@ const LOCALES = ['en', 'es'] as const;
 
 describe('routes', () => {
   it('exposes the home plus the seven deep-dive pages', () => {
-    expect(LANDING_SLUGS).toEqual(['landing', 'product', 'enterprise', 'documents', 'connect', 'verticals', 'pricing', 'faq']);
+    expect(LANDING_SLUGS).toEqual(['landing', 'product', 'enterprise', 'documents', 'connect', 'verticals', 'pricing', 'faq', 'mobile-app']);
     expect(LANDING_PUBLIC_SEGMENTS).toEqual([
-      '/landing', '/product', '/enterprise', '/documents', '/connect', '/verticals', '/pricing', '/faq', '/use-cases', '/compare', '/guides',
+      '/landing', '/product', '/enterprise', '/documents', '/connect', '/verticals', '/pricing', '/faq', '/mobile-app', '/use-cases', '/compare', '/guides',
     ]);
   });
 

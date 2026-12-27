@@ -849,21 +849,31 @@
       "columns": {
         "product": "Product",
         "legal": "Legal",
-        "contact": "Contact",
         "useCases": "Use cases",
         "compare": "Comparisons",
-        "guides": "Guides",
-        "learn": "Learn"
+        "guides": "Guides"
       },
       "useCases": {
-        "legal": "AI for legal teams",
-        "consulting": "AI for consulting",
-        "healthcare": "AI for healthcare",
-        "finance": "AI for finance",
-        "research": "AI for research",
-        "engineering-teams": "AI for engineering teams"
+        "legal": "Legal",
+        "consulting": "Consulting",
+        "healthcare": "Healthcare",
+        "finance": "Finance",
+        "research": "Research",
+        "engineering-teams": "Engineering"
       },
-      "social": "Social media"
+      "social": "Social media",
+      "guides": {
+        "ai-knowledge-base": "AI knowledge base",
+        "what-is-mcp": "What is MCP",
+        "rag-vs-curated-knowledge-base": "RAG or curated base",
+        "chat-with-your-documents": "Chat with documents",
+        "private-ai-knowledge-base": "Private AI"
+      },
+      "compare": {
+        "notion-ai": "vs Notion AI",
+        "guru": "vs Guru",
+        "glean": "vs Glean"
+      }
     },
     "subnav": {
       "requestAccess": "Start free",

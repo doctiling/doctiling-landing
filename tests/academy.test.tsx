@@ -45,27 +45,21 @@ describe('academy links (spec landing 010)', () => {
 
   it('shows nothing about the academy when the host passes no academyUrl', () => {
     renderWithHost(<LandingFooter {...footerProps} />);
-    expect(screen.queryByText('landing.footer.columns.learn')).toBeNull();
+    expect(screen.queryByText('landing.academy.name')).toBeNull();
     renderWithHost(<GuidePageClient slug="what-is-mcp" />);
     expect(screen.queryByText('landing.academy.guide.title')).toBeNull();
   });
 
-  it('adds a Learn column to the footer with the academy and its four pathways', () => {
+  it('closes the footer guides with one link to the academy', () => {
     const track = vi.fn();
     renderWithHost(<LandingFooter {...footerProps} />, { academyUrl: ACADEMY, track });
-    const column = screen.getByRole('navigation', { name: 'landing.footer.columns.learn' });
-    const links = within(column).getAllByRole('link');
-    expect(links).toHaveLength(1 + ACADEMY_PATHWAYS.length);
-    for (const link of links) {
-      expect(link.getAttribute('href')).toMatch(/^https:\/\/doctiling\.academy\//);
-      expect(link).toHaveAttribute('target', '_blank');
-      expect(link.getAttribute('rel')).toContain('noopener');
-      expect(link.getAttribute('rel') ?? '').not.toContain('nofollow');
-    }
-    for (const p of ACADEMY_PATHWAYS) {
-      expect(links.some((l) => l.getAttribute('href')?.includes(`/rutas/${p.id}?`))).toBe(true);
-    }
-    fireEvent.click(links[0]);
+    const column = screen.getByRole('navigation', { name: 'landing.footer.columns.guides' });
+    const link = within(column).getByRole('link', { name: 'landing.academy.name' });
+    expect(link.getAttribute('href')).toMatch(/^https:\/\/doctiling\.academy\//);
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link.getAttribute('rel')).toContain('noopener');
+    expect(link.getAttribute('rel') ?? '').not.toContain('nofollow');
+    fireEvent.click(link);
     expect(track).toHaveBeenCalledWith(LANDING_EVENTS.academyClick, { placement: 'footer' });
   });
 

@@ -8,7 +8,7 @@ import { GUIDES, GUIDE_SLUGS, type GuideSlug } from './guides';
 // so adding a page here (or an entry to a catalogue) is the only place the surface grows.
 
 export const LANDING_HOME_SLUG = 'landing';
-export const LANDING_SUBPAGE_SLUGS = ['product', 'enterprise', 'documents', 'connect', 'verticals', 'pricing', 'faq'] as const;
+export const LANDING_SUBPAGE_SLUGS = ['product', 'enterprise', 'documents', 'connect', 'verticals', 'pricing', 'faq', 'mobile-app'] as const;
 export const LANDING_SLUGS = [LANDING_HOME_SLUG, ...LANDING_SUBPAGE_SLUGS] as const;
 
 export type LandingSlug = (typeof LANDING_SLUGS)[number];
@@ -76,6 +76,7 @@ export const LANDING_PAGE_UPDATED: Record<LandingSlug | typeof LANDING_USE_CASES
   product: '2026-12-10',
   enterprise: '2026-12-10',
   faq: '2026-12-26',
+  'mobile-app': '2026-12-26',
   documents: '2026-11-26',
   connect: '2026-10-27',
   verticals: '2026-12-10',

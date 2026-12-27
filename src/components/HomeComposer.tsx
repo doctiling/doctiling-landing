@@ -30,7 +30,7 @@ import {
 import { cn } from '@doctiling/ui/cn';
 import { useLandingHost } from '../host';
 import { buildSearchIndex, highlight, searchEntries, snippet, tokens, type SearchEntry, type SearchKind, type TextPart } from '../search';
-import { MOBILE_APP_ID } from '../apps';
+import { MOBILE_APP_SLUG } from '../apps';
 import { LANDING_EVENTS } from '../analytics';
 import { useCasePath } from '../routes';
 import type { UseCaseSlug } from '../use-cases';
@@ -464,7 +464,7 @@ export function HomeDoors() {
     { href: `/${locale}/pricing`, Icon: Tag, label: t('landing.home.pills.pricing') },
     { href: `/${locale}/pricing${SELF_HOST_HASH}`, Icon: Server, label: t('landing.home.pills.selfHost') },
     { href: `/${locale}/verticals`, Icon: BookOpen, label: t('landing.home.pills.guides') },
-    { href: `/${locale}/landing#${MOBILE_APP_ID}`, Icon: Smartphone, label: t('landing.home.pills.app') },
+    { href: `/${locale}/${MOBILE_APP_SLUG}`, Icon: Smartphone, label: t('landing.home.pills.app') },
   ];
   return (
     <nav aria-label={t('landing.home.pills.enterprise')} className="flex flex-wrap justify-center gap-3">

@@ -1,6 +1,6 @@
 {
   "name": "@doctiling/landing",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "description": "Doctiling marketing surface (landing + documents, connect, verticals, pricing, use-case, comparison and guide pages) as a host-agnostic Next.js package",
   "main": "src/index.ts",
   "types": "src/index.ts",
@@ -75,7 +75,8 @@
       "connect",
       "verticals",
       "pricing",
-      "faq"
+      "faq",
+      "mobile-app"
     ],
     "segments": [
       "landing",
@@ -86,6 +87,7 @@
       "verticals",
       "pricing",
       "faq",
+      "mobile-app",
       "use-cases",
       "compare",
       "guides"

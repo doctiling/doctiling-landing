@@ -33,6 +33,7 @@ Every page exists in English (/en/) and Spanish (/es/).
 - [Doctiling for your field — solutions by sector with cited answers](https://www.doctiling.app/en/verticals): How Doctiling grounds AI in your own documents for legal, healthcare, finance, accounting, research and consulting teams. Every answer cites the source — never guesses.
 - [Doctiling pricing — AI balance and top-ups](https://www.doctiling.app/en/pricing): Every Doctiling plan comes with a monthly AI balance in pesos. How it is spent, what happens when it runs out (AI pauses, everything else keeps working) and how far each top-up goes — never a charge you did not decide.
 - [Doctiling FAQ — what it is, privacy, pricing and free access](https://www.doctiling.app/en/faq): What Doctiling is, how it differs from an AI chat, who sees your documents, what it costs and how to start free with AI credit.
+- [Doctiling app for iPhone and Android — ask your documents](https://www.doctiling.app/en/mobile-app): The Doctiling app, free on the App Store and Google Play: ask your knowledge bases, open the source of every answer, record notes and upload documents from your phone.
 
 ## Use cases (English)
 
@@ -67,6 +68,7 @@ Every page exists in English (/en/) and Spanish (/es/).
 - [Doctiling para tu sector — soluciones con respuestas citadas](https://www.doctiling.app/es/verticals): Cómo Doctiling fundamenta la IA en tus propios documentos para equipos legales, de salud, finanzas, contabilidad, investigación y consultoría. Cada respuesta cita la fuente — nunca conjetura.
 - [Precios de Doctiling — saldo de IA y recargas](https://www.doctiling.app/es/pricing): Cada plan de Doctiling trae un saldo de IA mensual en pesos. Cómo se gasta, qué pasa si se acaba (la IA se pausa y todo lo demás sigue) y cuánto rinde cada recarga — nunca un cobro que no hayas decidido.
 - [Preguntas frecuentes de Doctiling — qué es, privacidad, precios y acceso gratis](https://www.doctiling.app/es/faq): Qué es Doctiling, en qué se diferencia de un chat de IA, quién ve tus documentos, cuánto cuesta y cómo empezar gratis con crédito de IA.
+- [App de Doctiling para iPhone y Android — pregunta a tus documentos](https://www.doctiling.app/es/mobile-app): La app de Doctiling, gratis en App Store y Google Play: pregunta a tus bases de conocimiento, abre la fuente de cada respuesta, graba notas y sube documentos desde el teléfono.
 
 ## Casos de uso (Español)
 

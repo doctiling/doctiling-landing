@@ -28,8 +28,7 @@ import { SELF_HOST_HASH } from './TiersSection';
 import { LandingFooter } from './LandingFooter';
 import { HomeComposer, HomeDoors } from './HomeComposer';
 import { AcademyLink } from './AcademyLink';
-import { MobileAppSection } from './MobileAppSection';
-import { MOBILE_APP_ID } from '../apps';
+import { MOBILE_APP_SLUG } from '../apps';
 
 const SECTION = 'mx-auto max-w-7xl px-5 sm:px-6 lg:px-10';
 const MENU_ICON = 'size-4 text-primary';
@@ -115,7 +114,7 @@ export default function LandingClient() {
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href={`/${locale}/landing#${MOBILE_APP_ID}`}>
+                  <Link href={`/${locale}/${MOBILE_APP_SLUG}`}>
                     <Smartphone className={MENU_ICON} aria-hidden="true" />
                     {t('landing.nav.links.app')}
                   </Link>
@@ -260,7 +259,6 @@ export default function LandingClient() {
       </section>
 
       {/* A conversation reads like a chat: nothing under it but the bar. */}
-      {!chatting && <MobileAppSection />}
       {!chatting && <LandingFooter locale={locale} isAuthed={isAuthed} appHref={appHref} signinHref={signinHref} />}
     </main>
   );

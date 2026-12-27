@@ -57,6 +57,12 @@ describe('LandingClient', () => {
     for (const gone of ['differentiator', 'benchmarks', 'verticals', 'security', 'stack', 'demo', 'faq']) expect(ids).not.toContain(gone);
   });
 
+  it('stays one screen: the app has its own page', () => {
+    const { container } = renderWithHost(<LandingClient />);
+    expect(container.querySelectorAll('main > section')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'landing.home.pills.app' })).toHaveAttribute('href', '/es/mobile-app');
+  });
+
   it('opens five doors under the bar: companies, pricing, self-host, guides and the mobile app', () => {
     renderWithHost(<LandingClient />);
     expect(screen.getByRole('link', { name: 'landing.home.pills.enterprise' })).toHaveAttribute('href', '/es/enterprise');
@@ -191,7 +197,7 @@ describe('LandingClient', () => {
     const { container } = renderWithHost(<LandingClient />);
     expect(screen.getByText('landing.nav.links.product')).toBeInTheDocument();
     expect(screen.getByText('landing.nav.resources')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'landing.nav.links.how' })).toHaveAttribute('href', '/es/product');
+    expect(screen.getAllByRole('link', { name: 'landing.nav.links.how' })[0]).toHaveAttribute('href', '/es/product');
     expect(screen.getByRole('link', { name: 'landing.nav.links.enterprise' })).toHaveAttribute('href', '/es/enterprise');
     expect(screen.getByRole('link', { name: 'landing.nav.links.stack' })).toHaveAttribute('href', '/es/pricing');
     expect(screen.getByRole('link', { name: 'landing.nav.links.selfHost' })).toHaveAttribute('href', '/es/pricing#self-host');
@@ -247,13 +253,13 @@ describe('LandingClient', () => {
       );
     }
     for (const slug of COMPARE_SLUGS) {
-      expect(screen.getByRole('link', { name: `comparePage.items.${slug}.h1` })).toHaveAttribute(
+      expect(screen.getByRole('link', { name: `landing.footer.compare.${slug}` })).toHaveAttribute(
         'href',
         `/es/compare/${slug}`,
       );
     }
     for (const slug of GUIDE_SLUGS) {
-      expect(screen.getByRole('link', { name: `guidesPage.items.${slug}.h1` })).toHaveAttribute(
+      expect(screen.getByRole('link', { name: `landing.footer.guides.${slug}` })).toHaveAttribute(
         'href',
         `/es/guides/${slug}`,
       );

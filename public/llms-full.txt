@@ -119,7 +119,7 @@ For most cases, yes. Chunking, embedding, the vector index and citation are alre
 
 **Who can see my documents?**
 
-Only you and the people you explicitly invite, under roles (owner, admin, collaborator, reader). On the Free plan your data is logically isolated per user; Gold moves you to your own dedicated database, and Platinum adds dedicated infrastructure on top.
+Only you and the people you explicitly invite, under roles (owner, admin, collaborator, reader). In the shared studio your data is logically isolated per user; a company’s private studio has its own dedicated database, and Platinum adds dedicated infrastructure on top.
 
 **How do I get free access?**
 
@@ -167,11 +167,11 @@ Doctiling retrieves passages from your own documents before answering and attach
 
 **Are my clients' files mixed with other firms' data?**
 
-No. Only the people you invite can see a knowledge base, under roles (owner, admin, collaborator, reader). On the Gold plan your data lives in its own dedicated database.
+No. Only the people you invite can see a knowledge base, under roles (owner, admin, collaborator, reader). In a private studio your data lives in its own dedicated database.
 
 **Can we deliver the work under our own brand?**
 
-Yes. The Gold plan includes custom domain and white-label branding.
+Yes. The private studio includes custom domain and white-label branding.
 
 **Does it work with documents in Spanish?**
 
@@ -223,7 +223,7 @@ The agent says so instead of guessing. Every claim it makes ships with a citatio
 
 **Who can see the information?**
 
-Only the people you explicitly invite, under roles. On the Free plan data is logically isolated per user; Gold moves you to a dedicated database and Platinum adds dedicated infrastructure.
+Only the people you explicitly invite, under roles. In the shared studio data is logically isolated per user; the private studio has a dedicated database and Platinum adds dedicated infrastructure.
 
 **Can we run it on our own infrastructure?**
 
@@ -255,7 +255,7 @@ Every figure in an answer links to the statement and section it came from in you
 
 **Is sensitive financial information isolated?**
 
-Only invited people see a knowledge base, under roles. Gold gives you a dedicated database and Platinum adds dedicated infrastructure.
+Only invited people see a knowledge base, under roles. The private studio gives you a dedicated database and Platinum adds dedicated infrastructure.
 
 **How do I get access?**
 
@@ -682,7 +682,7 @@ Para la mayoría de los casos, sí. El troceado, el embedding, el índice vector
 
 **¿Quién puede ver mis documentos?**
 
-Solo tú y las personas que invites explícitamente, con roles (propietario, admin, colaborador, lector). En el plan Free tus datos están aislados lógicamente por usuario; Gold te lleva a tu propia base de datos dedicada, y Platinum suma infraestructura dedicada encima.
+Solo tú y las personas que invites explícitamente, con roles (propietario, admin, colaborador, lector). En el estudio compartido tus datos están aislados lógicamente por usuario; el estudio privado de una empresa tiene su propia base de datos dedicada, y Platinum suma infraestructura dedicada encima.
 
 **¿Cómo obtengo el acceso gratis?**
 
@@ -730,11 +730,11 @@ Doctiling recupera pasajes de tus propios documentos antes de responder y adjunt
 
 **¿Los expedientes de mis clientes se mezclan con datos de otros despachos?**
 
-No. Solo las personas que invitas ven una base de conocimiento, con roles (propietario, administrador, colaborador, lector). En el plan Gold tus datos viven en su propia base de datos dedicada.
+No. Solo las personas que invitas ven una base de conocimiento, con roles (propietario, administrador, colaborador, lector). En un estudio privado tus datos viven en su propia base de datos dedicada.
 
 **¿Podemos entregar el trabajo con nuestra propia marca?**
 
-Sí. El plan Gold incluye dominio propio y marca blanca.
+Sí. El estudio privado incluye dominio propio y marca blanca.
 
 **¿Funciona con documentos en español?**
 
@@ -786,7 +786,7 @@ El agente lo dice en lugar de conjeturar. Cada afirmación que hace lleva una ci
 
 **¿Quién puede ver la información?**
 
-Solo las personas que invitas explícitamente, con roles. En el plan Free los datos se aíslan lógicamente por usuario; Gold te lleva a una base de datos dedicada y Platinum suma infraestructura dedicada.
+Solo las personas que invitas explícitamente, con roles. En el estudio compartido los datos se aíslan lógicamente por usuario; el estudio privado tiene una base de datos dedicada y Platinum suma infraestructura dedicada.
 
 **¿Podemos correrlo en nuestra propia infraestructura?**
 
@@ -818,7 +818,7 @@ Cada cifra de una respuesta enlaza al estado y la sección de donde salió en tu
 
 **¿La información financiera sensible queda aislada?**
 
-Solo las personas invitadas ven una base de conocimiento, con roles. Gold te da una base de datos dedicada y Platinum suma infraestructura dedicada.
+Solo las personas invitadas ven una base de conocimiento, con roles. El estudio privado te da una base de datos dedicada y Platinum suma infraestructura dedicada.
 
 **¿Cómo obtengo acceso?**
 

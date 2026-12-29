@@ -370,7 +370,7 @@
           "bullets": {
             "p1": "Instant sign-up with your email, no invitation needed.",
             "p2": "Sponsored AI budget · 50 AI calls/day · 200/week.",
-            "p3": "All Free-tier limits enforced server-side."
+            "p3": "All free account limits enforced server-side."
           },
           "cta": "Start free"
         },
@@ -659,7 +659,6 @@
           "d6": "With annual payment there is no refund on cancelling; the service runs until the paid year ends.",
           "d7": "The price list is reviewed every six months.",
           "d9": "External chat is the questions visitors ask through the public chat and the widget. It uses the same AI balance and is answered by a lighter model, so each question takes little. You can set a monthly cap to protect your balance.",
-          "d8": "Automatic charging and top-ups are being switched on in stages. Today you sign up with our team: request a demo and we walk you through it.",
           "d10": "On a personal plan, each price already adds the account base (≈ USD 4, COP 13,100) and the plan.",
           "d11": "Plans come with an AI balance in pesos: COP 68,100, 225,500 or 678,000 a month (≈ USD 21, 69 or 207). “About 150, 500 or 1,500 queries” is what that balance goes for with normal queries."
         }
@@ -706,7 +705,7 @@
         "bullets": {
           "p1": "Share bases with roles, per-person private analyses and comments.",
           "p2": "Managed MCP endpoints with scoped, revocable tokens.",
-          "p3": "Dedicated database, your own domain and support on Gold and Platinum."
+          "p3": "Dedicated database, your own domain and support on the private studio and Platinum."
         }
       }
     },
@@ -789,7 +788,7 @@
         },
         "privacy": {
           "q": "Who can see my documents?",
-          "a": "Only you and the people you explicitly invite, under roles (owner, admin, collaborator, reader). On the Free plan your data is logically isolated per user; Gold moves you to your own dedicated database, and Platinum adds dedicated infrastructure on top."
+          "a": "Only you and the people you explicitly invite, under roles (owner, admin, collaborator, reader). In the shared studio your data is logically isolated per user; a company’s private studio has its own dedicated database, and Platinum adds dedicated infrastructure on top."
         },
         "free": {
           "q": "How do I get free access?",
@@ -1251,10 +1250,10 @@
         "dedicated": {
           "tab": "Dedicated",
           "boundary": "Your private studio",
-          "where": "gold · platinum",
+          "where": "private studio · platinum",
           "badge": "no neighbour shares your rows",
           "alt": "Diagram: on the dedicated plan, your studio has its own database, its own index and your domain; Platinum adds dedicated infrastructure.",
-          "body": "Gold gives you a dedicated database, your own domain and white label. Platinum adds dedicated infrastructure and a team that adapts the core.",
+          "body": "The private studio gives you a dedicated database, your own domain and white label. Platinum adds dedicated infrastructure and a team that adapts the core.",
           "parts": {
             "studio": "Your domain and your brand.",
             "database": "Dedicated: your rows and embeddings, yours alone.",
@@ -1934,7 +1933,7 @@
         "tagline": "From the matter file to the brief, without losing the exact clause.",
         "problem": "Reviewing contracts and building a case theory means re-reading hundreds of pages and praying you don't miss the clause that changes everything. Generic AI chats summarize well but invent citations — and a fabricated citation in a filing is a professional liability.",
         "solution": "Upload the full matter file to a knowledge base. Ask in plain language and the agent answers citing the document and the exact page. Generate briefs, timelines and clause-comparison tables, every statement traceable to its source.",
-        "edge": "Answers you can defend to a client or a judge. On the Gold plan your matters live in a dedicated database — never mixed with another firm's. White-label so you deliver under your own brand.",
+        "edge": "Answers you can defend to a client or a judge. In a private studio your matters live in a dedicated database — never mixed with another firm's. White-label so you deliver under your own brand.",
         "capabilities": {
           "c1": "Contract review with clause extraction and comparison.",
           "c2": "Case briefs and case-law summaries with verbatim citations.",
@@ -2114,11 +2113,11 @@
           },
           "q2": {
             "q": "Are my clients' files mixed with other firms' data?",
-            "a": "No. Only the people you invite can see a knowledge base, under roles (owner, admin, collaborator, reader). On the Gold plan your data lives in its own dedicated database."
+            "a": "No. Only the people you invite can see a knowledge base, under roles (owner, admin, collaborator, reader). In a private studio your data lives in its own dedicated database."
           },
           "q3": {
             "q": "Can we deliver the work under our own brand?",
-            "a": "Yes. The Gold plan includes custom domain and white-label branding."
+            "a": "Yes. The private studio includes custom domain and white-label branding."
           },
           "q4": {
             "q": "Does it work with documents in Spanish?",
@@ -2190,7 +2189,7 @@
           },
           "q2": {
             "q": "Who can see the information?",
-            "a": "Only the people you explicitly invite, under roles. On the Free plan data is logically isolated per user; Gold moves you to a dedicated database and Platinum adds dedicated infrastructure."
+            "a": "Only the people you explicitly invite, under roles. In the shared studio data is logically isolated per user; the private studio has a dedicated database and Platinum adds dedicated infrastructure."
           },
           "q3": {
             "q": "Can we run it on our own infrastructure?",
@@ -2232,7 +2231,7 @@
           },
           "q3": {
             "q": "Is sensitive financial information isolated?",
-            "a": "Only invited people see a knowledge base, under roles. Gold gives you a dedicated database and Platinum adds dedicated infrastructure."
+            "a": "Only invited people see a knowledge base, under roles. The private studio gives you a dedicated database and Platinum adds dedicated infrastructure."
           },
           "q4": {
             "q": "How do I get access?",

@@ -370,7 +370,7 @@
           "bullets": {
             "p1": "Registro inmediato con tu correo, sin esperar invitación.",
             "p2": "Crédito de IA gratis al registrarte · 50 llamadas IA/día · 200/semana.",
-            "p3": "Todos los topes Free se aplican del lado del servidor."
+            "p3": "Todos los topes de la cuenta gratis se aplican del lado del servidor."
           },
           "cta": "Empieza gratis"
         },
@@ -659,7 +659,6 @@
           "d6": "En pago anual no hay devolución al cancelar; el servicio sigue hasta terminar el año pagado.",
           "d7": "La lista de precios se revisa cada seis meses.",
           "d9": "El chat externo son las preguntas de visitantes por el chat público y el widget. Gasta del mismo saldo de IA y lo responde un modelo más liviano, así que cada pregunta gasta poco. Puedes ponerle un tope al mes para cuidar tu saldo.",
-          "d8": "El cobro automático y las recargas se están activando por etapas. Hoy la contratación se hace con nuestro equipo: solicita una demo y te acompañamos.",
           "d10": "En el plan de una persona, cada precio ya suma la base de la cuenta ($13.100) y el plan.",
           "d11": "Los planes traen un saldo de IA en pesos: $68.100, $225.500 o $678.000 al mes. «Cerca de 150, 500 o 1.500 consultas» es lo que rinde ese saldo con consultas normales."
         }
@@ -706,7 +705,7 @@
         "bullets": {
           "p1": "Compartir bases con roles, análisis privados por persona y comentarios.",
           "p2": "Endpoints MCP gestionados con tokens acotados y revocables.",
-          "p3": "Base de datos dedicada, dominio propio y soporte en Gold y Platinum."
+          "p3": "Base de datos dedicada, dominio propio y soporte en el estudio privado y en Platinum."
         }
       }
     },
@@ -789,7 +788,7 @@
         },
         "privacy": {
           "q": "¿Quién puede ver mis documentos?",
-          "a": "Solo tú y las personas que invites explícitamente, con roles (propietario, admin, colaborador, lector). En el plan Free tus datos están aislados lógicamente por usuario; Gold te lleva a tu propia base de datos dedicada, y Platinum suma infraestructura dedicada encima."
+          "a": "Solo tú y las personas que invites explícitamente, con roles (propietario, admin, colaborador, lector). En el estudio compartido tus datos están aislados lógicamente por usuario; el estudio privado de una empresa tiene su propia base de datos dedicada, y Platinum suma infraestructura dedicada encima."
         },
         "free": {
           "q": "¿Cómo obtengo el acceso gratis?",
@@ -1251,10 +1250,10 @@
         "dedicated": {
           "tab": "Dedicado",
           "boundary": "Tu estudio privado",
-          "where": "gold · platinum",
+          "where": "estudio privado · platinum",
           "badge": "ningún vecino comparte tus filas",
           "alt": "Diagrama: en el plan dedicado, tu estudio tiene su propia base de datos, su índice y tu dominio; Platinum suma infraestructura dedicada.",
-          "body": "Gold te da base de datos dedicada, dominio propio y marca blanca. Platinum suma infraestructura dedicada y un equipo que adapta el core.",
+          "body": "El estudio privado te da base de datos dedicada, dominio propio y marca blanca. Platinum suma infraestructura dedicada y un equipo que adapta el core.",
           "parts": {
             "studio": "Tu dominio y tu marca.",
             "database": "Dedicada: tus filas y embeddings, solo tuyos.",
@@ -1934,7 +1933,7 @@
         "tagline": "Del expediente al memo, sin perder la cláusula exacta.",
         "problem": "Revisar contratos y armar la teoría de un caso significa releer cientos de páginas y rezar para no pasar por alto la cláusula que lo cambia todo. Los chats de IA genéricos resumen bien pero inventan citas — y una cita inventada en un escrito es un riesgo profesional.",
         "solution": "Sube el expediente completo a una base de conocimiento. Pregunta en lenguaje natural y el agente responde citando documento y página textual. Genera memos, líneas de tiempo y cuadros comparativos de cláusulas, cada afirmación trazable a su fuente.",
-        "edge": "Respuestas que puedes defender ante un cliente o un juez. En el plan Gold tus expedientes viven en una base de datos dedicada — nunca se cruzan con los de otro despacho. Marca blanca para entregar bajo tu propia firma.",
+        "edge": "Respuestas que puedes defender ante un cliente o un juez. En un estudio privado tus expedientes viven en una base de datos dedicada — nunca se cruzan con los de otro despacho. Marca blanca para entregar bajo tu propia firma.",
         "capabilities": {
           "c1": "Revisión de contratos con extracción y comparación de cláusulas.",
           "c2": "Memos de caso y resúmenes de jurisprudencia con cita textual.",
@@ -2114,11 +2113,11 @@
           },
           "q2": {
             "q": "¿Los expedientes de mis clientes se mezclan con datos de otros despachos?",
-            "a": "No. Solo las personas que invitas ven una base de conocimiento, con roles (propietario, administrador, colaborador, lector). En el plan Gold tus datos viven en su propia base de datos dedicada."
+            "a": "No. Solo las personas que invitas ven una base de conocimiento, con roles (propietario, administrador, colaborador, lector). En un estudio privado tus datos viven en su propia base de datos dedicada."
           },
           "q3": {
             "q": "¿Podemos entregar el trabajo con nuestra propia marca?",
-            "a": "Sí. El plan Gold incluye dominio propio y marca blanca."
+            "a": "Sí. El estudio privado incluye dominio propio y marca blanca."
           },
           "q4": {
             "q": "¿Funciona con documentos en español?",
@@ -2190,7 +2189,7 @@
           },
           "q2": {
             "q": "¿Quién puede ver la información?",
-            "a": "Solo las personas que invitas explícitamente, con roles. En el plan Free los datos se aíslan lógicamente por usuario; Gold te lleva a una base de datos dedicada y Platinum suma infraestructura dedicada."
+            "a": "Solo las personas que invitas explícitamente, con roles. En el estudio compartido los datos se aíslan lógicamente por usuario; el estudio privado tiene una base de datos dedicada y Platinum suma infraestructura dedicada."
           },
           "q3": {
             "q": "¿Podemos correrlo en nuestra propia infraestructura?",
@@ -2232,7 +2231,7 @@
           },
           "q3": {
             "q": "¿La información financiera sensible queda aislada?",
-            "a": "Solo las personas invitadas ven una base de conocimiento, con roles. Gold te da una base de datos dedicada y Platinum suma infraestructura dedicada."
+            "a": "Solo las personas invitadas ven una base de conocimiento, con roles. El estudio privado te da una base de datos dedicada y Platinum suma infraestructura dedicada."
           },
           "q4": {
             "q": "¿Cómo obtengo acceso?",

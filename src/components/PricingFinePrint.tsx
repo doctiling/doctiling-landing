@@ -7,8 +7,7 @@ import { Reveal } from './Reveal';
 // plans but do not sell them, so they live on /pricing (the home page links here).
 const PART_KEYS = ['compute', 'studio', 'info', 'ai'] as const;
 const BILLING_KEYS = ['fixed', 'monthly', 'annual', 'ownAi', 'overdue', 'cancel'] as const;
-// d9 (external chat) reads before d8, which closes the list: what is still being switched on.
-const DISCLAIMER_KEYS = ['d1', 'd10', 'd11', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd9', 'd8'] as const;
+const DISCLAIMER_KEYS = ['d1', 'd10', 'd11', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd9'] as const;
 
 export function PricingFinePrint() {
   const { t } = useLandingText();

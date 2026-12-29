@@ -76,9 +76,9 @@ describe('PricingPage', () => {
       'overdue',
       'cancel',
     ]);
-    // The staged-rollout notice closes the list; the account base and the AI balance in pesos are here now.
+    // Charging is live (billing level `cobro`): no staged-rollout notice, the external chat closes the list.
     const order = Array.from(container.querySelectorAll('[data-disclaimer]')).map((li) => li.getAttribute('data-disclaimer'));
-    expect(order).toEqual(['d1', 'd10', 'd11', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd9', 'd8']);
+    expect(order).toEqual(['d1', 'd10', 'd11', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd9']);
   });
 
   it('states the reference exchange rate once, in English', () => {

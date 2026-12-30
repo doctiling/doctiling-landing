@@ -653,7 +653,7 @@
         "items": {
           "d1": "You are charged in Colombian pesos (COP), before taxes; if VAT applies, it is added to the published price. USD figures are a rounded reference at COP 3,270 per USD and move with the exchange rate.",
           "d2": "AI is paid for by what it processes, not per question. So your plan comes with a balance in pesos, and each request (a question to the agent, a generated document, a scheduled task or a search in your documents) takes what it cost. “Goes for about” is a reference with normal queries: more if they are simple, fewer if they are big.",
-          "d3": "The included balance does not accumulate: what you do not use in the month does not carry over. Top-ups expire on the last day of the month they are bought in.",
+          "d3": "The included balance does not accumulate: what you do not use in the month does not carry over, but 30% of what was not used lowers your next charge. Top-ups expire on the last day of the month they are bought in.",
           "d4": "For safety there are caps on requests per day and per week, so a mistake or a bot does not spend your balance. They are not sold and do not change when you top up; if you hit one, AI comes back when that day or week is over.",
           "d5": "For a company, COP 49,000 (≈ USD 15) is the minimum base. A studio under heavier load pays a higher base, stated before you sign up.",
           "d6": "With annual payment there is no refund on cancelling; the service runs until the paid year ends.",
@@ -670,7 +670,30 @@
         "annual": "Annual",
         "save": "2 months free"
       },
-      "finePrintTitle": "How billing works, in detail"
+      "finePrintTitle": "How billing works, in detail",
+      "unusedAi": {
+        "eyebrow": "benefit",
+        "title": "The AI you do not use lowers your invoice",
+        "body": "With many services, the AI you paid for and did not use is lost. In Doctiling, 30% of the AI balance you do not use in the month comes off your next charge. We calculate it on our own: you do not have to ask.",
+        "cases": {
+          "none": {
+            "use": "You did not use AI",
+            "off": "30%",
+            "note": "off, on your AI balance"
+          },
+          "half": {
+            "use": "You used half",
+            "off": "15%",
+            "note": "off, on your AI balance"
+          },
+          "all": {
+            "use": "You used it all",
+            "off": "0%",
+            "note": "you made the most of your balance"
+          }
+        },
+        "note": "It applies from the usage of January 2027, to people and companies, on the AI balance included in the plan. With annual payment it accumulates and lowers the renewal. It does not apply to the base, storage, top-ups or companies with their own AI, and it is not paid in cash."
+      }
     },
     "selfHost": {
       "eyebrow": "sovereign use · license",
@@ -817,6 +840,10 @@
         "app": {
           "q": "Is there a mobile app?",
           "a": "Yes. The Doctiling app is on the App Store (iPhone) and Google Play (Android), and it is free to download. You get in with Google or Apple, with a link or by scanning a QR code; you ask your bases and open the source of every answer, record notes that are transcribed, and upload documents or photos. You need a Doctiling knowledge base or a shared link."
+        },
+        "unusedAi": {
+          "q": "What if I do not use all the AI in my plan?",
+          "a": "Your next charge goes down. 30% of the AI balance you paid for and did not use in the month comes off on its own, without asking. If you pay the year up front, it accumulates and lowers your renewal. It does not apply to the base, storage or top-ups, and it is not paid in cash."
         }
       }
     },

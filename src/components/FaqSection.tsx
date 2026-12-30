@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import {
+  PiggyBank,
   CircleHelp,
   CreditCard,
   Files,
@@ -36,6 +37,7 @@ const ICONS: Record<(typeof FAQ_KEYS)[number], LucideIcon> = {
   free: Gift,
   pricing: Tag,
   queries: Gauge,
+  unusedAi: PiggyBank,
   billing: CreditCard,
   mcp: Plug,
   app: Smartphone,

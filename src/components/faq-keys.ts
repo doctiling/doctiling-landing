@@ -10,6 +10,7 @@ export const FAQ_KEYS = [
   'free',
   'pricing',
   'queries',
+  'unusedAi',
   'billing',
   'mcp',
   'app',

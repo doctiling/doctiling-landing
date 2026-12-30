@@ -12,6 +12,14 @@ vi.stubGlobal('IntersectionObserver', IntersectionObserverMock);
 import PricingPage from '../../src/components/PricingPageClient';
 
 describe('PricingPage', () => {
+  it('promises what comes off when the AI is not used, between the plans and the top-ups', () => {
+    const { container } = renderWithHost(<PricingPage />);
+    expect(Array.from(container.querySelectorAll('[data-unused]')).map((c) => c.getAttribute('data-unused'))).toEqual(['none', 'half', 'all']);
+    const ids = Array.from(container.querySelectorAll('section[id]')).map((s) => s.id);
+    expect(ids.indexOf('unused-ai')).toBeLessThan(ids.indexOf('top-ups'));
+    expect(ids).toContain('unused-ai');
+  });
+
   it('explains top-ups in four steps and lists the four amounts, the minimum first', () => {
     const { container } = renderWithHost(<PricingPage />);
     expect(container.querySelector('section#top-ups')).not.toBeNull();

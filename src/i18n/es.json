@@ -653,7 +653,7 @@
         "items": {
           "d1": "Precios en pesos colombianos (COP), sin impuestos. Si aplica IVA, se suma al precio publicado.",
           "d2": "La IA se paga por lo que procesa, no por pregunta. Por eso tu plan trae un saldo en pesos y cada petición (una pregunta al agente, un documento generado, una tarea programada o la búsqueda en tus documentos) descuenta lo que costó. «Rinde cerca de» es una referencia con consultas normales: rinde más si son sencillas y menos si son grandes.",
-          "d3": "El saldo incluido no se acumula: lo que no uses en el mes no pasa al siguiente. Las recargas vencen el último día del mes en que se compran.",
+          "d3": "El saldo incluido no se acumula: lo que no uses en el mes no pasa al siguiente, pero el 30 % de lo no usado baja tu siguiente cobro. Las recargas vencen el último día del mes en que se compran.",
           "d4": "Por seguridad hay topes de peticiones por día y por semana, para que un error o un robot no gaste tu saldo. No se venden ni cambian al recargar; si llegas a uno, la IA vuelve cuando pasa ese día o esa semana.",
           "d5": "En una empresa, $49.000 es la base mínima. Un estudio con más carga paga una base mayor, que se informa antes de contratar.",
           "d6": "En pago anual no hay devolución al cancelar; el servicio sigue hasta terminar el año pagado.",
@@ -670,7 +670,30 @@
         "annual": "Anual",
         "save": "2 meses gratis"
       },
-      "finePrintTitle": "Cómo se cobra, en detalle"
+      "finePrintTitle": "Cómo se cobra, en detalle",
+      "unusedAi": {
+        "eyebrow": "beneficio",
+        "title": "La IA que no usas baja tu factura",
+        "body": "En muchos servicios, la IA que pagaste y no usas se pierde. En Doctiling, el 30 % del saldo de IA que no usas en el mes se descuenta de tu siguiente cobro. Lo calculamos solos: no tienes que pedirlo.",
+        "cases": {
+          "none": {
+            "use": "No usaste la IA",
+            "off": "30 %",
+            "note": "de descuento, sobre tu saldo de IA"
+          },
+          "half": {
+            "use": "Usaste la mitad",
+            "off": "15 %",
+            "note": "de descuento, sobre tu saldo de IA"
+          },
+          "all": {
+            "use": "La usaste toda",
+            "off": "0 %",
+            "note": "aprovechaste tu saldo completo"
+          }
+        },
+        "note": "Aplica desde el uso de enero de 2027, a personas y a empresas, sobre el saldo de IA incluido en el plan. Con pago anual se acumula y baja la renovación. No aplica a la base, el almacenamiento, las recargas ni a empresas con su propia IA, y no se paga en dinero."
+      }
     },
     "selfHost": {
       "eyebrow": "uso soberano · licencia",
@@ -817,6 +840,10 @@
         "app": {
           "q": "¿Hay una app para el celular?",
           "a": "Sí. La app de Doctiling está en App Store (iPhone) y Google Play (Android), y la descarga es gratuita. Entras con Google o Apple, con un enlace o escaneando un código QR; preguntas a tus bases y abres la fuente de cada respuesta, grabas notas que se transcriben y subes documentos o fotos. Necesitas una base de conocimiento de Doctiling o un enlace compartido."
+        },
+        "unusedAi": {
+          "q": "¿Qué pasa si no uso toda la IA de mi plan?",
+          "a": "Tu siguiente cobro baja. El 30 % del saldo de IA que pagaste y no usaste en el mes se descuenta solo, sin pedirlo. Si pagas el año por adelantado, se acumula y baja tu renovación. No aplica a la base, el almacenamiento ni las recargas, y no se paga en dinero."
         }
       }
     },

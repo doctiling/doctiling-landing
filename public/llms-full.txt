@@ -133,6 +133,10 @@ It depends on whether you are a person or a company. A person pays for their acc
 
 A query is one request to the AI: a question to the agent, a generated document, a scheduled task or a search in your documents. Your plan does not come with a fixed number of queries but with an AI balance in pesos, and each query takes what it cost: simple ones take little, big ones more. If the balance runs out, AI pauses until the 1st or you top up from about USD 6 (COP 20,000); the rest of the studio keeps working.
 
+**What if I do not use all the AI in my plan?**
+
+Your next charge goes down. 30% of the AI balance you paid for and did not use in the month comes off on its own, without asking. If you pay the year up front, it accumulates and lowers your renewal. It does not apply to the base, storage or top-ups, and it is not paid in cash.
+
 **How do I pay, and can I cancel?**
 
 You are invoiced every month in pesos and charged automatically to the payment method you register. You can pay the year up front and get two months free, and cancel whenever you want, with no penalty; we keep your information for 60 days.
@@ -695,6 +699,10 @@ Depende de si eres una persona o una empresa. Una persona paga su cuenta en el e
 **¿Qué es una consulta y qué pasa si se acaban?**
 
 Una consulta es una petición a la IA: una pregunta al agente, un documento generado, una tarea programada o la búsqueda en tus documentos. Tu plan no trae un número fijo de consultas sino un saldo de IA en pesos, y cada consulta descuenta lo que costó: las sencillas gastan poco y las grandes, más. Si el saldo se acaba, la IA se pausa hasta el día 1 o recargas desde $20.000; el resto del estudio sigue funcionando.
+
+**¿Qué pasa si no uso toda la IA de mi plan?**
+
+Tu siguiente cobro baja. El 30 % del saldo de IA que pagaste y no usaste en el mes se descuenta solo, sin pedirlo. Si pagas el año por adelantado, se acumula y baja tu renovación. No aplica a la base, el almacenamiento ni las recargas, y no se paga en dinero.
 
 **¿Cómo se paga y puedo cancelar?**
 
